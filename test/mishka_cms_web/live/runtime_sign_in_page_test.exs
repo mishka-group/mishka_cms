@@ -166,6 +166,35 @@ defmodule MishkaCmsWeb.RuntimeSignInPageTest do
       assert {:error, {:redirect, %{to: "/"}}} = live(conn, "/en/auth")
     end
 
+    # SIGNED IN IN ANOTHER TAB, then sent to sign in by a page that wanted them back: they go back
+    # to that page, as signing in would have taken them, and home for anything not signed here.
+    test "sends a signed-in visitor on to the page a signed return_to names", %{
+      site: site,
+      plain: plain
+    } do
+      conn = signed_in_as(create_user!(site_id: site.id))
+      token = MishkaCmsCoreWeb.ReturnTo.sign(MishkaCmsWeb.Endpoint, en(plain))
+      asked = "/en/auth?" <> URI.encode_query(%{"return_to" => token})
+
+      assert {:error, {:redirect, %{to: to}}} = live(conn, asked)
+      assert to == en(plain)
+
+      {:ok, view, _html} = live(conn, en(plain))
+      assert {:error, {:redirect, %{to: ^to}}} = render_patch(view, asked)
+
+      for forgery <- [
+            en(plain),
+            "//evil.example",
+            "https://evil.example",
+            Phoenix.Token.sign(MishkaCmsWeb.Endpoint, "return_to", "//evil.example")
+          ] do
+        query = URI.encode_query(%{"return_to" => forgery})
+
+        assert {:error, {:redirect, %{to: "/"}}} = live(conn, "/en/auth?" <> query),
+               "a signed-in visitor went on to #{forgery}"
+      end
+    end
+
     test "a page without the mark opens for them", %{site: site, plain: plain} do
       conn = signed_in_as(create_user!(site_id: site.id))
 

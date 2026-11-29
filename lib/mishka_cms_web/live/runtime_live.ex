@@ -24,7 +24,8 @@ defmodule MishkaCmsWeb.RuntimeLive do
   ## Visitors-only and signed-in-only pages
 
   A page whose `extra` holds `"visitors_only" => true` — the sign-in pages — opens only for a
-  visitor who is not signed in; a signed-in one is redirected to the site root. One whose `extra`
+  visitor who is not signed in; a signed-in one is redirected where signing in would have taken
+  them — the page a signed `return_to` names (`MishkaCmsCoreWeb.ReturnTo`), else the site root. One whose `extra`
   holds `"signed_in_only" => true` — the sign-out page — opens only for a signed-in visitor; anyone
   else is redirected to the sign-in page.
 
@@ -143,6 +144,7 @@ defmodule MishkaCmsWeb.RuntimeLive do
   alias MishkaCmsCore.Runtime.Plugs.{LanguagePlug, SiteLookupPlug}
   alias MishkaCmsCore.Runtime.Handlers.ModuleCompilerHandler
   alias MishkaCmsCore.Runtime.PageState
+  alias MishkaCmsCoreWeb.ReturnTo
   alias MishkaInstaller.Event.Hook
 
   require Logger
@@ -317,7 +319,8 @@ defmodule MishkaCmsWeb.RuntimeLive do
     Hook.call("RuntimeLive.OnMount.AfterCompile", new_socket)
   end
 
-  defp mounted({:visitors_only, socket}, page_module, _ctx), do: send_home(socket, page_module)
+  defp mounted({:visitors_only, socket}, page_module, %{params: params}),
+    do: send_home(socket, page_module, params)
 
   defp mounted({:signed_in_only, socket}, page_module, _ctx),
     do: send_to_sign_in(socket, page_module)
@@ -513,8 +516,8 @@ defmodule MishkaCmsWeb.RuntimeLive do
     |> sourced(page_module, uri, head_before)
   end
 
-  defp params_handled({:visitors_only, socket}, page_module, _ctx),
-    do: {:noreply, send_home(socket, page_module)}
+  defp params_handled({:visitors_only, socket}, page_module, %{params: params}),
+    do: {:noreply, send_home(socket, page_module, params)}
 
   defp params_handled({:signed_in_only, socket}, page_module, _ctx),
     do: {:noreply, send_to_sign_in(socket, page_module)}
@@ -1419,9 +1422,11 @@ defmodule MishkaCmsWeb.RuntimeLive do
     end
   end
 
-  # A signed-in visitor on a visitors-only page goes to the site root, unless a plugin on
-  # `runtime:page:visitors_only_redirected` redirected the socket elsewhere first.
-  defp send_home(socket, page_module) do
+  # A signed-in visitor on a visitors-only page goes where signing in would have taken them: the
+  # page a `return_to` this application signed names (`MishkaCmsCoreWeb.ReturnTo`), else the site
+  # root — unless a plugin on `runtime:page:visitors_only_redirected` redirected the socket
+  # elsewhere first.
+  defp send_home(socket, page_module, params) do
     socket =
       Hook.call("runtime:page:visitors_only_redirected", socket,
         meta: %{
@@ -1432,8 +1437,13 @@ defmodule MishkaCmsWeb.RuntimeLive do
 
     if socket.redirected,
       do: socket,
-      else: redirect(socket, to: MishkaCmsCore.Helpers.path(socket, "/"))
+      else: redirect(socket, to: signed_in_destination(socket, params))
   end
+
+  defp signed_in_destination(socket, %{"return_to" => token}),
+    do: ReturnTo.verify(socket, token) || MishkaCmsCore.Helpers.path(socket, "/")
+
+  defp signed_in_destination(socket, _no_return_to), do: MishkaCmsCore.Helpers.path(socket, "/")
 
   # A visitor who is not signed in on a signed-in-only page goes to the sign-in page — nothing there
   # to come back to — unless a plugin on `runtime:page:signed_in_only_redirected` redirected the
