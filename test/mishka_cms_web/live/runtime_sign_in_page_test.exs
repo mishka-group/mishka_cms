@@ -134,11 +134,17 @@ defmodule MishkaCmsWeb.RuntimeSignInPageTest do
     test "is nobody's for a visitor who asked the master site for the master accounts" do
       {:ok, view, _html} = live(on_site(), "/en/auth?master_user=true")
       assert assigns(view).current_tenant == nil
+    end
 
+    # THE MASTER SIGN-IN LASTS FOR ITS OWN PAGE: a sign-in page opened after it without the flag is
+    # the site's, so a site account's sign-in link is sent to that account.
+    test "is the site's on a sign-in page opened after the master sign-in without the flag", %{
+      site: site
+    } do
       {:ok, view, _html} =
         on_site() |> Plug.Test.init_test_session(%{master_mode: true}) |> live("/en/auth")
 
-      assert assigns(view).current_tenant == nil
+      assert assigns(view).current_tenant == site.id
     end
 
     test "and the site's again on any page that is not a sign-in page", %{

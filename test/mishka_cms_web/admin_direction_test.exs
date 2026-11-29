@@ -62,25 +62,30 @@ defmodule MishkaCmsWeb.AdminDirectionTest do
     assert dashboard(admin, "en") =~ ~s(<html lang="en" dir="ltr")
   end
 
-  # THE SIGN-OUT PAGE IS ONE OF THE SITE'S, so it is in the language its admin reads the site in —
-  # not the one the dashboard is drawn in.
-  test "Sign out is the site's page in the language the admin reads the site in", %{
+  # ONE PRESS SIGNS OUT, in any language: the menu's Sign out is the DELETE of the sign-out route,
+  # which has one address, and the sign-out page that asks first is only for a plain GET.
+  test "Sign out is a DELETE of the sign-out route in every language", %{
     admin: admin,
     site: site
   } do
     {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
     on_exit(fn -> SettingsState.delete(site.id, "site.languages") end)
 
-    assert sign_out(dashboard(admin, "en", %{Languages.session() => "fa"})) == "/fa/auth/sign-out"
+    assert sign_out(dashboard(admin, "en", %{Languages.session() => "fa"})) == "/auth/sign-out"
     assert sign_out(dashboard(admin, "fa", %{Languages.session() => "en"})) == "/auth/sign-out"
   end
 
   defp sign_out(html) do
-    html
-    |> LazyHTML.from_document()
-    |> LazyHTML.query("#admin-sign-out")
-    |> LazyHTML.attribute("href")
-    |> hd()
+    form =
+      html
+      |> LazyHTML.from_document()
+      |> LazyHTML.query("#admin-sign-out-form")
+
+    assert form |> LazyHTML.query("input[name='_method']") |> LazyHTML.attribute("value") == [
+             "delete"
+           ]
+
+    form |> LazyHTML.attribute("action") |> hd()
   end
 
   defp dashboard(admin, language, session \\ %{}) do
