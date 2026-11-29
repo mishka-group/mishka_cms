@@ -130,8 +130,14 @@ defmodule MishkaCmsWeb.Router do
     scope "/dev" do
       pipe_through :browser
 
-      live_dashboard "/dashboard", metrics: MishkaCmsWeb.Telemetry
-      forward "/mailbox", Plug.Swoosh.MailboxPreview
+      # Both draw their own inline script and style: they carry the page's CSP nonce, so the site's
+      # policy (script and style by nonce only) lets them run.
+      live_dashboard "/dashboard",
+        metrics: MishkaCmsWeb.Telemetry,
+        csp_nonce_assign_key: %{img: :csp_nonce, script: :csp_nonce, style: :csp_nonce}
+
+      forward "/mailbox", Plug.Swoosh.MailboxPreview,
+        csp_nonce_assign_key: %{script: :csp_nonce, style: :csp_nonce}
     end
   end
 
