@@ -88,6 +88,23 @@ defmodule MishkaCmsWeb.LiveSocketDisconnectTest do
       assert_disconnected(user)
     end
 
+    # ANOTHER TAB, STILL OPEN: its socket is cut, and the session it comes back with still holds the
+    # token it was drawn with, which signing out revoked — so it comes back as nobody, and the page
+    # only a signed-in visitor may open sends it to sign in.
+    test "another tab comes back from the cut as nobody", %{site: site} do
+      user = member!(site, [])
+      watch(user)
+      tab = user |> sign_in() |> Phoenix.ConnTest.recycle() |> with_host()
+
+      {:ok, view, _html} = live(tab, "/auth/sign-out")
+      assert has_element?(view, "#auth-sign-out-form")
+
+      assert redirected_to(delete(tab, "/auth/sign-out")) == "/"
+      assert_disconnected(user)
+
+      assert {:error, {:redirect, %{to: "/auth"}}} = live(tab, "/auth/sign-out")
+    end
+
     test "leaves the session with nothing to reconnect under", %{site: site} do
       conn =
         site
