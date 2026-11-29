@@ -245,6 +245,49 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
       refute after_html =~ to_string(user.email)
     end
 
+    # THE ADMIN TOPBAR'S SIGN OUT carries no `return_to`, so a master goes home, and home says why
+    # they are there: the flash survives the redirect into the page's first render and its live one.
+    test "a master who signs out in the admin topbar lands home told they are signed out" do
+      master = create_user!(site_id: nil)
+
+      master
+      |> Ash.Changeset.for_update(
+        :assign_permissions,
+        %{permission_ids: [permission!("admin:dashboard:*").id]},
+        authorize?: false
+      )
+      |> Ash.update!()
+
+      dashboard =
+        on_site()
+        |> Plug.Test.init_test_session(%{master_mode: true})
+        |> AshAuthentication.Plug.Helpers.store_in_session(master)
+        |> get("/admin/dashboard")
+
+      [form] =
+        Regex.run(
+          ~r/<form[^>]*id="admin-sign-out-form"[^>]*>.*?<\/form>/s,
+          html_response(dashboard, 200)
+        )
+
+      assert [_, token] = Regex.run(~r/name="_csrf_token"[^>]*value="([^"]+)"/, form)
+
+      signed_out =
+        dashboard
+        |> Phoenix.ConnTest.recycle()
+        |> with_site_host()
+        |> delete("/auth/sign-out", %{"_csrf_token" => token})
+
+      assert redirected_to(signed_out) == "/"
+
+      {:ok, view, html} =
+        signed_out |> Phoenix.ConnTest.recycle() |> with_site_host() |> live("/")
+
+      assert html =~ "You are now signed out"
+      assert render(view) =~ "You are now signed out"
+      assert html =~ ~r/<a href="\/auth"[^>]*>\s*Sign in\s*<\/a>/
+    end
+
     test "offers an admin the console and their account settings", %{site: site} do
       admin = create_user!(site_id: site.id)
 
