@@ -16,6 +16,7 @@ if Code.ensure_loaded?(FileSystem) do
     use GenServer
     require Logger
     alias MishkaCmsCore.Runtime.Compilers.{TailwindCompiler, JavaScriptCompiler}
+    alias MishkaCmsCore.Runtime.States.AssetsState
 
     ####################################################################################
     ########################### (▰˘◡˘▰) Client API (▰˘◡˘▰) #############################
@@ -125,6 +126,7 @@ if Code.ensure_loaded?(FileSystem) do
     @impl true
     def handle_info(:compile, state) do
       Logger.debug("⚡ Recompiling assets due to file changes...")
+      before = asset_hashes(state.site_names)
 
       # Invalidate the shared-base CSS cache so newly-typed classes from
       # host-app .ex/.heex files (which feed the shared base via
@@ -164,7 +166,7 @@ if Code.ensure_loaded?(FileSystem) do
 
       Logger.debug("🏁 Recompilation completed: #{successes} successes, #{failures} failures")
 
-      trigger_browser_reload()
+      reload_if_changed(before, state.site_names)
 
       {:noreply, %{state | debounce_timer: nil}}
     end
@@ -376,6 +378,7 @@ if Code.ensure_loaded?(FileSystem) do
 
         :compile_now ->
           Logger.debug("⚡ Recompiling assets due to file changes...")
+          before = asset_hashes(site_names)
 
           # Invalidate shared-base CSS cache — see :compile handler comment.
           TailwindCompiler.delete_shared_base_css()
@@ -404,7 +407,7 @@ if Code.ensure_loaded?(FileSystem) do
             end
           end)
 
-          trigger_browser_reload()
+          reload_if_changed(before, site_names)
 
           file_watcher_loop(site_names, watcher_pid, debounce_ms, nil)
 
@@ -636,6 +639,38 @@ if Code.ensure_loaded?(FileSystem) do
       stop()
       :timer.sleep(100)
       start_link(opts)
+    end
+
+    @doc """
+    The hash of every asset a recompile rebuilds, as `AssetsState` holds it now: the shared-base CSS
+    and each of `site_names`' CSS and JS, keyed by `{id, type}`, `nil` for one not built yet.
+
+    Taken before and after a recompile, the two maps say whether the browser would draw anything
+    new (`reload?/2`).
+    """
+    @spec asset_hashes([String.t()]) :: %{{String.t(), String.t()} => String.t() | nil}
+    def asset_hashes(site_names) do
+      [{"__shared_base__", "css"} | Enum.flat_map(site_names, &[{&1, "css"}, {&1, "js"}])]
+      |> Map.new(fn {id, type} = key -> {key, AssetsState.get!(id, type)[:hash]} end)
+    end
+
+    @doc """
+    Whether a recompile changed an asset the browser is drawn with: `true` when the hashes taken
+    after it (`asset_hashes/1`) differ from those taken before.
+
+    An edit that leaves every stylesheet and script as it was reloads nothing, so open tabs keep
+    their state, a flash shown once included. A recompile that failed keeps the last good asset
+    and its hash, so it reloads nothing either.
+    """
+    @spec reload?(map(), map()) :: boolean()
+    def reload?(before, now), do: before != now
+
+    defp reload_if_changed(before, site_names) do
+      now = asset_hashes(site_names)
+
+      if reload?(before, now),
+        do: trigger_browser_reload(),
+        else: Logger.debug("⏭️ Assets unchanged, open tabs are not reloaded")
     end
 
     # Runtime CSS/JS live in AssetsState (in-memory), so phoenix_live_reload has
