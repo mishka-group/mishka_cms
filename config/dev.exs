@@ -27,6 +27,9 @@ config :mishka_cms, MishkaCmsWeb.Endpoint,
   http: [ip: {0, 0, 0, 0}, port: String.to_integer(System.get_env("PORT") || "4000")],
   check_origin: false,
   code_reloader: true,
+  # Phoenix's default list, with `:ash_signals` first, so a listener added while the server runs
+  # is found on the next reload.
+  reloadable_compilers: [:ash_signals, :phoenix_live_view, :gettext, :elixir, :app],
   debug_errors: false,
   secret_key_base: "w745hNwPTNToyTAJMDZXQLdbCTGyscON2cz/qaH3QxlfvMMJl1PaHqP+MjdAhGyE",
   watchers: [
