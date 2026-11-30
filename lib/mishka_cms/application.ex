@@ -30,10 +30,14 @@ defmodule MishkaCms.Application do
           MishkaCmsWeb.Telemetry,
           MishkaCms.Repo,
           {DNSCluster, query: Application.get_env(:mishka_cms, :dns_cluster_query) || :ignore},
+          # Every extension's declared queues join the host's (BootHandler.extension_queues/2),
+          # so an extension's AshOban triggers have their queue without being named here.
           {Oban,
            AshOban.config(
              Application.fetch_env!(:mishka_cms, :ash_domains),
-             Application.fetch_env!(:mishka_cms, Oban)
+             MishkaCmsCore.Runtime.Handlers.BootHandler.extension_queues(
+               Application.fetch_env!(:mishka_cms, Oban)
+             )
            )}
         ],
         # The ETS caches a request reads first (sites, settings, translations, redirects, signed-in
