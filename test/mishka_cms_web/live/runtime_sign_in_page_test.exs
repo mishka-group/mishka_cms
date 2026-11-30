@@ -134,11 +134,17 @@ defmodule MishkaCmsWeb.RuntimeSignInPageTest do
     test "is nobody's for a visitor who asked the master site for the master accounts" do
       {:ok, view, _html} = live(on_site(), "/en/auth?master_user=true")
       assert assigns(view).current_tenant == nil
+    end
 
+    # THE MASTER SIGN-IN LASTS FOR ITS OWN PAGE: a sign-in page opened after it without the flag is
+    # the site's, so a site account's sign-in link is sent to that account.
+    test "is the site's on a sign-in page opened after the master sign-in without the flag", %{
+      site: site
+    } do
       {:ok, view, _html} =
         on_site() |> Plug.Test.init_test_session(%{master_mode: true}) |> live("/en/auth")
 
-      assert assigns(view).current_tenant == nil
+      assert assigns(view).current_tenant == site.id
     end
 
     test "and the site's again on any page that is not a sign-in page", %{
@@ -164,6 +170,35 @@ defmodule MishkaCmsWeb.RuntimeSignInPageTest do
       conn = signed_in_as(create_user!(site_id: site.id))
 
       assert {:error, {:redirect, %{to: "/"}}} = live(conn, "/en/auth")
+    end
+
+    # SIGNED IN IN ANOTHER TAB, then sent to sign in by a page that wanted them back: they go back
+    # to that page, as signing in would have taken them, and home for anything not signed here.
+    test "sends a signed-in visitor on to the page a signed return_to names", %{
+      site: site,
+      plain: plain
+    } do
+      conn = signed_in_as(create_user!(site_id: site.id))
+      token = MishkaCmsCoreWeb.ReturnTo.sign(MishkaCmsWeb.Endpoint, en(plain))
+      asked = "/en/auth?" <> URI.encode_query(%{"return_to" => token})
+
+      assert {:error, {:redirect, %{to: to}}} = live(conn, asked)
+      assert to == en(plain)
+
+      {:ok, view, _html} = live(conn, en(plain))
+      assert {:error, {:redirect, %{to: ^to}}} = render_patch(view, asked)
+
+      for forgery <- [
+            en(plain),
+            "//evil.example",
+            "https://evil.example",
+            Phoenix.Token.sign(MishkaCmsWeb.Endpoint, "return_to", "//evil.example")
+          ] do
+        query = URI.encode_query(%{"return_to" => forgery})
+
+        assert {:error, {:redirect, %{to: "/"}}} = live(conn, "/en/auth?" <> query),
+               "a signed-in visitor went on to #{forgery}"
+      end
     end
 
     test "a page without the mark opens for them", %{site: site, plain: plain} do

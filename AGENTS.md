@@ -71,6 +71,21 @@ without it should add `{:usage_rules, "~> <newest>", only: [:dev]}` and a `usage
 6. **Newest versions**: every dependency at its newest release; JS through bun; every TipTap package
    on one version.
 7. **No private repository names** in this public repo.
+8. **Generate with Igniter**: a project, dependency, resource, domain or install step comes from an
+   Igniter task (`mix igniter.new`, `mix igniter.install <package>`, `mix ash.gen.resource`,
+   `mix igniter.gen.task`), then `mix ash.codegen <name>` for migrations; never plain `mix new` or a
+   hand edit of `mix.exs`. Before writing any Igniter code (a task, an installer, a generator), read
+   how Mishka Chelekom does it: its mix tasks are the best source to learn Igniter from
+   (https://github.com/mishka-group/mishka_chelekom/tree/master/lib/mix/tasks), with its docs
+   (https://hexdocs.pm/mishka_chelekom) and Igniter's (https://igniter.hexdocs.pm/readme.html).
+9. **Every macro is a Spark DSL, an Ash extension when it can be**: a DSL, a `use` that writes code or
+   any `defmacro` that declares something is built with Spark (`Spark.Dsl`, `Spark.Dsl.Extension`:
+   sections, entities, transformers, verifiers, an `Info` module), never hand-written macros. When it
+   configures a resource or a domain, make it an Ash extension (`extensions: [...]`), as
+   `GuardedStruct.AshResource` and `MishkaGervaz.Resource` are. Plain `defmacro` stays only where
+   Spark has no place (an `ExUnit.CaseTemplate`, a one-line guard). Before a commit that touches a
+   DSL, run `mix spark.formatter`, `mix spark.cheat_sheets` and `mix spark.replace_doc_links`, then
+   `mix format`.
 
 ## Planning
 

@@ -31,8 +31,16 @@ export function boot(Hooks) {
     .getAttribute("content");
 
   // The hooks a site's bundle handed over come first, so the admin's own win any name both use.
+  //
+  // A TAB SIGNED OUT ELSEWHERE RELOADS WITHIN TWO SECONDS. Signing out, a password change or a
+  // permission taken away cuts every socket of the account (`MishkaCmsCore.Accounts.LiveSockets`),
+  // and LiveView reloads a page whose socket the server closed only after a jitter, 5 to 10 seconds
+  // by default, in which the old page still shows the visitor as signed in. The jitter still
+  // spreads the reloads of many tabs cut at once.
   const liveSocket = new LiveSocket("/live", Socket, {
     longPollFallbackMs: 2500,
+    reloadJitterMin: 300,
+    reloadJitterMax: 2000,
     params: { _csrf_token: csrfToken },
     hooks: { ...colocatedHooks, ...handedOverHooks(), ...Hooks },
   });
