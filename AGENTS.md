@@ -71,6 +71,13 @@ without it should add `{:usage_rules, "~> <newest>", only: [:dev]}` and a `usage
 6. **Newest versions**: every dependency at its newest release; JS through bun; every TipTap package
    on one version.
 7. **No private repository names** in this public repo.
+8. **Generate with Igniter**: a project, dependency, resource, domain or install step comes from an
+   Igniter task (`mix igniter.new`, `mix igniter.install <package>`, `mix ash.gen.resource`,
+   `mix igniter.gen.task`), then `mix ash.codegen <name>` for migrations; never plain `mix new` or a
+   hand edit of `mix.exs`. Before writing any Igniter code (a task, an installer, a generator), read
+   how Mishka Chelekom does it: its mix tasks are the best source to learn Igniter from
+   (https://github.com/mishka-group/mishka_chelekom/tree/master/lib/mix/tasks), with its docs
+   (https://hexdocs.pm/mishka_chelekom) and Igniter's (https://igniter.hexdocs.pm/readme.html).
 
 ## Planning
 
