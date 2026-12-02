@@ -1,0 +1,42 @@
+## This file is a PO Template file.
+##
+## "msgid"s here are often extracted from source code.
+## Add new messages manually only if they're dynamic
+## messages that can't be statically extracted.
+##
+## Run "mix gettext.extract" and "mix mishka_cms_core.gettext.collect" to bring
+## this file up to date. Leave "msgstr"s empty as changing them here has no
+## effect: edit them in PO (.po) files instead.
+#
+msgid ""
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:36
+#, elixir-autogen, elixir-format
+msgid "has no letters or digits to make a slug from"
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:69
+#, elixir-autogen, elixir-format
+msgid "is not a string value"
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:51
+#, elixir-autogen, elixir-format
+msgid "is not valid UTF-8 text"
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:48
+#, elixir-autogen, elixir-format
+msgid "mixes writing systems inside one word"
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:55
+#, elixir-autogen, elixir-format
+msgid "uses a site language the slug does not know: %{code}"
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:41
+#, elixir-autogen, elixir-format
+msgid "uses letters or digits that the site languages do not allow in a slug"
+msgstr ""
