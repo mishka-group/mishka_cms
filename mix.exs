@@ -10,6 +10,9 @@ defmodule MishkaCms.MixProject do
   def project do
     [
       app: :mishka_cms,
+      # `mix mishka_cms_core.gettext.collect` writes the installed packages' words as `deps/...`
+      # references, which `mix gettext.extract` keeps.
+      gettext: [excluded_refs_from_purging: ~r{^deps/}],
       version: @version,
       name: "Mishka CMS",
       description: description(),
@@ -29,7 +32,9 @@ defmodule MishkaCms.MixProject do
       aliases: aliases(),
       deps: deps(),
       usage_rules: usage_rules(),
-      compilers: [:phoenix_live_view] ++ Mix.compilers(),
+      # `:ash_signals` finds every listener of each Ash signal, across the extensions, once per
+      # build (Ash's signals guide, "Setup").
+      compilers: [:ash_signals, :phoenix_live_view] ++ Mix.compilers(),
       listeners: [Phoenix.CodeReloader],
       consolidate_protocols: Mix.env() != :dev,
       # `lib/mix/` calls `Mix`, and `test/support` (compiled in :test, where `mix ci` runs dialyzer)
@@ -217,7 +222,14 @@ defmodule MishkaCms.MixProject do
 
   defp aliases do
     [
-      setup: ["deps.get", "ash.setup", "assets.setup", "assets.build", "run priv/repo/seeds.exs"],
+      setup: [
+        "deps.get",
+        "ash.setup",
+        "assets.setup",
+        "assets.build",
+        "mishka_cms_core.gettext.collect",
+        "run priv/repo/seeds.exs"
+      ],
       # Once per clone: the commit hook in `.githooks/` (format and credo on the staged files).
       hooks: ["cmd git config core.hooksPath .githooks"],
       "ecto.setup": ["ecto.create", "ecto.migrate", "run priv/repo/seeds.exs"],

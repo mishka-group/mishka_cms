@@ -17,7 +17,8 @@ defmodule MishkaCmsWeb.AuthRateLimitTest do
 
   The suite's `limit:` override is lifted and the settings set low, two tries per account and five
   per address, and every test comes from an address and uses accounts and a site of its own, so no
-  test spends another's allowance.
+  test spends another's allowance. The cooldown between two mails to one address is off: the core's
+  own tests cover it (`security.reset_request_cooldown`, `security.magic_link_cooldown`).
 
   `async: false` — the application environment, the settings cache, the install flag, `SiteState`
   and the mailbox are process-global.
@@ -46,6 +47,9 @@ defmodule MishkaCmsWeb.AuthRateLimitTest do
         do: SettingsState.put(nil, "security.#{action}_per_#{scope}", %{"value" => limit})
 
     SettingsState.put(nil, "security.change_password_per_account", %{"value" => 2})
+
+    for action <- ~w(reset_request magic_link),
+        do: SettingsState.put(nil, "security.#{action}_cooldown", %{"value" => 0})
 
     Install.mark_installed!()
     :ok = Swoosh.TestAssertions.set_swoosh_global()

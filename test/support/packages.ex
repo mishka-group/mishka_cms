@@ -20,23 +20,34 @@ defmodule MishkaCms.Test.Packages do
 
   import ExUnit.Assertions, only: [flunk: 1]
 
-  @all [
-    :mishka_cms_core,
-    :mishka_cms_builder,
-    :mishka_blog,
-    :mishka_document,
-    :mishka_gervaz,
-    :mishka_cms_auth_google,
-    :mishka_cms_auth_github,
-    :mishka_cms_auth_slack,
-    :mishka_cms_auth_discord
-  ]
+  @doc """
+  The core and every extension this project installed: each dependency that depends on
+  `:mishka_cms_core` (the visual page builder, Blog, Document, the sign-in providers, and any other
+  a site adds). Read from Mix, so a site that leaves an extension out checks one fewer, and one
+  added later is checked without being named here.
+  """
+  def extensions do
+    dependents = for {app, deps} <- Mix.Project.deps_tree(), :mishka_cms_core in deps, do: app
+
+    Enum.sort([:mishka_cms_core | dependents])
+  end
 
   @doc """
-  Every Mishka package this project loads: the engine, the visual page builder, the blog and
-  documentation extensions, Mishka Gervaz and the four sign-in providers.
+  Every Mishka package this project loads that a cross-package check reads: `extensions/0` and
+  Mishka Gervaz.
   """
-  def all, do: @all
+  def all, do: Enum.sort([:mishka_gervaz | extensions()])
+
+  @doc """
+  The modules of every app in `apps`, loaded.
+  """
+  def modules(apps) do
+    for app <- apps,
+        {:ok, modules} = :application.get_key(app, :modules),
+        module <- modules,
+        Code.ensure_loaded?(module),
+        do: module
+  end
 
   @doc """
   The directory of `app`: `__extensions/<app>` for a local checkout, `deps/<app>` for a Hex package,

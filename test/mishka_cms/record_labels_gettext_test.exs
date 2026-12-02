@@ -7,31 +7,20 @@ defmodule MishkaCms.RecordLabelsGettextTest do
   Every record a refusal names by its `:label` — "That layout is not one this site can use." — can
   be translated.
 
-  `SameSiteReference`, `SameWorkspaceVersion` and the blog's `RestoreVersion` put their `:label` into
-  a sentence through the `errors` Gettext domain of `MishkaCmsCore.Gettext`. A label is an option on
-  a resource, not a string Gettext can extract, so each one is written into the core's
-  `priv/gettext/errors.pot` by hand. This finds every label the host's resources declare, in every
-  extension, so one added later and not written there fails here.
-
-  The file ships in the core package from 0.0.2. The 0.0.1 release on Hex has no `priv/gettext`, so
-  with that release this test fails to find it.
+  A validation or change that takes a `:label` (`SameSiteReference` in the core, and the like in an
+  extension) puts it into a sentence through the `errors` Gettext domain of `MishkaCmsCore.Gettext`, which reads the site's
+  catalog. Each extension marks its labels with `dgettext_noop("errors", ...)`, and
+  `mix mishka_cms_core.gettext.collect` writes them into this site's `priv/gettext/errors.pot`. This
+  finds every label the host's resources declare, in every extension, so one added later and not
+  marked, or not collected, fails here.
 
   This lives here rather than in each extension because only this project has every extension
   compiled at once.
   """
   use ExUnit.Case, async: true
 
-  alias MishkaCms.Test.Packages
-  alias MishkaCmsCore.Runtime.Resources.Validations.SameSiteReference
-
-  @labelled [
-    SameSiteReference,
-    MishkaDocument.Resources.Validations.SameWorkspaceVersion,
-    MishkaBlog.Resources.Changes.RestoreVersion
-  ]
-
-  test "every label a refusal names is a msgid of the core's errors domain" do
-    pot = Packages.file!(:mishka_cms_core, "priv/gettext/errors.pot")
+  test "every label a refusal names is a msgid of the site's errors domain" do
+    pot = Application.app_dir(:mishka_cms, "priv/gettext/errors.pot")
 
     msgids =
       pot
@@ -43,7 +32,6 @@ defmodule MishkaCms.RecordLabelsGettextTest do
 
     assert "layout" in labels
     assert "section" in labels
-    assert "blogger profile" in labels
 
     missing = Enum.reject(labels, &MapSet.member?(msgids, &1))
 
@@ -54,10 +42,8 @@ defmodule MishkaCms.RecordLabelsGettextTest do
   defp declared_labels do
     MishkaCmsCore.Activity.Discovery.resources()
     |> Enum.flat_map(&declared/1)
-    |> Enum.flat_map(fn
-      {module, opts} when module in @labelled -> List.wrap(opts[:label])
-      _other -> []
-    end)
+    |> Enum.map(fn {_module, opts} -> opts[:label] end)
+    |> Enum.filter(&is_binary/1)
     |> Enum.uniq()
     |> Enum.sort()
   end

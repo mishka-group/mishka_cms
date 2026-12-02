@@ -16,6 +16,8 @@ msgid "has already been taken"
 msgstr ""
 
 ## From Ecto.Changeset.put_change/3
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/page_form/_rules.ex:182
+#: deps/mishka_gervaz/lib/mishka_gervaz/errors.ex:248
 msgid "is invalid"
 msgstr ""
 
@@ -36,6 +38,7 @@ msgid "is reserved"
 msgstr ""
 
 ## From Ecto.Changeset.validate_confirmation/3
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/page_form/_rules.ex:152
 msgid "does not match confirmation"
 msgstr ""
 
@@ -99,9 +102,11 @@ msgstr ""
 msgid "must be greater than %{number}"
 msgstr ""
 
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/page_form/_rules.ex:63
 msgid "must be less than or equal to %{number}"
 msgstr ""
 
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/page_form/_rules.ex:62
 msgid "must be greater than or equal to %{number}"
 msgstr ""
 
@@ -143,4 +148,2639 @@ msgstr ""
 #: lib/mishka_cms_web/live/install_live.ex:3330
 #, elixir-autogen, elixir-format
 msgid "must be at least 8 characters"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/interface_declaration.ex:78
+#, elixir-autogen, elixir-format
+msgid "#%{number} attribute: %{detail}"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/interface_declaration.ex:79
+#, elixir-autogen, elixir-format
+msgid "#%{number} slot: %{detail}"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/tenant_isolation.ex:114
+#, elixir-autogen, elixir-format
+msgid "%{field} is required"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:289
+#, elixir-autogen, elixir-format
+msgid "%{kind} '%{name}'"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:146
+#, elixir-autogen, elixir-format
+msgid "%{location}%{noun} cannot hold %{names} — it is a live component, and a live component only runs on a page."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:153
+#, elixir-autogen, elixir-format
+msgid "%{location}%{noun} cannot hold %{names} — they are a live component, and a live component only runs on a page."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/page_state_names.ex:65
+#, elixir-autogen, elixir-format
+msgid "%{name} is an assign the runtime already sets; choose another name."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/page_state_names.ex:70
+#, elixir-autogen, elixir-format
+msgid "%{name} is not an assign name: start with a lowercase letter, then letters, digits or _."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:262
+#, elixir-autogen, elixir-format
+msgid "%{name} is used by %{referrers} and %{others} more — a live component only runs on a page."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:255
+#, elixir-autogen, elixir-format
+msgid "%{name} is used by %{referrers} — a live component only runs on a page."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:293
+#, elixir-autogen, elixir-format
+msgid "%{referrer} (archived)"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/tenant_isolation.ex:168
+#, elixir-autogen, elixir-format
+msgid "%{resource} not found or does not belong to your site (field: %{field})"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:3260
+#, elixir-autogen, elixir-format
+msgid "A blog post with this language already exists in this language group."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/destroy_clones.ex:93
+#, elixir-autogen, elixir-format
+msgid "A cloned version was not deleted."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:2247
+#, elixir-autogen, elixir-format
+msgid "A collection with this language already exists in this language group."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1715
+#, elixir-autogen, elixir-format
+msgid "A comment is a user's or a guest's, not both."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1160
+#, elixir-autogen, elixir-format
+msgid "A comment needs its author or the guest's name."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1125
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1158
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1188
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1229
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1450
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1479
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1651
+#, elixir-autogen, elixir-format
+msgid "A component"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/folder_parent.ex:40
+#, elixir-autogen, elixir-format
+msgid "A folder cannot go inside itself."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/folder_parent.ex:46
+#, elixir-autogen, elixir-format
+msgid "A folder cannot go inside one of its own folders."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1165
+#, elixir-autogen, elixir-format
+msgid "A guest's email needs the guest's name."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:901
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:935
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:966
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1001
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1382
+#, elixir-autogen, elixir-format
+msgid "A layout"
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/__validations/site_scoped_document.ex:63
+#, elixir-autogen, elixir-format
+msgid "A note about a page belongs to one site, so it needs that site."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/__validations/site_scoped_document.ex:67
+#, elixir-autogen, elixir-format
+msgid "A note about an error page belongs to one site, so it needs that site."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/__validations/site_scoped_document.ex:73
+#, elixir-autogen, elixir-format
+msgid "A note about this belongs to one site, so it needs that site."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/__validations/parent_belongs_to_document.ex:44
+#, elixir-autogen, elixir-format
+msgid "A note cannot be a reply to itself."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/page_comment.ex:95
+#, elixir-autogen, elixir-format
+msgid "A note needs something in it, and under 4000 characters."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2309
+#, elixir-autogen, elixir-format
+msgid "A page cannot be both its document's front page and a group."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2747
+#, elixir-autogen, elixir-format
+msgid "A page with this language already exists in this language group."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/redirects.ex:582
+#, elixir-autogen, elixir-format
+msgid "A redirect cannot send an address to itself."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/redirects.ex:418
+#, elixir-autogen, elixir-format
+msgid "A rewrite serves a page or a media file of this site: enter its path, starting with /, with no query. The CMS's own addresses cannot be served."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/redirects.ex:556
+#, elixir-autogen, elixir-format
+msgid "A rewritten file must be one of this site's media files, under /uploads/<site>/media/."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2946
+#, elixir-autogen, elixir-format
+msgid "A section with this language already exists in this language group."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/tenant_context.ex:178
+#, elixir-autogen, elixir-format
+msgid "A site user can act only on their own site."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/snippet.ex:62
+#, elixir-autogen, elixir-format
+msgid "A snippet needs some markup to save."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/snippet.ex:431
+#, elixir-autogen, elixir-format
+msgid "A snippet with that name is already saved here."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1931
+#, elixir-autogen, elixir-format
+msgid "A tag with this language already exists in this language group."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/path_format.ex:97
+#, elixir-autogen, elixir-format
+msgid "A wildcard like *rest must start a path segment"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/redirects.ex:474
+#, elixir-autogen, elixir-format
+msgid "A wildcard such as p=* is a rule's whole query: write it alone."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:1867
+#, elixir-autogen, elixir-format
+msgid "A workspace with this language already exists in this language group."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/head_codes.ex:381
+#, elixir-autogen, elixir-format
+msgid "Add at least one page path, such as /pricing."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:946
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:980
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1015
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1051
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1417
+#, elixir-autogen, elixir-format
+msgid "An error page"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:1879
+#, elixir-autogen, elixir-format
+msgid "Another document in this language is read at this address."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:1021
+#, elixir-autogen, elixir-format
+msgid "Another folder in the same place already has this name."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2935
+#, elixir-autogen, elixir-format
+msgid "Another page of this version is already its front page."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:3246
+#, elixir-autogen, elixir-format
+msgid "Another post of this site already has this number."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2920
+#, elixir-autogen, elixir-format
+msgid "Another section under the same parent already has this slug."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/master_site_stays.ex:35
+#, elixir-autogen, elixir-format
+msgid "Another site is the master site. Use Set Master to move it to this one."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2193
+#, elixir-autogen, elixir-format
+msgid "Blog post is already archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2254
+#, elixir-autogen, elixir-format
+msgid "Blog post is not archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:3252
+#, elixir-autogen, elixir-format
+msgid "Blog post slug must be unique within a site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger_follower.ex:82
+#: deps/mishka_blog/lib/mishka_blog/resources/post_blogger.ex:112
+#: deps/mishka_blog/lib/mishka_blog/resources/team_member.ex:113
+#, elixir-autogen, elixir-format
+msgid "Blogger not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1351
+#, elixir-autogen, elixir-format
+msgid "Blogger profile is already archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1398
+#, elixir-autogen, elixir-format
+msgid "Blogger profile is not archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:2060
+#, elixir-autogen, elixir-format
+msgid "Blogger slug must be unique within a site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:957
+#, elixir-autogen, elixir-format
+msgid "Cannot activate archived site. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:251
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:297
+#, elixir-autogen, elixir-format
+msgid "Cannot add comments to a closed issue."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:256
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:302
+#, elixir-autogen, elixir-format
+msgid "Cannot add comments to a resolved issue."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/auto_apply_note_draft.ex:126
+#, elixir-autogen, elixir-format
+msgid "Cannot apply a draft of an archived note. Please unarchive the note first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/auto_apply_section_draft.ex:85
+#, elixir-autogen, elixir-format
+msgid "Cannot apply a draft of an archived page. Please unarchive the page first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:975
+#, elixir-autogen, elixir-format
+msgid "Cannot archive JS hook from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1286
+#, elixir-autogen, elixir-format
+msgid "Cannot archive component from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:971
+#, elixir-autogen, elixir-format
+msgid "Cannot archive global JS hook. Global JS hooks can only be archived by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1282
+#, elixir-autogen, elixir-format
+msgid "Cannot archive global component. Global components can only be archived by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1269
+#, elixir-autogen, elixir-format
+msgid "Cannot archive global layout. Global layouts can only be archived by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:1031
+#, elixir-autogen, elixir-format
+msgid "Cannot archive global stylesheet. Global stylesheets can only be archived by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1273
+#, elixir-autogen, elixir-format
+msgid "Cannot archive layout from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:1035
+#, elixir-autogen, elixir-format
+msgid "Cannot archive stylesheet from another site."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:1004
+#, elixir-autogen, elixir-format
+msgid "Cannot delete the latest version. Mark another version as latest first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1498
+#, elixir-autogen, elixir-format
+msgid "Cannot delete users from other sites."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1501
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1533
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1660
+#, elixir-autogen, elixir-format
+msgid "Cannot delete yourself."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/destroy_clones.ex:45
+#, elixir-autogen, elixir-format
+msgid "Cannot delete: %{version}, cloned from this version, is the latest. Mark another version as latest first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/auto_apply_note_draft.ex:155
+#, elixir-autogen, elixir-format
+msgid "Cannot determine section for note"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/head_code.ex:502
+#, elixir-autogen, elixir-format
+msgid "Cannot edit an archived entry. Restore it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:280
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:307
+#, elixir-autogen, elixir-format
+msgid "Cannot edit an archived folder. Restore it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:635
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:649
+#, elixir-autogen, elixir-format
+msgid "Cannot edit an archived redirect. Restore it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:724
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:757
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived JS hook. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1688
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1762
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived blog post. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1101
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1139
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived blogger profile. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1268
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1295
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived collection. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1272
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1472
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:365
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived comment. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1205
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1250
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived component. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1028
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1064
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived error page. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:734
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived issue. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:978
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1014
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived layout. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1146
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1171
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived media. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1213
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived note draft. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:518
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived note. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1566
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1624
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived page. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1315
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived section draft. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:938
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived site. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:748
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:780
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived stylesheet. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1032
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1056
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:600
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:626
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived tag. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1032
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1072
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived team. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:1159
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:1188
+#, elixir-autogen, elixir-format
+msgid "Cannot edit archived workspace. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:737
+#, elixir-autogen, elixir-format
+msgid "Cannot modify JS hook from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1218
+#, elixir-autogen, elixir-format
+msgid "Cannot modify component from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:733
+#, elixir-autogen, elixir-format
+msgid "Cannot modify global JS hook. Global JS hooks can only be modified by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1214
+#, elixir-autogen, elixir-format
+msgid "Cannot modify global component. Global components can only be modified by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:984
+#, elixir-autogen, elixir-format
+msgid "Cannot modify global layout. Global layouts can only be modified by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:756
+#, elixir-autogen, elixir-format
+msgid "Cannot modify global stylesheet. Global stylesheets can only be modified by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:988
+#, elixir-autogen, elixir-format
+msgid "Cannot modify layout from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:760
+#, elixir-autogen, elixir-format
+msgid "Cannot modify stylesheet from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1014
+#, elixir-autogen, elixir-format
+msgid "Cannot permanently delete JS hook from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1497
+#, elixir-autogen, elixir-format
+msgid "Cannot permanently delete component from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1009
+#, elixir-autogen, elixir-format
+msgid "Cannot permanently delete global JS hook. Global JS hooks can only be deleted by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1492
+#, elixir-autogen, elixir-format
+msgid "Cannot permanently delete global component. Global components can only be deleted by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1307
+#, elixir-autogen, elixir-format
+msgid "Cannot permanently delete global layout. Global layouts can only be deleted by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:1069
+#, elixir-autogen, elixir-format
+msgid "Cannot permanently delete global stylesheet. Only master users can."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1312
+#, elixir-autogen, elixir-format
+msgid "Cannot permanently delete layout from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:1074
+#, elixir-autogen, elixir-format
+msgid "Cannot permanently delete stylesheet from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:2166
+#, elixir-autogen, elixir-format
+msgid "Cannot read file: %{reason}"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:625
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:659
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:680
+#, elixir-autogen, elixir-format
+msgid "Cannot restore a version of an archived folder. Restore the folder first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1283
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1312
+#, elixir-autogen, elixir-format
+msgid "Cannot restore a version of an archived note draft. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:582
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:611
+#, elixir-autogen, elixir-format
+msgid "Cannot restore a version of an archived note. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1391
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1429
+#, elixir-autogen, elixir-format
+msgid "Cannot restore a version of an archived section draft. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1815
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1856
+#, elixir-autogen, elixir-format
+msgid "Cannot restore a version of an archived section. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2413
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2465
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2491
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2545
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of archived blog post. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1536
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1583
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1609
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1658
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of archived blogger profile. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1590
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1611
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1628
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of archived component. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1405
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1440
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1461
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of archived error page. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1063
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1080
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1260
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of archived js_hook. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1345
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1362
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1547
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of archived layout. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1551
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1582
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1603
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of archived media. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1989
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2029
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2050
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of archived page. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1432
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1486
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of archived tag. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1508
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1555
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1584
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of archived team. Please unarchive it first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1640
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of component from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1585
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of global component. Global components can only be modified by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1058
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of global js_hook. Global js_hooks can only be modified by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1340
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of global layout. Global layouts can only be modified by master users."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1092
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of js_hook from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1374
+#, elixir-autogen, elixir-format
+msgid "Cannot restore version of layout from another site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:1024
+#, elixir-autogen, elixir-format
+msgid "Cannot set archived site as master."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__validates/section_or_section_draft.ex:35
+#, elixir-autogen, elixir-format
+msgid "Cannot specify both section_id and section_draft_id."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1358
+#, elixir-autogen, elixir-format
+msgid "Cannot update users from other sites."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:178
+#, elixir-autogen, elixir-format
+msgid "Clause %{index}: "
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version_lineage.ex:75
+#, elixir-autogen, elixir-format
+msgid "Cloned at timestamp cannot be in the future."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1276
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1303
+#, elixir-autogen, elixir-format
+msgid "Collection cannot be its own parent."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1471
+#, elixir-autogen, elixir-format
+msgid "Collection is already archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1533
+#, elixir-autogen, elixir-format
+msgid "Collection is not archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/post_collection.ex:100
+#, elixir-autogen, elixir-format
+msgid "Collection not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:2239
+#, elixir-autogen, elixir-format
+msgid "Collection slug must be unique within a site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1280
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1480
+#, elixir-autogen, elixir-format
+msgid "Comment cannot be its own parent."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:146
+#, elixir-autogen, elixir-format
+msgid "Comment content cannot be empty."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1435
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:473
+#, elixir-autogen, elixir-format
+msgid "Comment is already archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1509
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:547
+#, elixir-autogen, elixir-format
+msgid "Comment is not archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment_vote.ex:81
+#: deps/mishka_blog/lib/mishka_blog/resources/comment_vote.ex:89
+#: deps/mishka_blog/lib/mishka_blog/resources/comment_vote.ex:104
+#, elixir-autogen, elixir-format
+msgid "Comment not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1273
+#, elixir-autogen, elixir-format
+msgid "Component is already archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1468
+#, elixir-autogen, elixir-format
+msgid "Component is not archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:2341
+#, elixir-autogen, elixir-format
+msgid "Component name must be unique within a site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:65
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:86
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:66
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:84
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:130
+#, elixir-autogen, elixir-format
+msgid "Content cannot be empty."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:90
+#, elixir-autogen, elixir-format
+msgid "Description cannot be empty."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:128
+#, elixir-autogen, elixir-format
+msgid "Display name must be between 1 and 255 characters."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:136
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:117
+#, elixir-autogen, elixir-format
+msgid "Display order must be non-negative."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__validates/document_address.ex:73
+#, elixir-autogen, elixir-format
+msgid "Documents without an address of their own are read under /docs. Choose an address outside it, such as /product/docs."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/hook_packages.ex:42
+#, elixir-autogen, elixir-format
+msgid "Each module needs a file name like name.js and its content."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/head_codes.ex:373
+#, elixir-autogen, elixir-format
+msgid "Each origin is https:// and a host, with an optional port, and nothing after it."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/hook_packages.ex:33
+#, elixir-autogen, elixir-format
+msgid "Each package needs an npm name, an exact version, its path in node_modules and a sha512 integrity hash."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/element_css_rules.ex:61
+#, elixir-autogen, elixir-format
+msgid "Element CSS must map each element's scope to its CSS."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/redirects.ex:398
+#, elixir-autogen, elixir-format
+msgid "Enter a path on this site starting with /, or a full http:// or https:// address."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/redirects.ex:387
+#, elixir-autogen, elixir-format
+msgid "Enter an address on this site, such as /old-page."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:848
+#, elixir-autogen, elixir-format
+msgid "Enter where this rule sends or serves the address."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/error_status_once.ex:67
+#, elixir-autogen, elixir-format
+msgid "Entry %{number} is a second %{status} page. Keep one entry for each status."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1188
+#, elixir-autogen, elixir-format
+msgid "Error page is already archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1255
+#, elixir-autogen, elixir-format
+msgid "Error page is not archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1873
+#, elixir-autogen, elixir-format
+msgid "Error page name must be unique within a site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/page_state_names.ex:78
+#, elixir-autogen, elixir-format
+msgid "Every state entry needs a name."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:2382
+#, elixir-autogen, elixir-format
+msgid "Failed to replace file: %{reason}"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:2335
+#, elixir-autogen, elixir-format
+msgid "Failed to save file: %{reason}"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:2330
+#, elixir-autogen, elixir-format
+msgid "Failed to save file: not a folder of its site's own"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:2143
+#, elixir-autogen, elixir-format
+msgid "File size exceeds the maximum of %{max} MB."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:2155
+#, elixir-autogen, elixir-format
+msgid "File source not supported"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:2098
+#, elixir-autogen, elixir-format
+msgid "File type %{extension} is not allowed. Allowed: %{allowed}."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/domain_validator.ex:67
+#, elixir-autogen, elixir-format
+msgid "Frontend domain must be a valid domain format (e.g., app.example.com)"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/head_codes.ex:354
+#, elixir-autogen, elixir-format
+msgid "Head code can hold at most %{size} KB."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/domain_validator.ex:39
+#, elixir-autogen, elixir-format
+msgid "Host must be a valid domain format\n\nLike:\n  mishka.tools without scheme!, not http://mishka.tools or https://mishka.tools\n"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:98
+#, elixir-autogen, elixir-format
+msgid "Host must be between 3 and 200 characters."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:1244
+#, elixir-autogen, elixir-format
+msgid "Host must be unique."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core_web/live/admin/dashboard/runtime/preview_helpers.ex:1345
+#, elixir-autogen, elixir-format
+msgid "Invalid"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/domain_validator.ex:92
+#, elixir-autogen, elixir-format
+msgid "Invalid origin format: %{origins}. Origins must start with http:// or https://"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__changes/process_file_upload.ex:107
+#, elixir-autogen, elixir-format
+msgid "Invalid upload entry"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:936
+#, elixir-autogen, elixir-format
+msgid "Issue is already archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:1007
+#, elixir-autogen, elixir-format
+msgid "Issue is not archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:616
+#, elixir-autogen, elixir-format
+msgid "Issue must reference either a note or a section (or both)."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:95
+#, elixir-autogen, elixir-format
+msgid "Issue must reference either a note or a section."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:241
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:342
+#, elixir-autogen, elixir-format
+msgid "Issue not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/prevent_master_language_deletion.ex:115
+#, elixir-autogen, elixir-format
+msgid "Its %{languages} translation is still live, so it can't be archived yet. Archive or delete that translation first, then this one."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/prevent_master_language_deletion.ex:123
+#, elixir-autogen, elixir-format
+msgid "Its %{languages} translation is still live, so it can't be deleted yet. Archive or delete that translation first, then this one."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__changes/prevent_orphaned_translation_restore.ex:160
+#, elixir-autogen, elixir-format
+msgid "Its original %{language} version is archived, so it can't be restored yet. Restore the original first, then this one."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__changes/prevent_orphaned_translation_restore.ex:139
+#, elixir-autogen, elixir-format
+msgid "Its original version could not be checked just now, so it can't be restored yet. Try again in a moment."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__changes/prevent_orphaned_translation_restore.ex:130
+#, elixir-autogen, elixir-format
+msgid "Its original version has been deleted for good, so it can't be restored. It can only be deleted for good."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__changes/prevent_orphaned_translation_restore.ex:153
+#, elixir-autogen, elixir-format
+msgid "Its original version is archived, so it can't be restored yet. Restore the original first, then this one."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/prevent_master_language_deletion.ex:149
+#, elixir-autogen, elixir-format
+msgid "Its translations could not be checked just now, so it can't be archived yet. Try again in a moment."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/prevent_master_language_deletion.ex:159
+#, elixir-autogen, elixir-format
+msgid "Its translations could not be checked just now, so it can't be deleted yet. Try again in a moment."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/prevent_master_language_deletion.ex:131
+#, elixir-autogen, elixir-format
+msgid "Its translations in %{languages} are still live, so it can't be archived yet. Archive or delete those translations first, then this one."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/prevent_master_language_deletion.ex:139
+#, elixir-autogen, elixir-format
+msgid "Its translations in %{languages} are still live, so it can't be deleted yet. Archive or delete those translations first, then this one."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:754
+#, elixir-autogen, elixir-format
+msgid "JS hook"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:962
+#, elixir-autogen, elixir-format
+msgid "JS hook is already archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:941
+#, elixir-autogen, elixir-format
+msgid "JS hook is not archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1610
+#, elixir-autogen, elixir-format
+msgid "JS hook name must be unique within a site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1542
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1681
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1207
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1261
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:975
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1025
+#, elixir-autogen, elixir-format
+msgid "Language group not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1260
+#, elixir-autogen, elixir-format
+msgid "Layout is already archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1239
+#, elixir-autogen, elixir-format
+msgid "Layout is not archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1983
+#, elixir-autogen, elixir-format
+msgid "Layout name must be unique within a site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1990
+#, elixir-autogen, elixir-format
+msgid "Layout path must be unique within a site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/master_user_creation.ex:56
+#, elixir-autogen, elixir-format
+msgid "Master accounts are added by a master from the admin dashboard."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/master_site_stays.ex:31
+#, elixir-autogen, elixir-format
+msgid "Masters sign in on the master site's web pages, so it must be switched on and take web visits."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1282
+#, elixir-autogen, elixir-format
+msgid "Media is already archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1354
+#, elixir-autogen, elixir-format
+msgid "Media is not archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:2011
+#, elixir-autogen, elixir-format
+msgid "Media name must be unique within a site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:2018
+#, elixir-autogen, elixir-format
+msgid "Media path must be unique within a site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:106
+#, elixir-autogen, elixir-format
+msgid "Mode must be one of: api_only, phoenix_only, hybrid."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__validates/section_or_section_draft.ex:29
+#, elixir-autogen, elixir-format
+msgid "Must specify either section_id or section_draft_id."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:74
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:94
+#, elixir-autogen, elixir-format
+msgid "Name and content cannot be empty."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:110
+#, elixir-autogen, elixir-format
+msgid "Name and host cannot be empty."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:134
+#, elixir-autogen, elixir-format
+msgid "Name and path cannot be empty."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:138
+#, elixir-autogen, elixir-format
+msgid "Name and template cannot be empty."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:114
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:81
+#, elixir-autogen, elixir-format
+msgid "Name cannot be empty."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:118
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:131
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:106
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:72
+#, elixir-autogen, elixir-format
+msgid "Name must be between 1 and 255 characters."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/snippet.ex:58
+#, elixir-autogen, elixir-format
+msgid "Name must be between 2 and 120 characters."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:77
+#, elixir-autogen, elixir-format
+msgid "Name must be between 2 and 200 characters."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:125
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:61
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:82
+#, elixir-autogen, elixir-format
+msgid "Name must be between 3 and 100 characters."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:121
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:135
+#, elixir-autogen, elixir-format
+msgid "Name must be between 3 and 200 characters."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:94
+#, elixir-autogen, elixir-format
+msgid "Name must be between 3 and 70 characters."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:156
+#, elixir-autogen, elixir-format
+msgid "Name, path, and template cannot be empty."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1445
+#, elixir-autogen, elixir-format
+msgid "Note draft is already archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1503
+#, elixir-autogen, elixir-format
+msgid "Note draft is not archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:775
+#, elixir-autogen, elixir-format
+msgid "Note is already archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:857
+#, elixir-autogen, elixir-format
+msgid "Note is not archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:635
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:711
+#, elixir-autogen, elixir-format
+msgid "Note not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/head_codes.ex:364
+#, elixir-autogen, elixir-format
+msgid "Nothing in this code can go in a page's head. Use script, meta, link or noscript tags."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/skip/__changes/skip.ex:45
+#, elixir-autogen, elixir-format
+msgid "Only a failed item can be skipped."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2296
+#, elixir-autogen, elixir-format
+msgid "Only a page with no parent may be its document's front page."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/public_address.ex:61
+#, elixir-autogen, elixir-format
+msgid "Only a path with :lang in it can answer every language. Add :lang to the path, or let the page answer its own language."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/skip/__changes/bring_back.ex:59
+#, elixir-autogen, elixir-format
+msgid "Only a skipped item can be brought back."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:88
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:134
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:132
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:141
+#, elixir-autogen, elixir-format
+msgid "Order position must be non-negative."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1778
+#, elixir-autogen, elixir-format
+msgid "Page is already archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1837
+#, elixir-autogen, elixir-format
+msgid "Page is not archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2720
+#, elixir-autogen, elixir-format
+msgid "Page name must be unique within a site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/page_path_unique.ex:43
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2734
+#, elixir-autogen, elixir-format
+msgid "Page path must be unique within a site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1198
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1251
+#, elixir-autogen, elixir-format
+msgid "Parent collection not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1233
+#, elixir-autogen, elixir-format
+msgid "Parent comment must belong to the same post."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1146
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1265
+#, elixir-autogen, elixir-format
+msgid "Parent comment not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1238
+#, elixir-autogen, elixir-format
+msgid "Parent comment not found."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:969
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1018
+#, elixir-autogen, elixir-format
+msgid "Parent tag not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/path_format.ex:94
+#, elixir-autogen, elixir-format
+msgid "Path may hold only one wildcard like *rest"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/path_format.ex:87
+#, elixir-autogen, elixir-format
+msgid "Path may only contain letters, digits, and the characters - _ / . : *"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/path_format.ex:62
+#, elixir-autogen, elixir-format
+msgid "Path must be a string."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/path_format.ex:77
+#, elixir-autogen, elixir-format
+msgid "Path must be at most %{max} characters"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:125
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:114
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:143
+#, elixir-autogen, elixir-format
+msgid "Path must be between 1 and 255 characters."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/path_format.ex:80
+#, elixir-autogen, elixir-format
+msgid "Path must not contain '..' (directory traversal)"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/path_format.ex:83
+#, elixir-autogen, elixir-format
+msgid "Path must not contain '//' (empty path segment)"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/path_format.ex:74
+#, elixir-autogen, elixir-format
+msgid "Path must start with '/'"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__changes/process_file_upload.ex:34
+#, elixir-autogen, elixir-format
+msgid "Please select a file to upload"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1140
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1203
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1211
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1258
+#: deps/mishka_blog/lib/mishka_blog/resources/post_blogger.ex:105
+#: deps/mishka_blog/lib/mishka_blog/resources/post_bookmark.ex:71
+#: deps/mishka_blog/lib/mishka_blog/resources/post_bookmark.ex:79
+#: deps/mishka_blog/lib/mishka_blog/resources/post_collection.ex:93
+#: deps/mishka_blog/lib/mishka_blog/resources/post_rating.ex:85
+#: deps/mishka_blog/lib/mishka_blog/resources/post_rating.ex:93
+#: deps/mishka_blog/lib/mishka_blog/resources/post_tag.ex:93
+#, elixir-autogen, elixir-format
+msgid "Post not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1895
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page_draft.ex:695
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1997
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:730
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2727
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:1029
+#, elixir-autogen, elixir-format
+msgid "Preview token collision."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:133
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:129
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:69
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:122
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:151
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:102
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:90
+#, elixir-autogen, elixir-format
+msgid "Priority must be between 0 and 100."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2706
+#, elixir-autogen, elixir-format
+msgid "Publish At must be in the future."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:153
+#, elixir-autogen, elixir-format
+msgid "Published posts must have published_at, scheduled posts must have scheduled_publish_at."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/post_rating.ex:52
+#, elixir-autogen, elixir-format
+msgid "Rating must be between 1 and 5 stars."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/same_site_reference.ex:314
+#, elixir-autogen, elixir-format
+msgid "Records outside that site still use this %{label}, so it cannot move there."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/same_site_reference.ex:303
+#, elixir-autogen, elixir-format
+msgid "Records that cannot use a shared %{label} still use this one, so it cannot become shared."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/__changes/publish_lifecycle.ex:84
+#, elixir-autogen, elixir-format
+msgid "Scheduled publish time is required for scheduled posts."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:145
+#, elixir-autogen, elixir-format
+msgid "Scheduled publish time must be in the future."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1537
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1580
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1709
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1743
+#, elixir-autogen, elixir-format
+msgid "Section cannot be its own parent."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1213
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1248
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1287
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1323
+#, elixir-autogen, elixir-format
+msgid "Section draft cannot be its own parent."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1581
+#, elixir-autogen, elixir-format
+msgid "Section draft is already archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1649
+#, elixir-autogen, elixir-format
+msgid "Section draft is not archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1078
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1137
+#, elixir-autogen, elixir-format
+msgid "Section draft not found."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2058
+#, elixir-autogen, elixir-format
+msgid "Section is already archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2141
+#, elixir-autogen, elixir-format
+msgid "Section is not archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:628
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:704
+#: deps/mishka_document/lib/mishka_document/resources/section_bookmark.ex:69
+#: deps/mishka_document/lib/mishka_document/resources/section_bookmark.ex:77
+#, elixir-autogen, elixir-format
+msgid "Section not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:1239
+#, elixir-autogen, elixir-format
+msgid "Site name must be unique."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:110
+#, elixir-autogen, elixir-format
+msgid "Size must be greater than 0."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:141
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:124
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:132
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:114
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:127
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:128
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:137
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:68
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:113
+#, elixir-autogen, elixir-format
+msgid "Slug cannot be empty."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:137
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:120
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:128
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:110
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:123
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:124
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:133
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:64
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:109
+#, elixir-autogen, elixir-format
+msgid "Slug must be between 1 and 255 characters."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:89
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:623
+#, elixir-autogen, elixir-format
+msgid "Stable versions must have published_at timestamp."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:92
+#, elixir-autogen, elixir-format
+msgid "Status must be 301, 302, 307 or 308."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:1023
+#, elixir-autogen, elixir-format
+msgid "Stylesheet is already archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:1001
+#, elixir-autogen, elixir-format
+msgid "Stylesheet is not archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:1293
+#, elixir-autogen, elixir-format
+msgid "Stylesheet name must be unique within a site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1037
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1061
+#, elixir-autogen, elixir-format
+msgid "Tag cannot be its own parent."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1219
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:787
+#, elixir-autogen, elixir-format
+msgid "Tag is already archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1271
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:857
+#, elixir-autogen, elixir-format
+msgid "Tag is not archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/post_tag.ex:99
+#, elixir-autogen, elixir-format
+msgid "Tag not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1923
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:1092
+#, elixir-autogen, elixir-format
+msgid "Tag slug must be unique within a site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1314
+#, elixir-autogen, elixir-format
+msgid "Team is already archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1369
+#, elixir-autogen, elixir-format
+msgid "Team is not archived."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/team_follower.ex:83
+#: deps/mishka_blog/lib/mishka_blog/resources/team_member.ex:106
+#: deps/mishka_blog/lib/mishka_blog/resources/team_permission.ex:73
+#, elixir-autogen, elixir-format
+msgid "Team not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1935
+#, elixir-autogen, elixir-format
+msgid "Team slug must be unique within a site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1459
+#, elixir-autogen, elixir-format
+msgid "Template cannot be empty."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:147
+#, elixir-autogen, elixir-format
+msgid "Template must be at least 3 characters."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:129
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:118
+#, elixir-autogen, elixir-format
+msgid "Template must have at least 1 character."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/_tenant_required_errors.ex:22
+#, elixir-autogen, elixir-format
+msgid "Tenant context is required for this action. Use the master action instead."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/tenant_context.ex:170
+#, elixir-autogen, elixir-format
+msgid "Tenant context must be nil for this action. Use the tenant action instead."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/_tenant_required_errors.ex:20
+#, elixir-autogen, elixir-format
+msgid "Tenant required"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__validates/same_workspace_version.ex:161
+#, elixir-autogen, elixir-format
+msgid "That %{label} belongs to another workspace version. Choose one from the same version."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/same_site_reference.ex:166
+#, elixir-autogen, elixir-format
+msgid "That %{label} is archived. Restore it first."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__validates/same_workspace_version.ex:140
+#, elixir-autogen, elixir-format
+msgid "That %{label} is no longer here."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__validates/same_workspace_version.ex:172
+#, elixir-autogen, elixir-format
+msgid "That %{label} is not in another version of this workspace."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/same_site_reference.ex:174
+#, elixir-autogen, elixir-format
+msgid "That %{label} is not one this site can use."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/folder_parent.ex:52
+#, elixir-autogen, elixir-format
+msgid "That folder could not be checked. Try again."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/__validations/parent_belongs_to_document.ex:67
+#, elixir-autogen, elixir-format
+msgid "That note is about a different document, so this cannot be a reply to it."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:663
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:684
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:731
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:786
+#, elixir-autogen, elixir-format
+msgid "That version is not one of this folder's."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__changes/restore_version.ex:134
+#, elixir-autogen, elixir-format
+msgid "That version was not found for this record."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/head_codes.ex:387
+#, elixir-autogen, elixir-format
+msgid "The %{attribute} \"%{value}\" of the %{tag} tag cannot stay: it must be an http(s) address or a path on this site, such as /js/app.js."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/head_codes.ex:394
+#, elixir-autogen, elixir-format
+msgid "The %{attribute} of the %{tag} tag cannot stay: a page's head runs no inline handler. Put the code in a script tag."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:164
+#, elixir-autogen, elixir-format
+msgid "The %{name} helper: "
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:176
+#, elixir-autogen, elixir-format
+msgid "The %{status} layout: "
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:170
+#, elixir-autogen, elixir-format
+msgid "The %{status} page: "
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/template_compiles.ex:81
+#, elixir-autogen, elixir-format
+msgid "The %{status} page: %{detail}"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/head_codes.ex:415
+#, elixir-autogen, elixir-format
+msgid "The %{tag} tag has an attribute named %{attribute}, which is not a valid name. Remove it."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:160
+#, elixir-autogen, elixir-format
+msgid "The body: "
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:2124
+#, elixir-autogen, elixir-format
+msgid "The content of this file is not a %{extension} file."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/clone_version.ex:467
+#, elixir-autogen, elixir-format
+msgid "The copy was not written."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__validates/document_address.ex:60
+#, elixir-autogen, elixir-format
+msgid "The document %{name} is read at %{address}. Choose an address that is not that one, above it or under it."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:173
+#, elixir-autogen, elixir-format
+msgid "The error layout: "
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:167
+#, elixir-autogen, elixir-format
+msgid "The error page: "
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/template_compiles.ex:77
+#, elixir-autogen, elixir-format
+msgid "The error page: %{detail}"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/head_codes.ex:408
+#, elixir-autogen, elixir-format
+msgid "The http-equiv of the %{tag} tag cannot stay: it could change the page's security headers. Remove it."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/head_codes.ex:401
+#, elixir-autogen, elixir-format
+msgid "The nonce of the %{tag} tag cannot stay: the page gives each script its own. Remove it."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/__validations/parent_belongs_to_document.ex:75
+#, elixir-autogen, elixir-format
+msgid "The note being replied to is no longer here."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__validates/section_address.ex:100
+#, elixir-autogen, elixir-format
+msgid "The page %{title} of this version is read at /%{address} too. Choose another slug or parent."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/public_address.ex:100
+#, elixir-autogen, elixir-format
+msgid "The page “%{page}” at %{path} already answers at %{address}."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:747
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:995
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1083
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1250
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1291
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1342
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1429
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1777
+#, elixir-autogen, elixir-format
+msgid "The passwords do not match."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:161
+#, elixir-autogen, elixir-format
+msgid "The prelude: "
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:159
+#, elixir-autogen, elixir-format
+msgid "The root layout: "
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/_second_factor_pending.ex:92
+#, elixir-autogen, elixir-format
+msgid "The second step's token is invalid or expired."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/page_state_names.ex:56
+#, elixir-autogen, elixir-format
+msgid "The state names %{name} twice; each name is one assign."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/page_uploads.ex:79
+#, elixir-autogen, elixir-format
+msgid "The upload %{name} cannot take %{unsupported}. HTML, SVG, XML and script files can never be uploaded; choose from: %{types}."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/page_uploads.ex:70
+#, elixir-autogen, elixir-format
+msgid "The upload %{name} needs Accepted Types, such as image/*, .pdf. Choose from: %{types}."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/clone_version.ex:224
+#, elixir-autogen, elixir-format
+msgid "The version to copy is not here."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/clone_version.ex:231
+#, elixir-autogen, elixir-format
+msgid "The version to copy is not one of this document's."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/detach_version.ex:115
+#, elixir-autogen, elixir-format
+msgid "The version was not detached."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:105
+#, elixir-autogen, elixir-format
+msgid "This"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/tenant_context.ex:154
+#, elixir-autogen, elixir-format
+msgid "This action requires a master user, an account that belongs to no site. Site users use the tenant action instead."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/redirects.ex:441
+#, elixir-autogen, elixir-format
+msgid "This address belongs to the CMS itself (/admin, /api, /live) and cannot be redirected."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/ensure_address_pages.ex:53
+#, elixir-autogen, elixir-format
+msgid "This address needs its pages written, which needs %{names}. Ask an admin who holds them, or leave the address empty."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__validates/master_comment_read_only.ex:53
+#, elixir-autogen, elixir-format
+msgid "This comment was written by a master admin and can only be changed by a master."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page_draft.ex:371
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page_draft.ex:397
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:387
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:413
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:634
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:660
+#, elixir-autogen, elixir-format
+msgid "This draft has already been published."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__changes/enforce_master_email_separation.ex:56
+#, elixir-autogen, elixir-format
+msgid "This email exists and cannot be used as a master account"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/head_code.ex:602
+#, elixir-autogen, elixir-format
+msgid "This entry is not archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:419
+#, elixir-autogen, elixir-format
+msgid "This folder is already archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:476
+#, elixir-autogen, elixir-format
+msgid "This folder is not archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/folder_is_empty.ex:40
+#, elixir-autogen, elixir-format
+msgid "This folder still holds files, archived ones included. Move them out or delete them for good first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/folder_is_empty.ex:32
+#, elixir-autogen, elixir-format
+msgid "This folder still holds other folders, archived ones included. Move them out or delete them for good first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__changes/prevent_orphaned_translation_restore.ex:147
+#, elixir-autogen, elixir-format
+msgid "This is a translation."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__changes/prevent_orphaned_translation_restore.ex:148
+#, elixir-autogen, elixir-format
+msgid "This is the %{language} translation."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/master_site_stays.ex:30
+#, elixir-autogen, elixir-format
+msgid "This is the master site. Make another site master first."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/prevent_master_language_deletion.ex:169
+#, elixir-autogen, elixir-format
+msgid "This is the original %{language} version."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/prevent_master_language_deletion.ex:168
+#, elixir-autogen, elixir-format
+msgid "This is the original version."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/__validations/global_row_is_master_only.ex:42
+#, elixir-autogen, elixir-format
+msgid "This note is on something shared by every site. Only a master can change it."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/path_format.ex:66
+#, elixir-autogen, elixir-format
+msgid "This path is kept for the site's error pages"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1575
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1643
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1719
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1793
+#, elixir-autogen, elixir-format
+msgid "This post's address, %{address}, is already a page of this site."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:772
+#, elixir-autogen, elixir-format
+msgid "This redirect is not archived."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/head_codes.ex:459
+#, elixir-autogen, elixir-format
+msgid "This site already has %{count} head code entries, the most it may hold."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1884
+#, elixir-autogen, elixir-format
+msgid "This site already has an error page — open that one instead of making another."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:941
+#, elixir-autogen, elixir-format
+msgid "This site already redirects that address."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/provider_strategy/plug.ex:122
+#, elixir-autogen, elixir-format
+msgid "This site does not offer that sign-in provider."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:2087
+#, elixir-autogen, elixir-format
+msgid "This site is offline and is not taking new accounts. Sign in if you have one."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version_lineage.ex:472
+#, elixir-autogen, elixir-format
+msgid "This version already has a lineage record."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/detach_version.ex:47
+#, elixir-autogen, elixir-format
+msgid "This version is not cloned from another."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/redirects.ex:601
+#, elixir-autogen, elixir-format
+msgid "This would make a loop: the redirects from %{target} come back to %{address}."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:86
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:80
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:126
+#, elixir-autogen, elixir-format
+msgid "Title cannot be empty."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:139
+#, elixir-autogen, elixir-format
+msgid "Title must be between 1 and 200 characters."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:110
+#, elixir-autogen, elixir-format
+msgid "Title must be between 3 and 200 characters."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:127
+#, elixir-autogen, elixir-format
+msgid "Title, path, and template cannot be empty."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:2067
+#, elixir-autogen, elixir-format
+msgid "User already has a blogger profile in this site."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version_lineage.ex:132
+#, elixir-autogen, elixir-format
+msgid "Version cannot be cloned from itself."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/__changes/restore_version.ex:80
+#: deps/mishka_document/lib/mishka_document/resources/__changes/restore_version.ex:84
+#, elixir-autogen, elixir-format
+msgid "Version does not belong to this %{label}."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1594
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1615
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1708
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1767
+#, elixir-autogen, elixir-format
+msgid "Version does not belong to this component."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1444
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1465
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1513
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:1569
+#, elixir-autogen, elixir-format
+msgid "Version does not belong to this error page."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1067
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1152
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1264
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:1306
+#, elixir-autogen, elixir-format
+msgid "Version does not belong to this js_hook."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1349
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1439
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1551
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1593
+#, elixir-autogen, elixir-format
+msgid "Version does not belong to this layout."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1586
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1607
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1654
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1707
+#, elixir-autogen, elixir-format
+msgid "Version does not belong to this media."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2033
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2054
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2101
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2154
+#, elixir-autogen, elixir-format
+msgid "Version does not belong to this page."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:921
+#, elixir-autogen, elixir-format
+msgid "Version is already published."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1072
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1131
+#, elixir-autogen, elixir-format
+msgid "Version must match parent section draft version."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:81
+#, elixir-autogen, elixir-format
+msgid "Version number cannot be empty."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:85
+#, elixir-autogen, elixir-format
+msgid "Version number must be between 1 and 50 characters."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:1315
+#, elixir-autogen, elixir-format
+msgid "Version number must be unique within a workspace."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:1317
+#, elixir-autogen, elixir-format
+msgid "Workspace is already archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:1404
+#, elixir-autogen, elixir-format
+msgid "Workspace is not archived."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:606
+#, elixir-autogen, elixir-format
+msgid "Workspace not found in your tenant."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_follower.ex:85
+#: deps/mishka_document/lib/mishka_document/resources/workspace_follower.ex:93
+#, elixir-autogen, elixir-format
+msgid "Workspace not found or does not belong to your site."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:1859
+#, elixir-autogen, elixir-format
+msgid "Workspace slug must be unique within a site."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__validates/document_address.ex:83
+#, elixir-autogen, elixir-format
+msgid "Write an address of this site, such as /product/docs: lower-case letters, digits and dashes between slashes, and :lang at most once."
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/permission.ex:441
+#, elixir-autogen, elixir-format
+msgid "You can rename or delete only a permission you hold yourself."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/__validations/publish_directly.ex:83
+#, elixir-autogen, elixir-format
+msgid "Your blogger profile can't publish directly. Save the post as a draft for an editor to publish."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/__validations/anchor_site_required.ex:41
+#, elixir-autogen, elixir-format
+msgid "a %{source_type} always belongs to a site, so its history cannot be global"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_shape.ex:139
+#, elixir-autogen, elixir-format
+msgid "a live component cannot declare %{names} — LiveView assigns it itself, and assigning over it raises"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_shape.ex:146
+#, elixir-autogen, elixir-format
+msgid "a live component cannot declare %{names} — LiveView assigns them itself, and assigning over it raises"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_shape.ex:121
+#, elixir-autogen, elixir-format
+msgid "a live component cannot dispatch through clauses — each branch has its own root element and a live component must have exactly one. Split it into separate components, or leave this one as a function component."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/history_event.ex:124
+#, elixir-autogen, elixir-format
+msgid "a page or error page always belongs to a site, so its history cannot be global"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1568
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1597
+#, elixir-autogen, elixir-format
+msgid "account"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/notify/notification.ex:334
+#, elixir-autogen, elixir-format
+msgid "actor"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1680
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1706
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/history_event.ex:355
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/page_comment.ex:319
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/page_comment.ex:361
+#, elixir-autogen, elixir-format
+msgid "author"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2422
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2500
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2574
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2591
+#, elixir-autogen, elixir-format
+msgid "blog post"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/post_blogger.ex:121
+#: deps/mishka_blog/lib/mishka_blog/resources/team_member.ex:122
+#, elixir-autogen, elixir-format
+msgid "blogger"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1545
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1618
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1688
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1705
+#, elixir-autogen, elixir-format
+msgid "blogger profile"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/valid_email.ex:57
+#, elixir-autogen, elixir-format
+msgid "cannot be empty"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/valid_email.ex:67
+#, elixir-autogen, elixir-format
+msgid "cannot contain multiple @ symbols"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/valid_email.ex:60
+#, elixir-autogen, elixir-format
+msgid "cannot contain spaces"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/grant_within_actor_scope.ex:77
+#, elixir-autogen, elixir-format
+msgid "cannot grant permissions you do not hold yourself: %{over}"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1685
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1735
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1786
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1804
+#: deps/mishka_blog/lib/mishka_blog/resources/post_collection.ex:109
+#, elixir-autogen, elixir-format
+msgid "collection"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:329
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1247
+#, elixir-autogen, elixir-format
+msgid "component"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:230
+#, elixir-autogen, elixir-format
+msgid "contributor is required"
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/history_event.ex:341
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/page_comment.ex:306
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/page_comment.ex:349
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/snippet.ex:225
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/snippet.ex:243
+#, elixir-autogen, elixir-format
+msgid "document"
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/history_event.ex:347
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/history_event.ex:389
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1292
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1321
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1409
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1447
+#, elixir-autogen, elixir-format
+msgid "draft"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:328
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page_draft.ex:285
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page_draft.ex:314
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page_draft.ex:337
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page_draft.ex:356
+#, elixir-autogen, elixir-format
+msgid "error page"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:975
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:996
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1100
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1119
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1143
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1168
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:1564
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:243
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:259
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:289
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:316
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:639
+#, elixir-autogen, elixir-format
+msgid "folder"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger_follower.ex:154
+#: deps/mishka_blog/lib/mishka_blog/resources/team_follower.ex:184
+#, elixir-autogen, elixir-format
+msgid "follower"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1058
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1920
+#, elixir-autogen, elixir-format
+msgid "is already confirmed"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1086
+#, elixir-autogen, elixir-format
+msgid "is already set"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:1737
+#, elixir-autogen, elixir-format
+msgid "is invalid or expired"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/translations.ex:781
+#, elixir-autogen, elixir-format
+msgid "is not a language this site publishes in"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/valid_email.ex:80
+#, elixir-autogen, elixir-format
+msgid "is not a valid email format"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:751
+#, elixir-autogen, elixir-format
+msgid "is not set yet: set a first password instead"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/datetime.ex:125
+#, elixir-autogen, elixir-format
+msgid "is too early"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/datetime.ex:126
+#, elixir-autogen, elixir-format
+msgid "is too late"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/valid_email.ex:71
+#, elixir-autogen, elixir-format
+msgid "is too long (maximum 254 characters)"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:638
+#, elixir-autogen, elixir-format
+msgid "issue"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2689
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:2698
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1877
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1628
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1446
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1514
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1563
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1621
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2011
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:501
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:547
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:585
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:619
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2252
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1754
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:958
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:1554
+#, elixir-autogen, elixir-format
+msgid "language group"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_placement.ex:327
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:1021
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:297
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:327
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:351
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:371
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1438
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1507
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1556
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1614
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:2005
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:490
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:536
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:574
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:608
+#, elixir-autogen, elixir-format
+msgid "layout"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/valid_email.ex:77
+#, elixir-autogen, elixir-format
+msgid "local part is too long (maximum 64 characters before @)"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/text.ex:84
+#, elixir-autogen, elixir-format
+msgid "must be %{count} characters or fewer"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/number.ex:85
+#, elixir-autogen, elixir-format
+msgid "must be %{max} or less"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/number.ex:82
+#, elixir-autogen, elixir-format
+msgid "must be %{min} or more"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/json.ex:38
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/json.ex:55
+#, elixir-autogen, elixir-format
+msgid "must be a JSON array"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/json.ex:35
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/json.ex:52
+#, elixir-autogen, elixir-format
+msgid "must be a JSON object"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/number.ex:120
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/range.ex:31
+#, elixir-autogen, elixir-format
+msgid "must be a number"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/date.ex:33
+#, elixir-autogen, elixir-format
+msgid "must be a valid date"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/datetime.ex:40
+#, elixir-autogen, elixir-format
+msgid "must be a valid date and time"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/number.ex:41
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/number.ex:119
+#, elixir-autogen, elixir-format
+msgid "must be a whole number"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/text.ex:62
+#, elixir-autogen, elixir-format
+msgid "must be plain text, without HTML tags"
+msgstr ""
+
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/json.ex:62
+#, elixir-autogen, elixir-format
+msgid "must be valid JSON"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/valid_email.ex:63
+#, elixir-autogen, elixir-format
+msgid "must contain @ symbol"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__changes/internal_name.ex:67
+#, elixir-autogen, elixir-format
+msgid "must have Latin letters (a-z) or digits: a name is used in code and file names, so other letters are removed"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/page_form/_rules.ex:103
+#, elixir-autogen, elixir-format
+msgid "must have the @ sign and no spaces"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/page_form/_rules.ex:129
+#, elixir-autogen, elixir-format
+msgid "must start with http"
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/page_comment.ex:312
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/page_comment.ex:355
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:1095
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:591
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:620
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1602
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1632
+#, elixir-autogen, elixir-format
+msgid "note"
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/history_event.ex:374
+#, elixir-autogen, elixir-format
+msgid "note's author"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/grant_within_actor_scope.ex:63
+#, elixir-autogen, elixir-format
+msgid "only a signed-in user can grant permissions"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:496
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:542
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:580
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:614
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1836
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1877
+#, elixir-autogen, elixir-format
+msgid "page"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1870
+#, elixir-autogen, elixir-format
+msgid "parent collection"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1673
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1698
+#, elixir-autogen, elixir-format
+msgid "parent comment"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1621
+#, elixir-autogen, elixir-format
+msgid "parent tag"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1666
+#: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1690
+#, elixir-autogen, elixir-format
+msgid "post"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/notify/notification.ex:327
+#, elixir-autogen, elixir-format
+msgid "recipient"
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/page_comment.ex:392
+#: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/page_comment.ex:414
+#, elixir-autogen, elixir-format
+msgid "resolver"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/from_visitor.ex:20
+#, elixir-autogen, elixir-format
+msgid "run with authorize?: false"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts/__validations/for_site.ex:21
+#, elixir-autogen, elixir-format
+msgid "run with no site"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/__changes/set_section_lineage_id.ex:79
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:1103
+#: deps/mishka_document/lib/mishka_document/resources/note.ex:949
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1586
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1620
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2244
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2260
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2267
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2276
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2282
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1738
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1746
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1772
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1778
+#, elixir-autogen, elixir-format
+msgid "section"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1594
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1626
+#, elixir-autogen, elixir-format
+msgid "section draft"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:777
+#, elixir-autogen, elixir-format
+msgid "stylesheet"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/post_tag.ex:108
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1441
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1495
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1545
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:1563
+#: deps/mishka_document/lib/mishka_document/resources/section_tag.ex:123
+#, elixir-autogen, elixir-format
+msgid "tag"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1517
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1593
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1645
+#: deps/mishka_blog/lib/mishka_blog/resources/team.ex:1663
+#, elixir-autogen, elixir-format
+msgid "team"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/__validations/stateful_ids.ex:80
+#, elixir-autogen, elixir-format
+msgid "two live components share the id %{id} (%{components}). LiveView identifies a live component by its id and refuses a page carrying the same one twice — give each its own."
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:1778
+#: deps/mishka_blog/lib/mishka_blog/resources/comment_vote.ex:183
+#: deps/mishka_blog/lib/mishka_blog/resources/post_bookmark.ex:146
+#: deps/mishka_blog/lib/mishka_blog/resources/post_rating.ex:173
+#: deps/mishka_document/lib/mishka_document/resources/issue.ex:1111
+#: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:646
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1610
+#: deps/mishka_document/lib/mishka_document/resources/section_bookmark.ex:146
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1762
+#: deps/mishka_document/lib/mishka_document/resources/section_view.ex:103
+#: deps/mishka_document/lib/mishka_document/resources/workspace_follower.ex:186
+#, elixir-autogen, elixir-format
+msgid "user"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:1578
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:2236
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1730
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:1138
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version_lineage.ex:410
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version_lineage.ex:418
+#, elixir-autogen, elixir-format
+msgid "version"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:1130
+#, elixir-autogen, elixir-format
+msgid "workspace"
 msgstr ""

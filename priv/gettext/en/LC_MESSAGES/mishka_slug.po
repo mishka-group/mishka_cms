@@ -1,0 +1,42 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:36
+#, elixir-autogen, elixir-format
+msgid "has no letters or digits to make a slug from"
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:69
+#, elixir-autogen, elixir-format
+msgid "is not a string value"
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:51
+#, elixir-autogen, elixir-format
+msgid "is not valid UTF-8 text"
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:48
+#, elixir-autogen, elixir-format
+msgid "mixes writing systems inside one word"
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:55
+#, elixir-autogen, elixir-format
+msgid "uses a site language the slug does not know: %{code}"
+msgstr ""
+
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:41
+#, elixir-autogen, elixir-format
+msgid "uses letters or digits that the site languages do not allow in a slug"
+msgstr ""

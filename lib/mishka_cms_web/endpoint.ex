@@ -110,9 +110,12 @@ defmodule MishkaCmsWeb.Endpoint do
   plug Plug.RequestId
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
+  # `RawBody` keeps the bytes a request under `/webhooks/` was sent, so an extension's webhook
+  # checks its signature over the body exactly as it came.
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json, Absinthe.Plug.Parser, AshJsonApi.Plug.Parser],
     pass: ["*/*"],
+    body_reader: {MishkaCmsCore.Runtime.Plugs.RawBody, :read_body, []},
     json_decoder: Phoenix.json_library()
 
   plug Plug.MethodOverride

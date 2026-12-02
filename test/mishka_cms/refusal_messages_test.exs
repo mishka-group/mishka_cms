@@ -4,8 +4,7 @@
 
 defmodule MishkaCms.RefusalMessagesTest do
   @moduledoc """
-  The fixed messages the core, the builder, the blog and the document extension refuse an action
-  with.
+  The fixed messages the core and every installed extension refuse an action with.
 
   A refusal is a message an action stores on an error: the `message` of a `validate`, an
   `identity` or a `check_constraint`, a `:message` inside an `{:error, …}` a validation returns or
@@ -17,10 +16,10 @@ defmodule MishkaCms.RefusalMessagesTest do
     punctuation. Without it an admin reads "Parent Section Section cannot be its own parent".
   - A sentence refusal is written out, not built with `"\#{…}"`, so a translation can match it: one
     sentence for each case, or a `%{key}` placeholder the error's `vars` fill.
-  - A refusal the core or the builder writes as a fixed text is a msgid of the core's
-    `priv/gettext/errors.pot`, so a translator is given it (the builder translates with
-    `MishkaCmsCore.Gettext`, whose templates read its messages). That file ships in the core package
-    from 0.0.2; the 0.0.1 release on Hex has no `priv/gettext`, so that test needs a newer core.
+  - A refusal the core or the builder writes as a fixed text is a msgid of this site's
+    `priv/gettext/errors.pot`, so a translator is given it: `mix mishka_cms_core.gettext.collect`
+    writes the installed packages' words there, and `MishkaCmsCore.Gettext` reads the site's
+    catalog.
 
   The sources are read, not the compiled resources: most refusals are inside anonymous functions
   and validation modules no introspection reaches. This lives here because only this project has
@@ -30,7 +29,7 @@ defmodule MishkaCms.RefusalMessagesTest do
 
   alias MishkaCms.Test.Packages
 
-  @packages [:mishka_cms_core, :mishka_cms_builder, :mishka_blog, :mishka_document]
+  @packages Packages.extensions()
 
   @contexts [
     :validate,
@@ -68,8 +67,8 @@ defmodule MishkaCms.RefusalMessagesTest do
     assert built == [], "sentence refusals built with \"\#{…}\":\n" <> list(built)
   end
 
-  test "every refusal the core or the builder writes is a msgid of the core's errors domain" do
-    pot = Packages.file!(:mishka_cms_core, "priv/gettext/errors.pot")
+  test "every refusal the core or the builder writes is a msgid of the site's errors domain" do
+    pot = Application.app_dir(:mishka_cms, "priv/gettext/errors.pot")
 
     msgids =
       pot
@@ -86,7 +85,7 @@ defmodule MishkaCms.RefusalMessagesTest do
 
     assert missing == [],
            "refusals missing from #{Path.relative_to_cwd(pot)}; wrap each in " <>
-             "dgettext_noop(\"errors\", …) and run mix gettext.extract --merge:\n" <>
+             "dgettext_noop(\"errors\", …) and run mix mishka_cms_core.gettext.collect:\n" <>
              list(missing)
   end
 

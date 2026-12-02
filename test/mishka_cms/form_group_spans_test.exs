@@ -4,8 +4,8 @@
 
 defmodule MishkaCms.FormGroupSpansTest do
   @moduledoc """
-  No form of the core, the builder, or the blog or document extension draws a group's fields side
-  by side when the group asks for fewer columns.
+  No form of the core or an installed extension draws a group's fields side by side when the group
+  asks for fewer columns.
 
   A group's fields sit in a CSS grid of its `columns`. A field with a wider `span` makes the grid
   add the columns it is missing, and every field that does not span them is then packed into those
@@ -15,14 +15,11 @@ defmodule MishkaCms.FormGroupSpansTest do
   """
   use ExUnit.Case, async: true
 
+  alias MishkaCms.Test.Packages
   alias MishkaGervaz.Resource.Info.Form, as: FormInfo
 
-  @apps [:mishka_cms_core, :mishka_cms_builder, :mishka_blog, :mishka_document]
-
   defp forms do
-    for app <- @apps,
-        {:ok, modules} = :application.get_key(app, :modules),
-        module <- modules,
+    for module <- Packages.modules(Packages.extensions()),
         Ash.Resource.Info.resource?(module),
         FormInfo.fields(module) != [],
         do: module
