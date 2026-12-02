@@ -28,7 +28,7 @@ defmodule MishkaCms.RecordLabelsGettextTest do
   ]
 
   test "every label a refusal names is a msgid of the site's errors domain" do
-    pot = Path.expand("priv/gettext/errors.pot", File.cwd!())
+    pot = Application.app_dir(:mishka_cms, "priv/gettext/errors.pot")
 
     msgids =
       pot

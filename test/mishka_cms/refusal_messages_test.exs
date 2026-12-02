@@ -69,7 +69,7 @@ defmodule MishkaCms.RefusalMessagesTest do
   end
 
   test "every refusal the core or the builder writes is a msgid of the site's errors domain" do
-    pot = Path.expand("priv/gettext/errors.pot", File.cwd!())
+    pot = Application.app_dir(:mishka_cms, "priv/gettext/errors.pot")
 
     msgids =
       pot
