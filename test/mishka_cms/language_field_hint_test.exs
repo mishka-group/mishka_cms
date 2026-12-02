@@ -13,33 +13,34 @@ defmodule MishkaCms.LanguageFieldHintTest do
   the form said so. The chip row on the post now draws such an edition as a word rather than a dead
   link, which is honest but silent about the fix.
 
+  The forms are found, not listed: every resource of every installed Mishka package whose form has a
+  `:language` field, so a site checks the extensions it installed and no others. A field that picks
+  from a fixed list written in the form (`:select`, `:segmented` or `:choice_cards` with its own
+  options), such as the language a mail is sent in, is not a site language and needs no hint; every
+  other language field reads the site's languages and must point at the setting.
+
   This lives here rather than in each extension because the rule is one rule across all of them, and
-  only this project has every extension compiled at once.
+  only this project has every installed extension compiled at once.
   """
+
   use ExUnit.Case, async: true
 
   alias MishkaGervaz.Resource.Info.Form, as: FormInfo
 
-  # Every resource whose form asks for a language. A new one is added here when it is written; the
-  # test below is what makes forgetting visible.
-  @resources [
-    MishkaBlog.BlogPost,
-    MishkaBlog.Collection,
-    MishkaBlog.Tag,
-    MishkaCmsCore.Runtime.Page,
-    MishkaCmsCore.Runtime.Translation,
-    MishkaDocument.Section,
-    MishkaDocument.SectionDraft,
-    MishkaDocument.Tag,
-    MishkaDocument.Workspace
-  ]
+  # The core is installed on every site, so the search must find its two language forms; finding
+  # none would mean the search itself broke.
+  @core [MishkaCmsCore.Runtime.Page, MishkaCmsCore.Runtime.Translation]
 
-  test "a language field points the author at the site setting that makes it reachable" do
-    for resource <- @resources do
-      field = FormInfo.field(resource, :language)
+  @fixed_choice [:select, :segmented, :choice_cards]
 
-      assert field, "#{inspect(resource)} has no :language form field"
+  test "the search finds the core's language forms" do
+    found = Enum.map(language_fields(), fn {resource, _field} -> resource end)
 
+    assert @core -- found == []
+  end
+
+  test "a site language field points the author at the site setting that makes it reachable" do
+    for {resource, field} <- language_fields(), not fixed_choice?(field) do
       help = resolved(field)
 
       assert help =~ "Settings",
@@ -52,22 +53,20 @@ defmodule MishkaCms.LanguageFieldHintTest do
     end
   end
 
-  # THE RESOURCES ARE FOUND, NOT LISTED, so a ninth one written next month fails this rather than
-  # slipping through: the list above is the claim, and this is the check on it.
-  test "and no other resource asks for a language without one" do
-    asking =
-      for {app, _desc, _vsn} <- Application.loaded_applications(),
-          String.starts_with?(to_string(app), "mishka_"),
-          {:ok, modules} = :application.get_key(app, :modules),
-          module <- modules,
-          Code.ensure_loaded?(module),
-          function_exported?(module, :spark_dsl_config, 0),
-          field = safe_field(module),
-          field != nil,
-          do: module
-
-    assert Enum.sort(asking) == Enum.sort(@resources)
+  defp language_fields do
+    for {app, _desc, _vsn} <- Application.loaded_applications(),
+        String.starts_with?(to_string(app), "mishka_"),
+        {:ok, modules} = :application.get_key(app, :modules),
+        module <- modules,
+        Code.ensure_loaded?(module),
+        function_exported?(module, :spark_dsl_config, 0),
+        field = safe_field(module),
+        field != nil,
+        do: {module, field}
   end
+
+  defp fixed_choice?(%{type: type, options: [_ | _]}), do: type in @fixed_choice
+  defp fixed_choice?(_field), do: false
 
   defp safe_field(module) do
     FormInfo.field(module, :language)
