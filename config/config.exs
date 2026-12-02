@@ -49,6 +49,10 @@ config :phoenix, :filter_parameters, ["password", "secret", "api_key", "token"]
 # MishkaGervaz gettext backend - use our app's Gettext for i18n in DSL labels
 config :mishka_gervaz, :gettext_backend, MishkaCmsCore.Gettext
 
+# The site's own catalog: every word the core, MishkaGervaz and the extensions mark is translated in
+# `priv/gettext` here. `mix mishka_cms_core.gettext.collect` writes the installed packages' words into it.
+config :mishka_cms_core, :gettext_backend, MishkaCmsWeb.Gettext
+
 # Unicode CLDR data for `MishkaCmsCore.Localized` — dates, numbers, lists and language names in a
 # reader's language. English ships with `localize`; any other language a site publishes in is
 # downloaded the first time it is read, into priv/localize/locales (config/runtime.exs keeps it on
