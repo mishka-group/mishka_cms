@@ -67,5 +67,19 @@ draft_css =
      do: [],
      else: [:draft_css]
 
+# THE RUN STARTS ONCE THE PLUGINS ARE LIVE. The boot only queues each event's rebuild, and the
+# installer builds them one after another while the first tests already run: a site that asks a
+# captcha finds no `"captcha:providers"` plugin, so its sign-in page draws no box and AshAuthentication's
+# route signs in without one. Every started application that lists its plugins (`plugins/0` on its
+# application module — the core and each installed extension) is waited for.
+installed_plugins =
+  for {app, _description, _version} <- Application.started_applications(),
+      {module, _args} <- [Application.spec(app, :mod)],
+      function_exported?(module, :plugins, 0),
+      plugin <- module.plugins(),
+      do: plugin
+
+:ok = MishkaCmsCore.Test.Installer.await(installed_plugins)
+
 ExUnit.start(exclude: [:slow | draft_css])
 Ecto.Adapters.SQL.Sandbox.mode(MishkaCms.Repo, :manual)
