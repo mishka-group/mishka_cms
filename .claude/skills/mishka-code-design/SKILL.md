@@ -72,6 +72,7 @@ Read each repo in this order. If someone has a local checkout of it, usually a s
   The same goes for `{:ok, ...}`, `{:reply, ...}` and any other wrapper.
 - **Docs, not comments:**
   - Explain in `@moduledoc` and `@doc`, saying what a developer needs to know, never the history of a change. Code comments inside function or action bodies are not the style.
+  - No comments on the dependencies in `mix.exs`, and none inside a list or a map anywhere. Say why a dependency is there in the PR or the CHANGELOG. A line that will be removed soon may carry `# TODO: <what to do>`, and only that.
   - Match the repo's existing tone. In mishka_gervaz that means sentence case with no ALL-CAPS lead phrases.
   - Spark DSL docs (`documentation/dsls/DSL-*.md`) are generated with `mix spark.cheat_sheets`, never edited by hand.
 - **Dead code:**
