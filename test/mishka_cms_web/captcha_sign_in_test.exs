@@ -30,6 +30,7 @@ defmodule MishkaCmsWeb.CaptchaSignInTest do
     snapshot = SettingsState.snapshot()
     Settings.load_definitions()
     Req.Test.set_req_test_to_shared()
+    SettingsState.put(nil, "security.magic_link_cooldown", %{"value" => 0})
 
     on_exit(fn ->
       :persistent_term.erase(:mishka_installed)

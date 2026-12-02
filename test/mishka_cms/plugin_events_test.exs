@@ -15,8 +15,9 @@ defmodule MishkaCms.PluginEventsTest do
   action or an extension added later is checked without being listed here.
 
   It lives in the host because only here is every extension loaded at once. No extension's
-  `test/support` is compiled here either, so every plugin the scan finds is one an extension ships:
-  none of them is a test probe that listens on one action on purpose.
+  `test/support` is compiled here either, and this project's own test probes (`MishkaCms.Test.*`)
+  are left out, so every plugin the scan finds is one an extension ships: none of them is a test
+  probe that listens on one action on purpose.
   """
   use ExUnit.Case, async: true
 
@@ -27,9 +28,14 @@ defmodule MishkaCms.PluginEventsTest do
     for {app, _description, _version} <- Application.loaded_applications(),
         :mishka_installer in Application.spec(app, :applications),
         module <- Application.spec(app, :modules),
+        not test_support?(module),
         Code.ensure_loaded?(module),
         do: {app, module}
   end
+
+  # This project's own `test/support` probes (`MishkaCms.Test.SeedProbe`) stand in for an extension
+  # on purpose and ship with none.
+  defp test_support?(module), do: String.starts_with?(inspect(module), "MishkaCms.Test.")
 
   defp plugin?(module) do
     behaviours =
