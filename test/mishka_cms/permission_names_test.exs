@@ -4,8 +4,8 @@
 
 defmodule MishkaCms.PermissionNamesTest do
   @moduledoc """
-  Every permission-looking string literal in `lib/` and in the core's, the builder's and the blog
-  and document extensions' `lib/` follows the grammar: `*`, `admin:*`, or
+  Every permission-looking string literal in `lib/` and in the `lib/` of the core and every
+  installed extension (`MishkaCms.Test.Packages.extensions/0`) follows the grammar: `*`, `admin:*`, or
   `admin:<dashboard|api>:<area>[:<sub>]` in lower snake_case, with `*` only as the whole last
   segment. `admin:dashboard` and `admin:api` are the prefixes `{:under, prefix}` takes.
 
@@ -22,7 +22,7 @@ defmodule MishkaCms.PermissionNamesTest do
   alias MishkaCms.Test.Packages
   alias MishkaCmsCore.Accounts.Checks.AccessPermissions
 
-  @packages [:mishka_cms, :mishka_cms_core, :mishka_cms_builder, :mishka_blog, :mishka_document]
+  @packages [:mishka_cms | Packages.extensions()]
   @copy ~w(lib/mishka_cms_web/live/mishka_cms_live.ex lib/mishka_cms_web/live/mishka_cms_live.html.heex)
 
   @looking ~r/^(admin:[a-z0-9_:*]*|[a-z0-9_:]+:\*|page:code:write)$/
@@ -49,8 +49,7 @@ defmodule MishkaCms.PermissionNamesTest do
     listed =
       Enum.map(
         MishkaCmsCore.Install.Bootstrap.permissions() ++
-          MishkaBlog.Provision.manifest().permissions ++
-          MishkaDocument.Provision.manifest().permissions,
+          Enum.flat_map(provisions(), & &1.manifest().permissions),
         &elem(&1, 0)
       )
 
@@ -118,7 +117,16 @@ defmodule MishkaCms.PermissionNamesTest do
            ]
   end
 
-  # Every file in the project and in the four packages, as `{label, path}`; see
+  # Every extension that gives a site its permission names ships a `<Extension>.Provision` whose
+  # `manifest/0` lists them (`MishkaCmsCore.Runtime.ExtensionProvision`).
+  defp provisions do
+    for module <- Packages.modules(Packages.extensions()),
+        String.ends_with?(inspect(module), ".Provision"),
+        function_exported?(module, :manifest, 0),
+        do: module
+  end
+
+  # Every file in the project and in every installed extension, as `{label, path}`; see
   # `MishkaCms.Test.Packages.sources/2`.
   defp sources do
     for package <- @packages,

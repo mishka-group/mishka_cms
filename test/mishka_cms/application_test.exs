@@ -16,6 +16,7 @@ defmodule MishkaCms.ApplicationTest do
   """
   use ExUnit.Case, async: true
 
+  alias MishkaCms.Test.Packages
   alias MishkaCmsCore.Runtime.States.{SettingsState, SiteState, TranslationsState}
   alias MishkaCmsCore.Supervision
 
@@ -49,21 +50,19 @@ defmodule MishkaCms.ApplicationTest do
     end
   end
 
-  test "the PubSub and the editor's processes are their own applications' children, not the host's" do
+  test "the PubSub and the extensions' processes are their own applications' children, not the host's" do
     ids = ids()
+    extension_modules = MapSet.new(Packages.modules(Packages.extensions() -- [:mishka_cms_core]))
 
-    for child <- [
-          Phoenix.PubSub,
-          MishkaCmsCore.PubSub,
-          MishkaCmsBuilder.States.EditorSessionState,
-          MishkaCmsBuilder.States.EditorHistoryState,
-          MishkaCmsBuilder.States.CardPreviewState,
-          MishkaCmsBuilder.Presence
-        ] do
+    for child <- [Phoenix.PubSub, MishkaCmsCore.PubSub] do
       refute child in ids, "the host starts #{inspect(child)} itself"
     end
 
+    started_here = Enum.filter(ids, &MapSet.member?(extension_modules, &1))
+
+    assert started_here == [],
+           "the host starts an extension's own processes: #{inspect(started_here)}"
+
     assert is_pid(Process.whereis(MishkaCmsCore.PubSub))
-    assert is_pid(Process.whereis(MishkaCmsBuilder.Presence))
   end
 end

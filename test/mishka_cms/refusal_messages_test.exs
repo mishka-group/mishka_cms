@@ -4,8 +4,7 @@
 
 defmodule MishkaCms.RefusalMessagesTest do
   @moduledoc """
-  The fixed messages the core, the builder, the blog and the document extension refuse an action
-  with.
+  The fixed messages the core and every installed extension refuse an action with.
 
   A refusal is a message an action stores on an error: the `message` of a `validate`, an
   `identity` or a `check_constraint`, a `:message` inside an `{:error, …}` a validation returns or
@@ -30,7 +29,7 @@ defmodule MishkaCms.RefusalMessagesTest do
 
   alias MishkaCms.Test.Packages
 
-  @packages [:mishka_cms_core, :mishka_cms_builder, :mishka_blog, :mishka_document]
+  @packages Packages.extensions()
 
   @contexts [
     :validate,
