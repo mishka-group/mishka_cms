@@ -17,6 +17,8 @@ import { tags } from "@lezer/highlight";
 import { cssLanguage, cssCompletionSource } from "@codemirror/lang-css";
 import { htmlLanguage } from "@codemirror/lang-html";
 import { javascript } from "@codemirror/lang-javascript";
+import { json } from "@codemirror/lang-json";
+import { lintGutter, setDiagnostics } from "@codemirror/lint";
 import { elixir, elixirLanguage } from "codemirror-lang-elixir";
 
 // LOADED ON DEMAND, NOT WITH THE ADMIN BUNDLE. CodeMirror and its grammars are the largest thing the
@@ -138,6 +140,7 @@ const LANGUAGES = {
   elixir: () => elixir(),
   js: () => javascript(),
   javascript: () => javascript(),
+  json: () => json(),
 };
 
 const theme = EditorView.theme(
@@ -216,6 +219,25 @@ export function languageOf(name) {
   return build ? [build()] : [];
 }
 
+// THE SERVER'S FINDINGS AS LINT MARKS. A box whose hook was handed `data-marks` (an editor kind's
+// Code view) gets a lint gutter, and each `{line, message}` the last apply was refused with is a
+// mark on that whole line: a red dot in the gutter, the line underlined, the message on hover. A
+// line past the end of the text is drawn on the last line rather than dropped.
+export function diagnosticsOf(doc, marks) {
+  return (marks || [])
+    .filter((mark) => mark && mark.message)
+    .map((mark) => {
+      const number = Math.min(Math.max(Number(mark.line) || 1, 1), doc.lines);
+      const line = doc.line(number);
+
+      return { from: line.from, to: line.to, severity: "error", message: String(mark.message) };
+    });
+}
+
+export function setMarks(view, marks) {
+  view.dispatch(setDiagnostics(view.state, diagnosticsOf(view.state.doc, marks)));
+}
+
 export function extensionsFor(name, onChange, options = {}) {
   return [
     // FIRST, so it beats the default binding for the same chord. `Mod-` is ⌘ on a Mac and Ctrl
@@ -242,6 +264,7 @@ export function extensionsFor(name, onChange, options = {}) {
     EditorView.cspNonce.of(cspNonce()),
     EditorView.lineWrapping,
     EditorState.readOnly.of(!!options.readOnly),
+    ...(options.marks ? [lintGutter()] : []),
     ...languageOf(name),
     EditorView.updateListener.of((update) => {
       if (update.docChanged) onChange(update.state.doc.toString());
@@ -274,9 +297,14 @@ function cspNonce() {
 
 window.PbCodeMirror = {
   create(parent, doc, language, onChange, options = {}) {
-    return new EditorView({
+    const view = new EditorView({
       parent,
       state: EditorState.create({ doc, extensions: extensionsFor(language, onChange, options) }),
     });
+
+    if (options.marks) setMarks(view, options.marks);
+
+    return view;
   },
+  setMarks,
 };
