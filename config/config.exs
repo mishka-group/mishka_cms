@@ -46,11 +46,9 @@ config :mishka_cms_core, :settings_providers, []
 # — an account password, a provider's API key (`mailer.resend.api_key`), a sign-in token.
 config :phoenix, :filter_parameters, ["password", "secret", "api_key", "token"]
 
-# MishkaGervaz gettext backend - use our app's Gettext for i18n in DSL labels
-config :mishka_gervaz, :gettext_backend, MishkaCmsCore.Gettext
-
-# The site's own catalog: every word the core, MishkaGervaz and the extensions mark is translated in
-# `priv/gettext` here. `mix mishka_cms_core.gettext.collect` writes the installed packages' words into it.
+# The site's own catalog: every word the core, MishkaGervaz, MishkaSlug, Mishka Pay and the
+# extensions mark is translated in `priv/gettext` here, and that one line is all they need.
+# `mix mishka_cms_core.gettext.collect` writes the installed packages' words into it.
 config :mishka_cms_core, :gettext_backend, MishkaCmsWeb.Gettext
 
 # Unicode CLDR data for `MishkaCmsCore.Localized` — dates, numbers, lists and language names in a
