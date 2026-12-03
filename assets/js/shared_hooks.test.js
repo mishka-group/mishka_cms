@@ -255,6 +255,53 @@ describe("FlashAutoDismiss", () => {
   });
 });
 
+describe("FlashAutoDismiss, patched", () => {
+  test("a patch with the same words keeps the clock; new words start it again", () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = `<div id="flash-error" data-kind="error" data-dismiss-after="8000">Refused.</div>`;
+    const el = document.getElementById("flash-error");
+    const hook = bind(SharedHooks.FlashAutoDismiss, el);
+    hook.pushEvent = vi.fn();
+    hook.mounted();
+
+    for (let i = 0; i < 7; i++) {
+      vi.advanceTimersByTime(1000);
+      hook.updated();
+    }
+    vi.advanceTimersByTime(1200);
+    expect(hook.pushEvent).toHaveBeenCalledWith("lv:clear-flash", { key: "error" });
+
+    hook.pushEvent.mockClear();
+    el.textContent = "Refused again.";
+    hook.updated();
+    vi.advanceTimersByTime(7000);
+    expect(hook.pushEvent).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1200);
+    expect(hook.pushEvent).toHaveBeenCalledTimes(1);
+
+    hook.destroyed();
+    vi.useRealTimers();
+  });
+
+  test("a patch while the pointer is on it does not start the clock", () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = `<div id="flash-error" data-kind="error" data-dismiss-after="8000">A</div>`;
+    const el = document.getElementById("flash-error");
+    const hook = bind(SharedHooks.FlashAutoDismiss, el);
+    hook.pushEvent = vi.fn();
+    hook.mounted();
+
+    el.dispatchEvent(new MouseEvent("mouseenter"));
+    el.textContent = "B";
+    hook.updated();
+    vi.advanceTimersByTime(20000);
+    expect(hook.pushEvent).not.toHaveBeenCalled();
+
+    hook.destroyed();
+    vi.useRealTimers();
+  });
+});
+
 describe("CopyToClipboard", () => {
   function button() {
     document.body.innerHTML = `
