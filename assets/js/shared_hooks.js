@@ -20,19 +20,29 @@ const FlashAutoDismiss = {
   mounted() {
     // A notice being read stays: the clock stops while the pointer is on it and starts again,
     // from the full time, when the pointer leaves.
-    this.onEnter = () => clearTimeout(this.timer);
-    this.onLeave = () => this.arm();
+    this.onEnter = () => {
+      this.hovered = true;
+      clearTimeout(this.timer);
+    };
+    this.onLeave = () => {
+      this.hovered = false;
+      this.arm();
+    };
     this.el.addEventListener("mouseenter", this.onEnter);
     this.el.addEventListener("mouseleave", this.onLeave);
     this.arm();
   },
   updated() {
-    // A second notice reuses this element, so the clock has to start again — otherwise the first
-    // one's timer dismisses the second one early, or not at all.
-    this.arm();
+    // A second notice reuses this element, so its clock starts again. A patch that leaves the same
+    // words keeps the clock running: the page patches often (a preview's dots, a save), and each
+    // patch restarting it kept an error on screen for minutes.
+    if (this.el.textContent === this.shown) return;
+    this.el.style.opacity = "";
+    if (!this.hovered) this.arm();
   },
   arm() {
     clearTimeout(this.timer);
+    this.shown = this.el.textContent;
     const after = parseInt(this.el.dataset.dismissAfter, 10);
     if (!after) return;
     this.timer = setTimeout(() => {
