@@ -18,6 +18,12 @@
 // already do.
 const FlashAutoDismiss = {
   mounted() {
+    // A notice being read stays: the clock stops while the pointer is on it and starts again,
+    // from the full time, when the pointer leaves.
+    this.onEnter = () => clearTimeout(this.timer);
+    this.onLeave = () => this.arm();
+    this.el.addEventListener("mouseenter", this.onEnter);
+    this.el.addEventListener("mouseleave", this.onLeave);
     this.arm();
   },
   updated() {
@@ -37,6 +43,8 @@ const FlashAutoDismiss = {
   },
   destroyed() {
     clearTimeout(this.timer);
+    this.el.removeEventListener("mouseenter", this.onEnter);
+    this.el.removeEventListener("mouseleave", this.onLeave);
   },
 };
 

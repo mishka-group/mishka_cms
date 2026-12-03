@@ -232,6 +232,29 @@ describe("Captcha — a score (reCAPTCHA v3)", () => {
   });
 });
 
+describe("FlashAutoDismiss", () => {
+  test("a notice leaves after its time, but not while the pointer is on it", () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = `<div id="flash-info" data-kind="info" data-dismiss-after="5000"></div>`;
+    const el = document.getElementById("flash-info");
+    const hook = bind(SharedHooks.FlashAutoDismiss, el);
+    hook.pushEvent = vi.fn();
+    hook.mounted();
+
+    vi.advanceTimersByTime(4000);
+    el.dispatchEvent(new MouseEvent("mouseenter"));
+    vi.advanceTimersByTime(10000);
+    expect(hook.pushEvent).not.toHaveBeenCalled();
+
+    el.dispatchEvent(new MouseEvent("mouseleave"));
+    vi.advanceTimersByTime(5200);
+    expect(hook.pushEvent).toHaveBeenCalledWith("lv:clear-flash", { key: "info" });
+
+    hook.destroyed();
+    vi.useRealTimers();
+  });
+});
+
 describe("CopyToClipboard", () => {
   function button() {
     document.body.innerHTML = `
