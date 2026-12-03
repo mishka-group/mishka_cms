@@ -7,7 +7,9 @@ defmodule MishkaCms.PermissionNamesTest do
   Every permission-looking string literal in `lib/` and in the `lib/` of the core and every
   installed extension (`MishkaCms.Test.Packages.extensions/0`) follows the grammar: `*`, `admin:*`, or
   `admin:<dashboard|api>:<area>[:<sub>]` in lower snake_case, with `*` only as the whole last
-  segment. `admin:dashboard` and `admin:api` are the prefixes `{:under, prefix}` takes.
+  segment. `admin:dashboard` and `admin:api` are the prefixes `{:under, prefix}` takes; any
+  prefix written in a `{:under, prefix}` (an extension's own area, `admin:dashboard:automation`) is
+  a prefix too, not a name asked for.
 
   A literal is permission-looking when it is colon-separated words with no space and starts with
   `admin:` or ends in `:*`, or is `page:code:write`. Each word of a `~w` sigil is a literal, each
@@ -177,6 +179,9 @@ defmodule MishkaCms.PermissionNamesTest do
 
         {:sigil_H, _meta, [{:<<>>, _, [template]}, _mods]}, found when is_binary(template) ->
           {nil, literals(".heex", template) ++ found}
+
+        {:under, prefix}, found when is_binary(prefix) ->
+          {nil, found}
 
         text, found when is_binary(text) ->
           {text, [text | found]}
