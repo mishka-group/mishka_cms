@@ -118,9 +118,13 @@ defmodule MishkaCms.PluginEventsTest do
     assert MapSet.size(ctx.fired) > 0
   end
 
+  # The builder's graph demo is started only when `MISHKA_BUILDER_GRAPH_DEMO` is `"true"`.
+  @opt_in_demos [MishkaCmsBuilder.Dev.GraphDemo.Kinds]
+
   test "every plugin is started by its application", %{plugins: plugins} do
     unstarted =
       for %{app: app, module: module} <- plugins,
+          module not in @opt_in_demos,
           module not in started_plugins(app),
           do: {app, module}
 
