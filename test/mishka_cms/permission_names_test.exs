@@ -27,6 +27,10 @@ defmodule MishkaCms.PermissionNamesTest do
   @packages [:mishka_cms | Packages.extensions()]
   @copy ~w(lib/mishka_cms_web/live/mishka_cms_live.ex lib/mishka_cms_web/live/mishka_cms_live.html.heex)
 
+  # The builder's graph demo runs only when `MISHKA_BUILDER_GRAPH_DEMO` is `"true"`, so no install
+  # creates its name; only a master holding `*` opens it.
+  @opt_in_demos ~w(mishka_cms_builder/lib/mishka_cms_builder/dev/graph_demo.ex)
+
   @looking ~r/^(admin:[a-z0-9_:*]*|[a-z0-9_:]+:\*|page:code:write)$/
   @grammar ~r/^(\*|admin:\*|admin:(dashboard|api)(:[a-z][a-z0-9_]*)*(:\*)?)$/
   @prefixes ~w(admin:dashboard admin:api)
@@ -60,6 +64,7 @@ defmodule MishkaCms.PermissionNamesTest do
           file not in @copy,
           name <- names(Path.extname(file), File.read!(path)),
           Regex.match?(@grammar, name),
+          file not in @opt_in_demos,
           name not in listed,
           name not in @prefixes,
           uniq: true,

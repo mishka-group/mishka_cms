@@ -105,13 +105,13 @@ defmodule MishkaCms.MixProject do
       {:ash_events, "~> 0.8"},
       {:ash_state_machine, "~> 0.2"},
       {:ash_authentication_phoenix, "~> 3.0.0-rc.12"},
-      {:ash_authentication, "~> 5.0.0-rc.18"},
+      {:ash_authentication, "~> 5.0.0-rc.19"},
       {:jose, "~> 1.11"},
       {:ash_postgres, "~> 2.16"},
       {:ash_json_api, "~> 1.7"},
       {:ash_graphql, "~> 1.12"},
       {:ash_phoenix, "~> 2.3"},
-      {:ash, "~> 3.37"},
+      {:ash, "~> 3.39 and >= 3.39.1"},
       {:ash_paper_trail, "~> 0.8"},
       {:ash_oban, "~> 0.10"},
 
@@ -180,19 +180,19 @@ defmodule MishkaCms.MixProject do
       mishka_dep(:guarded_struct, "~> 0.1.11"),
 
       # Extensions
-      mishka_dep(:mishka_cms_core, "~> 0.0.7"),
+      mishka_dep(:mishka_cms_core, "~> 0.0.8"),
       # The visual page builder.
-      mishka_dep(:mishka_cms_builder, "~> 0.0.2"),
-      mishka_dep(:mishka_blog, "~> 0.0.4"),
-      mishka_dep(:mishka_document, "~> 0.0.4"),
-      mishka_dep(:mishka_gervaz, "~> 0.0.13"),
+      mishka_dep(:mishka_cms_builder, "~> 0.0.3"),
+      mishka_dep(:mishka_blog, "~> 0.0.5"),
+      mishka_dep(:mishka_document, "~> 0.0.5"),
+      mishka_dep(:mishka_gervaz, "~> 0.0.14"),
 
       # Sign-in providers: each registers itself with Mishka CMS through mishka_installer. Leave out
       # the ones the sites do not offer.
-      mishka_dep(:mishka_cms_auth_google, "~> 0.0.4"),
-      mishka_dep(:mishka_cms_auth_github, "~> 0.0.4"),
-      mishka_dep(:mishka_cms_auth_slack, "~> 0.0.4"),
-      mishka_dep(:mishka_cms_auth_discord, "~> 0.0.4")
+      mishka_dep(:mishka_cms_auth_google, "~> 0.0.5"),
+      mishka_dep(:mishka_cms_auth_github, "~> 0.0.5"),
+      mishka_dep(:mishka_cms_auth_slack, "~> 0.0.5"),
+      mishka_dep(:mishka_cms_auth_discord, "~> 0.0.5")
     ]
   end
 
