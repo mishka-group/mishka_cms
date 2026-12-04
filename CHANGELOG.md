@@ -1,4 +1,4 @@
-# Changelog for MishkaCms 0.0.4
+# Changelog for MishkaCms 0.0.3
 
 ### Features:
 - The install wizard lists every `installer:seed` plugin as a collapsed row that opens to its parts, required ones locked; the dev seeds step lists the `dev:seed` plugins, the core's locked on
@@ -7,20 +7,6 @@
 - Every extension's declared Oban queues join the host's
 - The host runs Ash's `:ash_signals` compiler
 - The endpoint's parsers keep a webhook's raw body for its signature check
-
-### Bug fixes:
-- A reload of the install wizard returns to the same step with every answer but the password kept in the tab; the settings step keeps an edited site title and from address across Back and Next; Next on the components step shows a spinner while the kits load
-- A signed-in visitor on a sign-in page goes on to its signed `return_to`, else home
-- A tab whose socket the server cut, such as one signed out in another tab, reloads within two seconds
-- In dev, the mailbox viewer and LiveDashboard carry the page's CSP nonce, and the assets watcher reloads open tabs only when a rebuilt stylesheet or script changed
-
-### Dependencies:
-- MishkaGervaz 0.0.14, MishkaSlug 0.0.4, MishkaCmsCore 0.0.8, MishkaCmsBuilder 0.0.3, MishkaBlog 0.0.5, MishkaDocument 0.0.5 and the Slack, Google, GitHub and Discord sign-in providers 0.0.5
-- Security: Ash 3.39.1 or later and AshAuthentication 5.0.0-rc.19 or later, which carry the fixes for EEF-CVE-2026-135701, EEF-CVE-2026-126333, EEF-CVE-2026-137159, EEF-CVE-2026-139967 and EEF-CVE-2026-128360; Assent 0.4.0
-
-# Changelog for MishkaCms 0.0.3
-
-### Features:
 - A page rewritten by a redirect rule is served at the address asked for, a gone (410 or 404) rule draws the site's error page with its status, and when a page's record is missing the next page the address matches is tried before the 404. WordPress addresses keep working
 - Every extension's API routes (`extension_routes(:api)`) are mounted before the page catch-all: the site its host names, the install and offline gates, no CSRF check and no sign-in. The Blog's RSS, Atom and JSON feeds are served there (`/feed`, `/feed/atom`, `/feed.json`), and a site with the Blog switched off answers them 404
 - `GET /_health` answers first, on any host and over plain http, so a deploy can wait on it
@@ -31,6 +17,10 @@
 - An error page that fails to draw for a visitor is kept for its status, until it is drawn again
 
 ### Bug fixes:
+- A reload of the install wizard returns to the same step with every answer but the password kept in the tab; the settings step keeps an edited site title and from address across Back and Next; Next on the components step shows a spinner while the kits load
+- A signed-in visitor on a sign-in page goes on to its signed `return_to`, else home
+- A tab whose socket the server cut, such as one signed out in another tab, reloads within two seconds
+- In dev, the mailbox viewer and LiveDashboard carry the page's CSP nonce, and the assets watcher reloads open tabs only when a rebuilt stylesheet or script changed
 - A page with no layout is drawn bare, exactly the markup its author wrote, on the published page and in the preview as on the editor's canvas: `RuntimeLive.default_layout/1` adds the flash group and no padded `max-w-4xl` frame, and the author sets a width by wrapping the content in a section, for example `max-w-4xl mx-auto`
 - The new-tab draft preview opens at once under a "Building preview…" overlay and builds its stylesheet on every open, from the draft as it is, its own Custom CSS included, with the layout's head tags as the live page has them. The preview's Content-Security-Policy stays strict: no `'unsafe-inline'` for scripts or style elements
 - A release's shell padding no longer loses to a site's own `px-4`: the image writes the shell's class list with Tailwind's own scanner
@@ -56,6 +46,10 @@
 - The CI, release and dependency-update workflows are shared by the Mishka repositories, and a new package release opens one rolling `deps/mishka` pull request here
 - Every dependency is at its latest release: `ash` 3.38.1, `igniter` 0.8.6, `color` 1.0.0, `image` 0.74.0, `eqrcode` 0.3.0, `lazy_html` 0.1.16 and `db_connection` 2.10.3, and `sweet_xml` leaves the lock because `image` no longer pulls it in. `assent` and `bcrypt_elixir` stay behind, as `ash_authentication` pins them
 - The admin's JavaScript is on the newest npm releases, installed with bun: `@codemirror/commands` 6.11.2, `@codemirror/view` 6.44.0 and, for its tests, `vitest` 5.1.2. The lock carries `localize` 1.10.0 as Hex serves it since it was republished
+
+### Dependencies:
+- MishkaGervaz 0.0.14, MishkaSlug 0.0.4, MishkaCmsCore 0.0.8, MishkaCmsBuilder 0.0.3, MishkaBlog 0.0.5, MishkaDocument 0.0.5 and the Slack, Google, GitHub and Discord sign-in providers 0.0.5
+- Security: Ash 3.39.1 or later and AshAuthentication 5.0.0-rc.19 or later, which carry the fixes for EEF-CVE-2026-135701, EEF-CVE-2026-126333, EEF-CVE-2026-137159, EEF-CVE-2026-139967 and EEF-CVE-2026-128360; Assent 0.4.0
 
 # Changelog for MishkaCms 0.0.2
 
