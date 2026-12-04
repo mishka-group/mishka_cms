@@ -1,3 +1,23 @@
+# Changelog for MishkaCms 0.0.4
+
+### Features:
+- The install wizard lists every `installer:seed` plugin as a collapsed row that opens to its parts, required ones locked; the dev seeds step lists the `dev:seed` plugins, the core's locked on
+- The dev and stress seed scripts run every dev part declared on `installer:seed` and `dev:seed`
+- The site translates every installed package's words in its own `priv/gettext`, and names its Gettext catalog once; MishkaGervaz and MishkaSlug follow it
+- Every extension's declared Oban queues join the host's
+- The host runs Ash's `:ash_signals` compiler
+- The endpoint's parsers keep a webhook's raw body for its signature check
+
+### Bug fixes:
+- A reload of the install wizard returns to the same step with every answer but the password kept in the tab; the settings step keeps an edited site title and from address across Back and Next; Next on the components step shows a spinner while the kits load
+- A signed-in visitor on a sign-in page goes on to its signed `return_to`, else home
+- A tab whose socket the server cut, such as one signed out in another tab, reloads within two seconds
+- In dev, the mailbox viewer and LiveDashboard carry the page's CSP nonce, and the assets watcher reloads open tabs only when a rebuilt stylesheet or script changed
+
+### Dependencies:
+- MishkaGervaz 0.0.14, MishkaSlug 0.0.4, MishkaCmsCore 0.0.8, MishkaCmsBuilder 0.0.3, MishkaBlog 0.0.5, MishkaDocument 0.0.5 and the Slack, Google, GitHub and Discord sign-in providers 0.0.5
+- Security: Ash 3.39.1 or later and AshAuthentication 5.0.0-rc.19 or later, which carry the fixes for EEF-CVE-2026-135701, EEF-CVE-2026-126333, EEF-CVE-2026-137159, EEF-CVE-2026-139967 and EEF-CVE-2026-128360; Assent 0.4.0
+
 # Changelog for MishkaCms 0.0.3
 
 ### Features:

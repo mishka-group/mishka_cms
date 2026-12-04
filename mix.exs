@@ -4,7 +4,7 @@
 
 defmodule MishkaCms.MixProject do
   use Mix.Project
-  @version "0.0.3"
+  @version "0.0.4"
   @source_url "https://github.com/mishka-group/mishka_cms"
 
   def project do
@@ -105,13 +105,13 @@ defmodule MishkaCms.MixProject do
       {:ash_events, "~> 0.8"},
       {:ash_state_machine, "~> 0.2"},
       {:ash_authentication_phoenix, "~> 3.0.0-rc.12"},
-      {:ash_authentication, "~> 5.0.0-rc.18"},
+      {:ash_authentication, "~> 5.0.0-rc.19"},
       {:jose, "~> 1.11"},
       {:ash_postgres, "~> 2.16"},
       {:ash_json_api, "~> 1.7"},
       {:ash_graphql, "~> 1.12"},
       {:ash_phoenix, "~> 2.3"},
-      {:ash, "~> 3.37"},
+      {:ash, "~> 3.39 and >= 3.39.1"},
       {:ash_paper_trail, "~> 0.8"},
       {:ash_oban, "~> 0.10"},
 
