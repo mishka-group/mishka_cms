@@ -185,7 +185,7 @@ defmodule MishkaCms.MixProject do
       mishka_dep(:mishka_cms_builder, "~> 0.0.2"),
       mishka_dep(:mishka_blog, "~> 0.0.4"),
       mishka_dep(:mishka_document, "~> 0.0.4"),
-      mishka_dep(:mishka_gervaz, "~> 0.0.13"),
+      mishka_dep(:mishka_gervaz, "~> 0.0.14"),
 
       # Sign-in providers: each registers itself with Mishka CMS through mishka_installer. Leave out
       # the ones the sites do not offer.
