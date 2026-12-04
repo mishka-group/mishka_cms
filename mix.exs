@@ -184,7 +184,7 @@ defmodule MishkaCms.MixProject do
       # The visual page builder.
       mishka_dep(:mishka_cms_builder, "~> 0.0.3"),
       mishka_dep(:mishka_blog, "~> 0.0.5"),
-      mishka_dep(:mishka_document, "~> 0.0.4"),
+      mishka_dep(:mishka_document, "~> 0.0.5"),
       mishka_dep(:mishka_gervaz, "~> 0.0.14"),
 
       # Sign-in providers: each registers itself with Mishka CMS through mishka_installer. Leave out
