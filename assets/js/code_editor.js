@@ -17,6 +17,8 @@ import { tags } from "@lezer/highlight";
 import { cssLanguage, cssCompletionSource } from "@codemirror/lang-css";
 import { htmlLanguage } from "@codemirror/lang-html";
 import { javascript } from "@codemirror/lang-javascript";
+import { json } from "@codemirror/lang-json";
+import { lintGutter, setDiagnostics } from "@codemirror/lint";
 import { elixir, elixirLanguage } from "codemirror-lang-elixir";
 
 // LOADED ON DEMAND, NOT WITH THE ADMIN BUNDLE. CodeMirror and its grammars are the largest thing the
@@ -138,6 +140,7 @@ const LANGUAGES = {
   elixir: () => elixir(),
   js: () => javascript(),
   javascript: () => javascript(),
+  json: () => json(),
 };
 
 const theme = EditorView.theme(
@@ -211,9 +214,81 @@ const highlight = HighlightStyle.define([
   { tag: tags.operator, color: "#a3a1ad" },
 ]);
 
+// THE LIGHT PANE. A box on a white card (an editor kind's Code view, `data-theme="light"` on the
+// hook's element) cannot wear the drawer's colours: its pale text reads as nothing on white. The same
+// roles, darkened until each one reads against white.
+const lightTheme = EditorView.theme({
+  "&": { backgroundColor: "transparent", color: "#23221e", fontSize: "12px", height: "100%" },
+  ".cm-content": {
+    fontFamily: "'JetBrains Mono', ui-monospace, monospace",
+    padding: "10px 0",
+    caretColor: "#5b57d6",
+  },
+  ".cm-gutters": {
+    backgroundColor: "transparent",
+    border: "none",
+    color: "#6d6a63",
+    fontSize: "11px",
+  },
+  ".cm-activeLine": { backgroundColor: "rgba(30,28,24,.035)" },
+  ".cm-activeLineGutter": { backgroundColor: "transparent", color: "#23221e" },
+  ".cm-cursor": { borderLeftColor: "#5b57d6" },
+  "&.cm-focused": { outline: "none" },
+  ".cm-selectionBackground, ::selection": { backgroundColor: "#e4e1f6" },
+  ".cm-tooltip": { backgroundColor: "#ffffff", border: "1px solid #e6e4de" },
+  ".cm-scroller": { overflow: "auto" },
+});
+
+const lightHighlight = HighlightStyle.define([
+  { tag: tags.keyword, color: "#6b3fc4" },
+  { tag: [tags.atom, tags.bool, tags.number], color: "#8a5514" },
+  { tag: [tags.string, tags.special(tags.string)], color: "#1d6b45" },
+  { tag: tags.comment, color: "#6d6a63", fontStyle: "italic" },
+  { tag: [tags.tagName, tags.angleBracket], color: "#1d6b45" },
+  { tag: tags.attributeName, color: "#6b3fc4" },
+  { tag: [tags.propertyName, tags.definition(tags.propertyName)], color: "#5b3fb0" },
+  { tag: [tags.function(tags.variableName), tags.labelName], color: "#1d6b45" },
+  { tag: [tags.variableName, tags.definition(tags.variableName)], color: "#23221e" },
+  { tag: tags.operator, color: "#55534d" },
+]);
+
 export function languageOf(name) {
   const build = LANGUAGES[name];
   return build ? [build()] : [];
+}
+
+// THE SERVER'S FINDINGS AS LINT MARKS. A box whose hook was handed `data-marks` (an editor kind's
+// Code view) gets a lint gutter, and each `{line, message}` the last apply was refused with is a
+// mark on that whole line: a red dot in the gutter, the line underlined, the message on hover. A
+// line past the end of the text is drawn on the last line rather than dropped.
+export function diagnosticsOf(doc, marks) {
+  return (marks || [])
+    .filter((mark) => mark && mark.message)
+    .map((mark) => {
+      const number = Math.min(Math.max(Number(mark.line) || 1, 1), doc.lines);
+      const line = doc.line(number);
+
+      return { from: line.from, to: line.to, severity: "error", message: String(mark.message) };
+    });
+}
+
+export function setMarks(view, marks) {
+  view.dispatch(setDiagnostics(view.state, diagnosticsOf(view.state.doc, marks)));
+}
+
+// "Show it" on a finding: the editor inside `host` chooses line `number` (the last line when past
+// the end) and scrolls to it. False when `host` holds no editor, so the caller can fall back to the
+// plain textarea.
+export function goToLine(host, number) {
+  const dom = host && host.querySelector(".cm-editor");
+  const view = dom && EditorView.findFromDOM(dom);
+  if (!view || !(Number(number) >= 1)) return false;
+
+  const line = view.state.doc.line(Math.min(Number(number), view.state.doc.lines));
+
+  view.dispatch({ selection: { anchor: line.from, head: line.to }, scrollIntoView: true });
+  view.focus();
+  return true;
 }
 
 export function extensionsFor(name, onChange, options = {}) {
@@ -237,11 +312,13 @@ export function extensionsFor(name, onChange, options = {}) {
     highlightActiveLine(),
     autocompletion(),
     keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap, indentWithTab]),
-    syntaxHighlighting(highlight),
-    theme,
+    ...(options.theme === "light"
+      ? [syntaxHighlighting(lightHighlight), lightTheme]
+      : [syntaxHighlighting(highlight), theme]),
     EditorView.cspNonce.of(cspNonce()),
     EditorView.lineWrapping,
     EditorState.readOnly.of(!!options.readOnly),
+    ...(options.marks ? [lintGutter()] : []),
     ...languageOf(name),
     EditorView.updateListener.of((update) => {
       if (update.docChanged) onChange(update.state.doc.toString());
@@ -274,9 +351,15 @@ function cspNonce() {
 
 window.PbCodeMirror = {
   create(parent, doc, language, onChange, options = {}) {
-    return new EditorView({
+    const view = new EditorView({
       parent,
       state: EditorState.create({ doc, extensions: extensionsFor(language, onChange, options) }),
     });
+
+    if (options.marks) setMarks(view, options.marks);
+
+    return view;
   },
+  setMarks,
+  goToLine,
 };
