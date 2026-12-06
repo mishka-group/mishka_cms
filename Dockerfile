@@ -9,8 +9,8 @@
 # Builder and runner images come from Docker Hub. Debian rather than Alpine, to avoid the DNS
 # resolution problems musl has in production.
 #
-#   - https://hub.docker.com/r/hexpm/elixir/tags?name=1.20.5-erlang-29.1.2  build image
-#   - https://hub.docker.com/_/debian/tags?name=trixie-20261104-slim        release image
+#   - https://hub.docker.com/r/hexpm/elixir/tags?name=1.20.5-erlang-29.1.3  build image
+#   - https://hub.docker.com/_/debian/tags?name=trixie-20261123-slim        release image
 #   - https://hub.docker.com/r/oven/bun/tags?name=1.4.5                     bun binary
 #
 # The newest Elixir and Erlang/OTP releases, on the newest snapshot of Debian's current stable
@@ -20,8 +20,8 @@
 # release ships the builder's ERTS, so the newest OTP patch release is what a running server gets
 # its erts, ssl and public_key fixes from.
 ARG ELIXIR_VERSION=1.20.5
-ARG OTP_VERSION=29.1.2
-ARG DEBIAN_VERSION=trixie-20261104-slim
+ARG OTP_VERSION=29.1.3
+ARG DEBIAN_VERSION=trixie-20261123-slim
 ARG BUN_VERSION=1.4.5
 
 ARG BUILDER_IMAGE="docker.io/hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
