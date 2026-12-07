@@ -57,6 +57,8 @@ config :mishka_cms_core, :gettext_backend, MishkaCmsWeb.Gettext
 # MISHKA_DATA_DIR in production), so an admin adding a language needs nothing else.
 config :localize, otp_app: :mishka_cms, allow_runtime_locale_download: true
 
+config :ex_money, auto_start_exchange_rate_service: false
+
 config :mishka_cms, Oban,
   engine: Oban.Engines.Basic,
   notifier: Oban.Notifiers.Postgres,
