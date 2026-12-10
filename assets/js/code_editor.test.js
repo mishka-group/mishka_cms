@@ -165,6 +165,24 @@ describe("the editor's own stylesheet is marked for the page's policy", () => {
 
 // An editor kind's Code view is JSON (a workflow as it is stored), and the findings of a refused
 // apply come back from the server as `{line, message}` marks on that text.
+describe("a Lua box", () => {
+  const text = 'local name = "world"\nreturn "hello " .. name -- greet';
+
+  test("the Lua language resolves, so the script step's code is highlighted", () => {
+    expect(languageOf("lua")).toHaveLength(1);
+
+    const state = EditorState.create({ doc: text, extensions: languageOf("lua") });
+    const tree = ensureSyntaxTree(state, state.doc.length, 5000);
+    const names = new Set();
+
+    tree.iterate({ enter: (node) => names.add(node.name) });
+
+    expect(names).toContain("keyword");
+    expect(names).toContain("string");
+    expect(names).toContain("comment");
+  });
+});
+
 describe("a JSON box", () => {
   const text = '{\n  "groups": [],\n  "edges": []\n}';
 

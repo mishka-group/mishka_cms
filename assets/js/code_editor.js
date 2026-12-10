@@ -11,6 +11,7 @@ import {
   syntaxHighlighting,
   HighlightStyle,
   LanguageSupport,
+  StreamLanguage,
 } from "@codemirror/language";
 import { parseMixed } from "@lezer/common";
 import { tags } from "@lezer/highlight";
@@ -18,6 +19,7 @@ import { cssLanguage, cssCompletionSource } from "@codemirror/lang-css";
 import { htmlLanguage } from "@codemirror/lang-html";
 import { javascript } from "@codemirror/lang-javascript";
 import { json } from "@codemirror/lang-json";
+import { lua } from "@codemirror/legacy-modes/mode/lua";
 import { lintGutter, setDiagnostics } from "@codemirror/lint";
 import { elixir, elixirLanguage } from "codemirror-lang-elixir";
 
@@ -141,6 +143,9 @@ const LANGUAGES = {
   js: () => javascript(),
   javascript: () => javascript(),
   json: () => json(),
+  // No lezer grammar exists for Lua, so the box reads it through CodeMirror's stream parser. The
+  // Automation script step passes `code: "lua"`.
+  lua: () => StreamLanguage.define(lua),
 };
 
 const theme = EditorView.theme(
