@@ -5,7 +5,12 @@
 import { EditorView, keymap, lineNumbers, highlightActiveLine } from "@codemirror/view";
 import { EditorState } from "@codemirror/state";
 import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
-import { closeBrackets, closeBracketsKeymap, autocompletion } from "@codemirror/autocomplete";
+import {
+  closeBrackets,
+  closeBracketsKeymap,
+  autocompletion,
+  completeFromList,
+} from "@codemirror/autocomplete";
 import {
   bracketMatching,
   syntaxHighlighting,
@@ -296,6 +301,19 @@ export function goToLine(host, number) {
   return true;
 }
 
+// THE FIELD'S OWN WORDS, NEXT TO THE LANGUAGE'S. A field may hand its box a list of completions
+// (`[{label, type, detail, info}]`, the hook's `completions` option): the Automation script step
+// hands what a script may call. They are added as language data, so `autocompletion()` asks them
+// together with whatever source the language brings — CSS properties and Elixir words stay offered
+// — and a box handed none adds nothing.
+function fieldCompletions(completions) {
+  if (!Array.isArray(completions) || completions.length === 0) return [];
+
+  const source = completeFromList(completions);
+
+  return [EditorState.languageData.of(() => [{ autocomplete: source }])];
+}
+
 export function extensionsFor(name, onChange, options = {}) {
   return [
     // FIRST, so it beats the default binding for the same chord. `Mod-` is ⌘ on a Mac and Ctrl
@@ -325,6 +343,7 @@ export function extensionsFor(name, onChange, options = {}) {
     EditorState.readOnly.of(!!options.readOnly),
     ...(options.marks ? [lintGutter()] : []),
     ...languageOf(name),
+    ...fieldCompletions(options.completions),
     EditorView.updateListener.of((update) => {
       if (update.docChanged) onChange(update.state.doc.toString());
     }),

@@ -183,6 +183,57 @@ describe("a Lua box", () => {
   });
 });
 
+// A FIELD'S OWN WORDS. The Automation script step hands its box what a script may call
+// (`data-completions` → the hook's `completions` option); they are offered next to whatever the
+// language completes on its own, never instead of it.
+describe("a box handed completions", () => {
+  const completions = [
+    { label: "input", type: "variable", detail: "map" },
+    { label: "json.encode", type: "function", detail: "(value)" },
+  ];
+
+  async function labelsAt(language, doc, options) {
+    const state = EditorState.create({
+      doc,
+      extensions: extensionsFor(language, () => {}, options),
+    });
+    const pos = doc.length;
+
+    ensureSyntaxTree(state, pos, 5000);
+
+    const context = new CompletionContext(state, pos, true);
+    const sources = state.languageDataAt("autocomplete", pos);
+    const results = await Promise.all(
+      sources.map((source) =>
+        typeof source === "function" ? source(context) : { options: source },
+      ),
+    );
+
+    return results.filter(Boolean).flatMap((result) => result.options.map((o) => o.label));
+  }
+
+  test("a Lua box offers the field's words", async () => {
+    const labels = await labelsAt("lua", "local x = inp", { completions });
+
+    expect(labels).toContain("input");
+    expect(labels).toContain("json.encode");
+    expect(await labelsAt("lua", "json.en", { completions })).toContain("json.encode");
+  });
+
+  test("a CSS box keeps completing properties next to the field's words", async () => {
+    const labels = await labelsAt("css", "dire", { completions });
+
+    expect(labels).toContain("direction");
+    expect(labels).toContain("input");
+  });
+
+  test("a box handed none, or an empty list, offers only its language's", async () => {
+    expect(await labelsAt("lua", "inp", {})).not.toContain("input");
+    expect(await labelsAt("lua", "inp", { completions: [] })).not.toContain("input");
+    expect(await labelsAt("css", "dire", { completions: [] })).toContain("direction");
+  });
+});
+
 describe("a JSON box", () => {
   const text = '{\n  "groups": [],\n  "edges": []\n}';
 
