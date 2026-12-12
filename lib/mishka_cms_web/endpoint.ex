@@ -72,6 +72,9 @@ defmodule MishkaCmsWeb.Endpoint do
     cache_control_for_vsn_requests: "public, max-age=86400",
     headers: {MishkaCmsCore.Runtime.ShareCard, :static_headers, []}
 
+  # A picture variant not made yet is sent to its original, once, until the media job writes it.
+  plug MishkaCmsCore.Runtime.Media.Derivatives
+
   # Serve at "/" the static files from "priv/static" directory.
   #
   # When code reloading is disabled (e.g., in production),
