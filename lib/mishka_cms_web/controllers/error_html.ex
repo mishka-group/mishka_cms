@@ -131,7 +131,7 @@ defmodule MishkaCmsWeb.ErrorHTML do
          :ok <- readable(@settings),
          {:ok, site} <- SiteLookupPlug.site_for(host),
          :ok <- open(site) do
-      Gettext.put_locale(Languages.primary(site.id))
+      :ok = Languages.speak(Languages.primary(site.id))
       conn = Plug.Conn.assign(conn, :current_site, site)
       {:ok, conn}
     end

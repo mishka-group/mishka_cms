@@ -332,7 +332,7 @@ defmodule MishkaCmsWeb.DraftPreviewLive do
   # a preview read only the global rows, in the admin's locale, and a site's translation checked here
   # showed the key.
   defp speaking(language, site) do
-    Gettext.put_locale(language)
+    _spoken_or_not_a_language = Languages.speak(language)
     MishkaCmsCore.Runtime.Translations.put_site(site_id(site))
   end
 

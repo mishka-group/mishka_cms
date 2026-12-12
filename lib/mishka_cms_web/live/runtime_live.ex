@@ -1007,9 +1007,10 @@ defmodule MishkaCmsWeb.RuntimeLive do
     |> assign(:page_languages, PageEditions.alternates(editions, captured, site_id))
   end
 
-  # THE LANGUAGE THIS SOCKET IS READING IN, kept on the socket, in Gettext and in `t/1` together.
+  # THE LANGUAGE THIS SOCKET IS READING IN, kept on the socket, in Localize, in Gettext and in `t/1`
+  # together (`Languages.speak/1`).
   #
-  # Gettext's locale is per-PROCESS, and a LiveView is not the process the plug ran in — so a page
+  # The locale is per-PROCESS, and a LiveView is not the process the plug ran in — so a page
   # whose strings come from `dgettext` would answer in the default locale for the whole of a
   # connected session if this were left to `MishkaCmsCore.Runtime.Plugs.LanguagePlug` alone.
   #
@@ -1019,7 +1020,7 @@ defmodule MishkaCmsWeb.RuntimeLive do
   # which is the one the address asked for.
   defp speaking(socket, language, site_id) do
     language = Languages.remembered(language, site_id) || Languages.primary(site_id)
-    Gettext.put_locale(language)
+    :ok = Languages.speak(language)
     MishkaCmsCore.Runtime.Translations.put_site(site_id)
     assign(socket, :site_language, language)
   end

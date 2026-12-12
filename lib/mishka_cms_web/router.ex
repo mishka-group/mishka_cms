@@ -33,9 +33,7 @@ defmodule MishkaCmsWeb.Router do
     plug MishkaCmsWeb.Runtime.Plugs.SecurityHeaders
     plug MishkaCms.Plugs.MaintenanceGate
 
-    plug LanguagePlug,
-      router: __MODULE__,
-      live_view: MishkaCmsWeb.RuntimeLive
+    plug LanguagePlug, live_view: MishkaCmsWeb.RuntimeLive
   end
 
   # Like :browser but without SiteLookupPlug — a fresh deploy has no site to resolve, so the
@@ -195,7 +193,10 @@ defmodule MishkaCmsWeb.Router do
     pipe_through [:browser]
 
     ash_authentication_live_session :authenticated_admin_routes,
-      session: [{MishkaCmsCore.Runtime.CspNonce, :session, []}],
+      session: [
+        {MishkaCmsCore.Runtime.CspNonce, :session, []},
+        {MishkaCmsCore.Runtime.LocaleRouting, :admin_session, []}
+      ],
       on_mount: [
         {MishkaCmsCore.LiveUserAuth, :live_user_required},
         {MishkaCmsCore.LiveUserAuth, {:require_permission, [{:under, "admin:dashboard"}]}}
@@ -225,7 +226,10 @@ defmodule MishkaCmsWeb.Router do
     # `document.createElement` rather than carrying them onto every admin page for the rest of the
     # tab's life.
     ash_authentication_live_session :authenticated_admin_standalone_routes,
-      session: [{MishkaCmsCore.Runtime.CspNonce, :session, []}],
+      session: [
+        {MishkaCmsCore.Runtime.CspNonce, :session, []},
+        {MishkaCmsCore.Runtime.LocaleRouting, :admin_session, []}
+      ],
       on_mount: [
         {MishkaCmsCore.LiveUserAuth, :live_user_required},
         {MishkaCmsCore.LiveUserAuth, {:require_permission, [{:under, "admin:dashboard"}]}}
