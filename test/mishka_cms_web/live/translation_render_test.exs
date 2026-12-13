@@ -117,7 +117,8 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
       published!(site, slug)
       translate!(site.id, "Read %{count} posts", "fa", "خواندن %{count} نوشته")
 
-      assert text(served("/fa/#{slug}"), "count") == "خواندن 3 نوشته"
+      # The value sits in bidi isolates, so a left-to-right number cannot reorder the words.
+      assert text(served("/fa/#{slug}"), "count") == "خواندن \u20683\u2069 نوشته"
       assert text(served("/en/#{slug}"), "count") == "Read 3 posts"
     end
 

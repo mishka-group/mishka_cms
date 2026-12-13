@@ -112,7 +112,7 @@ defmodule MishkaCmsWeb.DraftPreviewLive do
 
       {:ok,
        socket
-       |> assign(:page_title, gettext("%{name} · preview", name: Map.get(record, :name)))
+       |> assign(:page_title, gettext("{$name} · preview", name: Map.get(record, :name)))
        |> assign(record: record, module: module, asset_site: asset_site)
        |> assign(:preview_css, "/_preview/#{resource}/#{token}/css")
        # The preview layout (layouts/preview.html.heex) reads it.

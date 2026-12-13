@@ -127,7 +127,7 @@ defmodule MishkaCms.Install.DevSeedsRerunTest do
 
     # AND IT SAYS SO. A page under a name nobody asked for is as hard to find as one that was never
     # written, and a developer looking for `about` in the page list has nothing else to go on.
-    assert said =~
+    assert MishkaCmsCore.Test.Text.unmarked(said) =~
              ~s(Named /:lang/about — its name "about" is taken, so it was created as "about-2")
 
     refute said =~ "No page at"

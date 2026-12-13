@@ -570,14 +570,14 @@ defmodule MishkaCmsWeb.InstallLive do
         </div>
         <p>
           {raw(
-            gettext("Your site %{host} is ready — sign in as the master admin to continue.",
+            gettext("Your site {$host} is ready — sign in as the master admin to continue.",
               host: strong(@site.host)
             )
           )}
         </p>
         <p :if={@seeded?} class="inst-seed-note">
           {raw(
-            gettext("Sample data loaded — master login %{email} / %{password}",
+            gettext("Sample data loaded — master login {$email} / {$password}",
               email: strong("master@example.com"),
               password: strong("Password123!")
             )
@@ -820,7 +820,7 @@ defmodule MishkaCmsWeb.InstallLive do
             <div id="uikit-loading" class="inst-fetch is-inline" role="status" aria-live="polite">
               <div class="inst-fetch-head">
                 <div class="inst-ring is-run"></div>
-                {gettext("Fetching %{kits}…", kits: official_kit_summary())}
+                {gettext("Fetching {$kits}…", kits: official_kit_summary())}
               </div>
               <%!-- One row per package, because a 12 MB kit and a 1.6 MB one finish minutes apart
                     on a slow line, and a single spinner said nothing about which was still coming. --%>
@@ -856,7 +856,7 @@ defmodule MishkaCmsWeb.InstallLive do
               </p>
               <p>
                 {raw(
-                  gettext("Retry, or drop a bundle into %{path} and reload.",
+                  gettext("Retry, or drop a bundle into {$path} and reload.",
                     path: inline_code("priv/cms_ui_kits/")
                   )
                 )}
@@ -908,7 +908,7 @@ defmodule MishkaCmsWeb.InstallLive do
               <% else %>
                 <b>{gettext("No stable release has the UI kits yet.")}</b>
                 <p>
-                  {gettext("Using pre-release %{tag}, the newest release that has them.",
+                  {gettext("Using pre-release {$tag}, the newest release that has them.",
                     tag: @bundle_release.tag
                   )}
                 </p>
@@ -933,7 +933,7 @@ defmodule MishkaCmsWeb.InstallLive do
           >
             <div class="inst-banner-head">
               <b>
-                {gettext("%{count} package(s) could not be fetched.",
+                {gettext("{$count} package(s) could not be fetched.",
                   count: length(@bundle_failures)
                 )}
               </b>
@@ -961,7 +961,7 @@ defmodule MishkaCmsWeb.InstallLive do
                   phx-hook="CopyToClipboard"
                   data-copy={failure.url}
                   aria-label={
-                    gettext("Copy the URL for %{label}", label: Settings.text(failure.label))
+                    gettext("Copy the URL for {$label}", label: Settings.text(failure.label))
                   }
                   class="inst-copy"
                 >
@@ -1022,7 +1022,7 @@ defmodule MishkaCmsWeb.InstallLive do
               <p :if={is_nil(@custom_error)} class="inst-hint">
                 {raw(
                   gettext(
-                    "A %{schema} JSON. It is checked and cached beside the official packages before anything is installed.",
+                    "A {$schema} JSON. It is checked and cached beside the official packages before anything is installed.",
                     schema: inline_code("mishka.ui_kit.bundle.v3")
                   )
                 )}
@@ -1050,7 +1050,7 @@ defmodule MishkaCmsWeb.InstallLive do
                   <%!-- "base variant by default" describes the narrowing this install performs,
                           in the vocabulary of the person who built it. What a reader needs to know
                           is that the plain style is installed and the rest is optional. --%>
-                  {gettext("%{selected} of %{total} chosen · plain style, extras optional",
+                  {gettext("{$selected} of {$total} chosen · plain style, extras optional",
                     selected: MapSet.size(MapSet.union(@selected, @required)),
                     total: MapSet.size(@catalog.names)
                   )}
@@ -1177,7 +1177,7 @@ defmodule MishkaCmsWeb.InstallLive do
                       <span
                         :if={locked?(entry.name, @selected, @required)}
                         title={
-                          gettext("Required by %{names}",
+                          gettext("Required by {$names}",
                             names:
                               Enum.join(
                                 UiKitCatalog.required_by(@catalog, @selected, entry.name),
@@ -1246,7 +1246,7 @@ defmodule MishkaCmsWeb.InstallLive do
                               phx-value-opt={value}
                             />
                             {if value == cfg.default,
-                              do: gettext("%{value} · default", value: value),
+                              do: gettext("{$value} · default", value: value),
                               else: value}
                           </label>
                         </div>
@@ -1257,7 +1257,7 @@ defmodule MishkaCmsWeb.InstallLive do
               </section>
 
               <p :if={visible_groups(@catalog, @query, @kit_filter) == []} class="inst-empty">
-                {gettext("No components match “%{query}”.", query: @query)}
+                {gettext("No components match “{$query}”.", query: @query)}
               </p>
             </div>
           </div>
@@ -1345,12 +1345,12 @@ defmodule MishkaCmsWeb.InstallLive do
           <p class="inst-smp-note">
             {raw(
               gettext(
-                "Core data (sites, users, permissions) is %{included}.",
+                "Core data (sites, users, permissions) is {$included}.",
                 included: strong(gettext("always included"))
               )
             )}<br />
             {raw(
-              gettext("Master login will be %{email} / %{password}",
+              gettext("Master login will be {$email} / {$password}",
                 email: strong("master@example.com"),
                 password: strong("Password123!")
               )
@@ -1437,7 +1437,7 @@ defmodule MishkaCmsWeb.InstallLive do
           <:extra>
             <p class="inst-hint">
               {raw(
-                gettext("For local development you can use %{host}.", host: inline_code("localhost"))
+                gettext("For local development you can use {$host}.", host: inline_code("localhost"))
               )}
             </p>
           </:extra>
@@ -1973,12 +1973,12 @@ defmodule MishkaCmsWeb.InstallLive do
           <div>
             <h1>Mishka CMS</h1>
             <div class="inst-brand-v">
-              {gettext("SETUP WIZARD · v%{version}", version: MishkaCmsCore.Helpers.host_version())}
+              {gettext("SETUP WIZARD · v{$version}", version: MishkaCmsCore.Helpers.host_version())}
             </div>
           </div>
         </div>
         <div class="inst-mtop">
-          <div class="st">{gettext("STEP %{step} / 4", step: min(@rail_index + 1, 4))}</div>
+          <div class="st">{gettext("STEP {$step} / 4", step: min(@rail_index + 1, 4))}</div>
           <div class="lb">{Enum.at(@rail_steps, min(@rail_index, 3))}</div>
           <div class="mbar">
             <i :for={i <- 0..3} class={i <= @rail_index && "on"}></i>
@@ -2177,13 +2177,16 @@ defmodule MishkaCmsWeb.InstallLive do
 
     cond do
       Enum.all?(plugin.parts, & &1.required) ->
-        ngettext("1 part · required", "%{count} parts · all required", total)
+        gettext(
+          ".input {$count :number}\n.match $count\none {{1 part · required}}\n* {{{$count} parts · all required}}",
+          count: total
+        )
 
       chosen == 0 ->
         gettext("not chosen")
 
       true ->
-        gettext("%{chosen} of %{total} chosen", chosen: chosen, total: total)
+        gettext("{$chosen} of {$total} chosen", chosen: chosen, total: total)
     end
   end
 
@@ -2260,7 +2263,7 @@ defmodule MishkaCmsWeb.InstallLive do
             phx-click="make_primary"
             phx-value-code={code}
             aria-label={
-              gettext("Make %{language} the primary language", language: Languages.name(code))
+              gettext("Make {$language} the primary language", language: Languages.name(code))
             }
             class="inst-lang-mk"
           >
@@ -2272,7 +2275,7 @@ defmodule MishkaCmsWeb.InstallLive do
             type="button"
             phx-click="remove_language"
             phx-value-code={code}
-            aria-label={gettext("Remove %{language}", language: Languages.name(code))}
+            aria-label={gettext("Remove {$language}", language: Languages.name(code))}
             class="inst-lang-rm"
           >
             <.svg_x />
@@ -2331,7 +2334,7 @@ defmodule MishkaCmsWeb.InstallLive do
           </button>
         </div>
         <p :if={@matches == [] and @needle != ""} id="install-language-none" class="inst-lang-none">
-          {gettext("No language matches “%{query}”.", query: @needle)}
+          {gettext("No language matches “{$query}”.", query: @needle)}
         </p>
         <p :if={@matches == [] and @needle == ""} id="install-language-all" class="inst-lang-none">
           {gettext("Every language this install offers is on the list.")}
@@ -2394,7 +2397,7 @@ defmodule MishkaCmsWeb.InstallLive do
         <i :for={i <- 1..4} data-lvl={i <= @score && @score}></i>
       </div>
       <div :if={@score >= 1} class="inst-mtxt" data-lvl={@score}>
-        {gettext("Password strength: %{strength}", strength: strength_label(@score))}
+        {gettext("Password strength: {$strength}", strength: strength_label(@score))}
       </div>
     </div>
     """
@@ -2769,7 +2772,7 @@ defmodule MishkaCmsWeb.InstallLive do
       |> Enum.sort()
       |> Enum.join(" + ")
 
-    gettext("%{kits} building blocks", kits: names)
+    gettext("{$kits} building blocks", kits: names)
   end
 
   defp blank_kit(""), do: nil
@@ -2821,7 +2824,10 @@ defmodule MishkaCmsWeb.InstallLive do
         String.trim("#{Settings.text(one.label)} #{one[:tag]}")
 
       kits ->
-        ngettext("%{count} UI-kit package", "%{count} UI-kit packages", length(kits))
+        gettext(
+          ".input {$count :number}\n.match $count\none {{{$count} UI-kit package}}\n* {{{$count} UI-kit packages}}",
+          count: length(kits)
+        )
     end
   end
 
@@ -2873,10 +2879,10 @@ defmodule MishkaCmsWeb.InstallLive do
   defp shown_channel(picked, _release), do: picked
 
   defp channel_note(%{channel: :stable, tag: tag}),
-    do: gettext("The newest stable release, %{tag}.", tag: tag)
+    do: gettext("The newest stable release, {$tag}.", tag: tag)
 
   defp channel_note(%{channel: :prerelease, tag: tag}),
-    do: gettext("The newest release, pre-releases included: %{tag}.", tag: tag)
+    do: gettext("The newest release, pre-releases included: {$tag}.", tag: tag)
 
   defp channel_note(%{channel: :master}),
     do:
@@ -2889,7 +2895,7 @@ defmodule MishkaCmsWeb.InstallLive do
   defp missing_reason(failures) do
     case Enum.find(failures, &(&1.key == :release)) do
       %{reason: reason} ->
-        gettext("Chelekom's releases could not be looked up: %{reason}.", reason: reason)
+        gettext("Chelekom's releases could not be looked up: {$reason}.", reason: reason)
 
       nil ->
         gettext("No release of Chelekom has them, and its master branch does not either.")
