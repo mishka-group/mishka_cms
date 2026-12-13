@@ -30,43 +30,21 @@ msgid_plural "%{count} failed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:194
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:200
 #, elixir-autogen, elixir-format
 msgid "%{count} file"
 msgid_plural "%{count} files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: deps/mishka_blog/lib/mishka_blog_web/templates/blogger_card.ex:280
-#: deps/mishka_blog/lib/mishka_blog_web/templates/team_card.ex:276
-#, elixir-autogen, elixir-format
-msgid "%{count} followers"
-msgstr ""
-
-#: deps/mishka_blog/lib/mishka_blog_web/templates/team_card.ex:215
-#: deps/mishka_blog/lib/mishka_blog_web/templates/team_card.ex:266
-#, elixir-autogen, elixir-format
-msgid "%{count} members"
-msgstr ""
-
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:367
-#, elixir-autogen, elixir-format
-msgid "%{count} pending"
-msgstr ""
-
-#: deps/mishka_blog/lib/mishka_blog_web/templates/blogger_card.ex:270
-#, elixir-autogen, elixir-format
-msgid "%{count} posts"
-msgstr ""
-
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1129
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1149
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2691
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1130
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1150
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2692
 #, elixir-autogen, elixir-format
 msgid "%{count} selected"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1133
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1134
 #, elixir-autogen, elixir-format
 msgid "%{count} selected, %{hidden} hidden by the filters"
 msgstr ""
@@ -92,21 +70,6 @@ msgid_plural "%{count} unarchived"
 msgstr[0] ""
 msgstr[1] ""
 
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:296
-#, elixir-autogen, elixir-format
-msgid "%{count} versions"
-msgstr ""
-
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:356
-#, elixir-autogen, elixir-format
-msgid "%{count} words"
-msgstr ""
-
-#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:747
-#, elixir-autogen, elixir-format
-msgid "%{email} (master)"
-msgstr ""
-
 #: deps/mishka_gervaz/lib/mishka_gervaz/errors.ex:299
 #, elixir-autogen, elixir-format
 msgid "%{field} %{message}"
@@ -115,11 +78,6 @@ msgstr ""
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/web/events/step_handler.ex:250
 #, elixir-autogen, elixir-format
 msgid "%{message} Check it on step %{number}, %{step}."
-msgstr ""
-
-#: deps/mishka_blog/lib/mishka_blog_web/templates/collection_card.ex:246
-#, elixir-autogen, elixir-format
-msgid "%{posts} posts · %{versions} versions"
 msgstr ""
 
 #. Joins the counts of a bulk action that failed on some records.
@@ -138,7 +96,7 @@ msgstr ""
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:2453
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:2615
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:2665
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4022
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4024
 #, elixir-autogen, elixir-format
 msgid "+ Add"
 msgstr ""
@@ -153,7 +111,7 @@ msgstr ""
 msgid "+ Add Error Page"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1045
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1035
 #, elixir-autogen, elixir-format
 msgid "+ Add Event"
 msgstr ""
@@ -161,12 +119,12 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:972
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:823
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:755
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1151
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1141
 #, elixir-autogen, elixir-format
 msgid "+ Add Helper Function"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1069
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1059
 #, elixir-autogen, elixir-format
 msgid "+ Add Info Handler"
 msgstr ""
@@ -177,20 +135,20 @@ msgid "+ Add Link"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:717
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1094
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1084
 #, elixir-autogen, elixir-format
 msgid "+ Add Resource Link"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1311
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1010
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:796
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1295
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:994
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:780
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:725
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:971
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:961
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:285
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1264
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:955
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:900
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1242
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:935
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:891
 #, elixir-autogen, elixir-format
 msgid "+ Add SEO Tag"
 msgstr ""
@@ -200,12 +158,12 @@ msgstr ""
 msgid "+ Add Slot"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1021
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1011
 #, elixir-autogen, elixir-format
 msgid "+ Add State"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1102
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1092
 #, elixir-autogen, elixir-format
 msgid "+ Add Upload"
 msgstr ""
@@ -225,7 +183,7 @@ msgstr ""
 msgid "+ Add page"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2366
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2367
 #, elixir-autogen, elixir-format
 msgid "- less"
 msgstr ""
@@ -275,13 +233,6 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "0 teams"
 msgstr ""
-
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:360
-#, elixir-autogen, elixir-format
-msgid "1 contributor"
-msgid_plural "%{count} contributors"
-msgstr[0] ""
-msgstr[1] ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/redirects.ex:83
 #, elixir-autogen, elixir-format
@@ -349,19 +300,9 @@ msgstr ""
 msgid "A path on this site, or a full http(s) address."
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1043
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1035
 #, elixir-autogen, elixir-format
 msgid "A scheduled post is published at its time."
-msgstr ""
-
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1315
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1014
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:800
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1268
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:959
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:904
-#, elixir-autogen, elixir-format
-msgid "A title replaces the page's title; meta and link tags each replace the default with the same name. A value may name a variable such as {{page.title}}."
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:64
@@ -371,12 +312,12 @@ msgstr ""
 msgid "API Only"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1122
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1112
 #, elixir-autogen, elixir-format
 msgid "Accepted Types"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4749
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4751
 #, elixir-autogen, elixir-format
 msgid "Accepted: %{types}"
 msgstr ""
@@ -396,11 +337,11 @@ msgstr ""
 msgid "Action Type"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:829
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:821
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:636
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:625
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:617
 #: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:596
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:479
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:471
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:563
 #: deps/mishka_document/lib/mishka_document_web/templates/issue_card.ex:410
 #: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/table.ex:632
@@ -432,18 +373,18 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:253
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:312
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:407
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:413
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:512
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:411
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:510
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:220
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:232
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:341
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:461
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:253
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:263
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:299
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:469
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:298
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:468
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:798
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2648
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2649
 #, elixir-autogen, elixir-format
 msgid "Active"
 msgstr ""
@@ -451,7 +392,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:395
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:388
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:301
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:398
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:396
 #, elixir-autogen, elixir-format
 msgid "Active & Compile"
 msgstr ""
@@ -507,8 +448,8 @@ msgstr ""
 msgid "Add a note"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3947
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3979
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3949
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3981
 #, elixir-autogen, elixir-format
 msgid "Add item"
 msgstr ""
@@ -518,24 +459,24 @@ msgstr ""
 msgid "Add language"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1088
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:904
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:717
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:838
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1141
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:805
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:451
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:834
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1072
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:888
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:701
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:828
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1119
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:785
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:434
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:825
 #, elixir-autogen, elixir-format
 msgid "Add this code under Settings → Languages as well, or its URL answers 404."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:574
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:572
 #, elixir-autogen, elixir-format
 msgid "Add translation"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:789
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:788
 #, elixir-autogen, elixir-format
 msgid "Address"
 msgstr ""
@@ -546,14 +487,14 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:409
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:413
 #, elixir-autogen, elixir-format
 msgid "Advanced Details"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:444
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:593
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:456
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:455
 #, elixir-autogen, elixir-format
 msgid "Advanced Search"
 msgstr ""
@@ -565,12 +506,12 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/activity_timeline.ex:699
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/notification_card.ex:432
 #: deps/mishka_gervaz/lib/mishka_gervaz/table/types/filter/tabs.ex:53
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:467
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:468
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1142
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1143
 #, elixir-autogen, elixir-format
 msgid "All %{count} selected"
 msgstr ""
@@ -582,23 +523,23 @@ msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:471
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:630
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:483
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:482
 #, elixir-autogen, elixir-format
 msgid "All Content Statuses"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:504
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:516
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:515
 #, elixir-autogen, elixir-format
 msgid "All Increment Types"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:611
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:542
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:412
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:667
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:536
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:303
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:603
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:534
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:404
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:656
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:524
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:294
 #, elixir-autogen, elixir-format
 msgid "All Languages"
 msgstr ""
@@ -613,7 +554,7 @@ msgstr ""
 #: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:462
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:485
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:246
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:475
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:474
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:311
 #, elixir-autogen, elixir-format
 msgid "All Statuses"
@@ -621,7 +562,7 @@ msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:487
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:647
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:499
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:498
 #, elixir-autogen, elixir-format
 msgid "All Technical Statuses"
 msgstr ""
@@ -636,8 +577,8 @@ msgstr ""
 msgid "All Versions"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1146
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2688
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1147
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2689
 #, elixir-autogen, elixir-format
 msgid "All except %{count} selected"
 msgstr ""
@@ -657,8 +598,8 @@ msgstr ""
 msgid "All resources"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1139
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2686
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1140
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2687
 #, elixir-autogen, elixir-format
 msgid "All selected"
 msgstr ""
@@ -679,7 +620,7 @@ msgstr ""
 msgid "All statuses"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:508
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:512
 #, elixir-autogen, elixir-format
 msgid "All types"
 msgstr ""
@@ -744,10 +685,10 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:464
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:804
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:622
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1197
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:476
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:876
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:505
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1175
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:475
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:856
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:509
 #, elixir-autogen, elixir-format
 msgid "Approved"
 msgstr ""
@@ -757,21 +698,21 @@ msgstr ""
 msgid "Approved drafts"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4666
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4668
 #, elixir-autogen, elixir-format
 msgid "Apr"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4653
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4655
 #, elixir-autogen, elixir-format
 msgid "April"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:648
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:652
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:593
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:311
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:847
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:609
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:836
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:608
 #, elixir-autogen, elixir-format
 msgid "Archive"
 msgstr ""
@@ -781,7 +722,7 @@ msgstr ""
 msgid "Archive selected JS hooks?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:774
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:766
 #, elixir-autogen, elixir-format
 msgid "Archive selected collections?"
 msgstr ""
@@ -811,7 +752,7 @@ msgstr ""
 msgid "Archive selected layouts?"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:683
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:687
 #, elixir-autogen, elixir-format
 msgid "Archive selected media files?"
 msgstr ""
@@ -821,12 +762,12 @@ msgstr ""
 msgid "Archive selected note drafts?"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:644
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:642
 #, elixir-autogen, elixir-format
 msgid "Archive selected pages?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:923
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:915
 #, elixir-autogen, elixir-format
 msgid "Archive selected posts?"
 msgstr ""
@@ -836,12 +777,12 @@ msgstr ""
 msgid "Archive selected redirects?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:650
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:638
 #, elixir-autogen, elixir-format
 msgid "Archive selected section drafts?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:891
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:880
 #, elixir-autogen, elixir-format
 msgid "Archive selected sections?"
 msgstr ""
@@ -856,8 +797,8 @@ msgstr ""
 msgid "Archive selected stylesheets?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:589
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:368
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:581
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:359
 #, elixir-autogen, elixir-format
 msgid "Archive selected tags?"
 msgstr ""
@@ -867,7 +808,7 @@ msgstr ""
 msgid "Archive selected teams?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:668
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:667
 #, elixir-autogen, elixir-format
 msgid "Archive selected workspaces?"
 msgstr ""
@@ -912,7 +853,7 @@ msgstr ""
 msgid "Archive this note draft?"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:581
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:579
 #, elixir-autogen, elixir-format
 msgid "Archive this page?"
 msgstr ""
@@ -922,12 +863,12 @@ msgstr ""
 msgid "Archive this redirect?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:616
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:604
 #, elixir-autogen, elixir-format
 msgid "Archive this section draft?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:842
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:831
 #, elixir-autogen, elixir-format
 msgid "Archive this section?"
 msgstr ""
@@ -942,12 +883,12 @@ msgstr ""
 msgid "Archive this stylesheet?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:332
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:323
 #, elixir-autogen, elixir-format
 msgid "Archive this tag?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:597
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:596
 #, elixir-autogen, elixir-format
 msgid "Archive this workspace?"
 msgstr ""
@@ -958,14 +899,14 @@ msgstr ""
 #: deps/mishka_blog/lib/mishka_blog_web/templates/post_card.ex:62
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:255
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:625
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1200
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:301
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1178
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:300
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:230
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:306
 #: deps/mishka_document/lib/mishka_document_web/live/admin/dashboard/section/index.ex:1324
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:800
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:509
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2649
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:513
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2650
 #, elixir-autogen, elixir-format
 msgid "Archived"
 msgstr ""
@@ -976,8 +917,8 @@ msgstr ""
 msgid "Are you sure you want to PERMANENTLY delete this blogger? This action cannot be undone!"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:649
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:738
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:641
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:730
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to PERMANENTLY delete this collection? This action cannot be undone!"
 msgstr ""
@@ -988,13 +929,13 @@ msgstr ""
 msgid "Are you sure you want to PERMANENTLY delete this comment? This action cannot be undone!"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:811
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:898
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:803
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:890
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to PERMANENTLY delete this post? This action cannot be undone!"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:566
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:558
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to PERMANENTLY delete this tag? This action cannot be undone!"
 msgstr ""
@@ -1010,7 +951,7 @@ msgstr ""
 msgid "Are you sure you want to archive this blogger?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:591
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:583
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to archive this collection?"
 msgstr ""
@@ -1020,17 +961,17 @@ msgstr ""
 msgid "Are you sure you want to archive this comment?"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:642
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:646
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to archive this media?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:662
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:654
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to archive this post?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:445
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:437
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to archive this tag?"
 msgstr ""
@@ -1045,7 +986,7 @@ msgstr ""
 msgid "Are you sure you want to restore this blogger?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:609
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:601
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to restore this collection?"
 msgstr ""
@@ -1055,12 +996,12 @@ msgstr ""
 msgid "Are you sure you want to restore this comment?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:680
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:672
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to restore this post?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:463
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:455
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to restore this tag?"
 msgstr ""
@@ -1075,7 +1016,7 @@ msgstr ""
 msgid "Are you sure?"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:666
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:670
 #, elixir-autogen, elixir-format
 msgid "Are you sure? This will permanently delete the file!"
 msgstr ""
@@ -1083,7 +1024,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:985
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:836
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:768
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1164
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1154
 #, elixir-autogen, elixir-format
 msgid "Arguments"
 msgstr ""
@@ -1098,7 +1039,7 @@ msgstr ""
 msgid "Asked"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1027
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1017
 #, elixir-autogen, elixir-format
 msgid "Assign Name"
 msgstr ""
@@ -1109,31 +1050,26 @@ msgstr ""
 msgid "Assistant"
 msgstr ""
 
-#: deps/mishka_cms_builder/lib/mishka_cms_builder_web/templates/history_timeline.ex:402
-#, elixir-autogen, elixir-format
-msgid "Assistant · annotated by %{who}"
-msgstr ""
-
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1333
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1032
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:818
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1317
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1016
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:802
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:851
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:738
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:993
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:983
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:298
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1286
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:977
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:922
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1264
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:957
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:913
 #, elixir-autogen, elixir-format
 msgid "Attributes"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4670
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4672
 #, elixir-autogen, elixir-format
 msgid "Aug"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4657
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4659
 #, elixir-autogen, elixir-format
 msgid "August"
 msgstr ""
@@ -1149,7 +1085,7 @@ msgstr ""
 msgid "Avatar"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3584
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3586
 #, elixir-autogen, elixir-format
 msgid "Back"
 msgstr ""
@@ -1166,15 +1102,15 @@ msgid "Base"
 msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:1055
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:861
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:845
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:864
 #: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:645
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:545
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:932
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1341
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1047
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:489
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:972
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1319
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1027
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:472
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:963
 #, elixir-autogen, elixir-format
 msgid "Basic Information"
 msgstr ""
@@ -1196,7 +1132,7 @@ msgstr ""
 msgid "Blogger display name"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1212
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1196
 #, elixir-autogen, elixir-format
 msgid "Bloggers / Authors"
 msgstr ""
@@ -1243,18 +1179,18 @@ msgstr ""
 msgid "Can Publish Directly"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/mishka_blog.ex:380
+#: deps/mishka_blog/lib/mishka_blog/mishka_blog.ex:382
 #: deps/mishka_cms_builder/lib/mishka_cms_builder/mishka_cms_builder.ex:59
-#: deps/mishka_cms_core/lib/mishka_cms_core/accounts.ex:232
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime.ex:411
-#: deps/mishka_document/lib/mishka_document.ex:369
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts.ex:233
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime.ex:413
+#: deps/mishka_document/lib/mishka_document.ex:371
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:1507
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5567
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5565
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:3307
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:3312
 #, elixir-autogen, elixir-format
 msgid "Cancel upload"
 msgstr ""
@@ -1295,7 +1231,7 @@ msgid "Change"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:768
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:840
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:820
 #, elixir-autogen, elixir-format
 msgid "Change Version"
 msgstr ""
@@ -1320,20 +1256,20 @@ msgstr ""
 msgid "Choose a status"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1327
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1026
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:812
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:987
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1280
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:971
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:916
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1311
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1010
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:796
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:977
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1258
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:951
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:907
 #, elixir-autogen, elixir-format
 msgid "Choose a tag"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/activity_timeline.ex:306
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:771
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4603
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:772
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4605
 #, elixir-autogen, elixir-format
 msgid "Clear"
 msgstr ""
@@ -1341,23 +1277,23 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:180
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:382
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:1026
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:348
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:481
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:524
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:561
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:602
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2623
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:349
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:482
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:525
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:562
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:603
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2624
 #, elixir-autogen, elixir-format
 msgid "Clear filters"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1090
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2693
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1091
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2694
 #, elixir-autogen, elixir-format
 msgid "Clear selection"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3710
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3712
 #, elixir-autogen, elixir-format
 msgid "Click to upload"
 msgstr ""
@@ -1381,9 +1317,9 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document_web/templates/issue_card.ex:396
 #: deps/mishka_document/lib/mishka_document_web/templates/issue_card.ex:473
 #: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/table.ex:920
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5360
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5430
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5915
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5358
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5428
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5913
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr ""
@@ -1405,13 +1341,13 @@ msgstr ""
 msgid "Collection"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:862
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:854
 #, elixir-autogen, elixir-format
 msgid "Collection name"
 msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:468
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1167
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1151
 #, elixir-autogen, elixir-format
 msgid "Collections"
 msgstr ""
@@ -1436,7 +1372,7 @@ msgstr ""
 msgid "Comments & Actions"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:343
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:342
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:530
 #, elixir-autogen, elixir-format
 msgid "Completion"
@@ -1448,7 +1384,7 @@ msgstr ""
 msgid "Component"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5564
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5562
 #, elixir-autogen, elixir-format
 msgid "Confirm"
 msgstr ""
@@ -1498,20 +1434,20 @@ msgstr ""
 msgid "Contact Email"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1256
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1039
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1240
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1023
 #: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:323
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:825
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:809
 #: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/history_event.ex:189
 #: deps/mishka_cms_core/lib/mishka_cms_core/activity/activity_entry.ex:276
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:745
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1000
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:990
 #: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:174
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:231
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:889
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:408
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:942
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:929
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:922
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:920
 #, elixir-autogen, elixir-format
 msgid "Content"
 msgstr ""
@@ -1521,7 +1457,7 @@ msgstr ""
 msgid "Content (JSON Object)"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:953
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:943
 #, elixir-autogen, elixir-format
 msgid "Content (JSON)"
 msgstr ""
@@ -1533,7 +1469,7 @@ msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:283
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:369
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:323
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:322
 #, elixir-autogen, elixir-format
 msgid "Content / Technical Review"
 msgstr ""
@@ -1541,8 +1477,8 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:260
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:472
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:631
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:484
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:374
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:483
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:378
 #, elixir-autogen, elixir-format
 msgid "Content Review"
 msgstr ""
@@ -1556,7 +1492,7 @@ msgstr ""
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:445
 #: deps/mishka_blog/lib/mishka_blog_web/templates/blogger_card.ex:221
 #: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:166
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:775
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:764
 #, elixir-autogen, elixir-format
 msgid "Contributor"
 msgstr ""
@@ -1567,7 +1503,7 @@ msgstr ""
 msgid "Contributors"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1779
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1780
 #, elixir-autogen, elixir-format
 msgid "Copied"
 msgstr ""
@@ -1576,8 +1512,8 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:164
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:195
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/table_actions/fork.ex:41
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1775
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5655
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1776
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5653
 #, elixir-autogen, elixir-format
 msgid "Copy"
 msgstr ""
@@ -1597,12 +1533,12 @@ msgstr ""
 msgid "Copy layout ID"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:388
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:392
 #, elixir-autogen, elixir-format
 msgid "Copy media ID"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:290
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:288
 #, elixir-autogen, elixir-format
 msgid "Copy page ID"
 msgstr ""
@@ -1623,7 +1559,7 @@ msgstr ""
 msgid "Copy user ID"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:431
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:435
 #, elixir-autogen, elixir-format
 msgid "Could not load details"
 msgstr ""
@@ -1634,11 +1570,11 @@ msgstr ""
 msgid "Cover Image"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/mishka_blog.ex:378
+#: deps/mishka_blog/lib/mishka_blog/mishka_blog.ex:380
 #: deps/mishka_cms_builder/lib/mishka_cms_builder/mishka_cms_builder.ex:57
-#: deps/mishka_cms_core/lib/mishka_cms_core/accounts.ex:230
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime.ex:409
-#: deps/mishka_document/lib/mishka_document.ex:367
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts.ex:231
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime.ex:411
+#: deps/mishka_document/lib/mishka_document.ex:369
 #: deps/mishka_document/lib/mishka_document/resources/event_log.ex:253
 #: deps/mishka_document/lib/mishka_document_web/live/admin/dashboard/section/index.ex:1307
 #, elixir-autogen, elixir-format
@@ -1646,33 +1582,33 @@ msgid "Create"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/accounts/permission.ex:142
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:471
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:475
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:213
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:922
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1037
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1017
 #, elixir-autogen, elixir-format
 msgid "Created By"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:437
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:526
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:524
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:478
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:365
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:579
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:784
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:585
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:312
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:504
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:773
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:573
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:303
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:503
 #, elixir-autogen, elixir-format
 msgid "Created at"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:358
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:368
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:367
 #, elixir-autogen, elixir-format
 msgid "Creator"
 msgstr ""
@@ -1685,15 +1621,15 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:786
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:791
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:784
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:789
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:318
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:323
 #, elixir-autogen, elixir-format
 msgid "Custom page: one page, one address"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:511
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:503
 #, elixir-autogen, elixir-format
 msgid "Danger Zone"
 msgstr ""
@@ -1720,12 +1656,12 @@ msgstr ""
 msgid "Deactivate selected sites?"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4674
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4676
 #, elixir-autogen, elixir-format
 msgid "Dec"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4661
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4663
 #, elixir-autogen, elixir-format
 msgid "December"
 msgstr ""
@@ -1737,11 +1673,11 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:670
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:662
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:539
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:599
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:591
 #: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:570
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:453
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:445
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:537
 #: deps/mishka_cms_core/lib/mishka_cms_core/notify/notification.ex:248
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:600
@@ -1751,29 +1687,29 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:375
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:483
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:189
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:590
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:588
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:220
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:327
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:520
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:415
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/translation.ex:313
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:653
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:652
 #: deps/mishka_gervaz/lib/mishka_gervaz/table/types/action/destroy.ex:39
 #, elixir-autogen, elixir-format
 msgid "Delete"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:674
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:678
 #: deps/mishka_gervaz/lib/mishka_gervaz/table/types/action/permanent_destroy.ex:39
 #, elixir-autogen, elixir-format
 msgid "Delete Permanently"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:821
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:813
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:576
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:659
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:651
 #: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:694
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:574
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:566
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:612
 #, elixir-autogen, elixir-format
 msgid "Delete forever"
@@ -1784,12 +1720,12 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/head_code.ex:281
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:410
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:519
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:626
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:624
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:358
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:549
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:451
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:339
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:877
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:866
 #, elixir-autogen, elixir-format
 msgid "Delete permanently"
 msgstr ""
@@ -1863,20 +1799,20 @@ msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:415
 #: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:287
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:776
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:760
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:811
 #: deps/mishka_cms_core/lib/mishka_cms_core/accounts/permission.ex:113
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:829
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:569
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:681
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:281
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:795
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:799
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:176
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:934
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:924
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:531
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:607
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:192
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:374
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:373
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:514
 #, elixir-autogen, elixir-format
 msgid "Description"
@@ -1893,12 +1829,12 @@ msgstr ""
 msgid "Destroy"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:879
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:863
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:882
 #: deps/mishka_cms_core/lib/mishka_cms_core/activity/activity_entry.ex:329
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:198
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:272
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:990
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:271
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:981
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:543
 #, elixir-autogen, elixir-format
 msgid "Details"
@@ -1909,7 +1845,7 @@ msgstr ""
 msgid "Discard"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5790
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5788
 #, elixir-autogen, elixir-format
 msgid "Dismiss"
 msgstr ""
@@ -1919,13 +1855,13 @@ msgstr ""
 msgid "Display Name"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:978
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:887
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:962
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:878
 #, elixir-autogen, elixir-format
 msgid "Display Order"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:60
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:61
 #, elixir-autogen, elixir-format
 msgid "Document"
 msgstr ""
@@ -1945,7 +1881,7 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:502
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:506
 #, elixir-autogen, elixir-format
 msgid "Documents"
 msgstr ""
@@ -1956,14 +1892,14 @@ msgid "Domain"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:331
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4610
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4612
 #, elixir-autogen, elixir-format
 msgid "Done"
 msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:522
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:582
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1033
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1025
 #: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:327
 #: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:520
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:444
@@ -1973,9 +1909,9 @@ msgstr ""
 #: deps/mishka_blog/lib/mishka_blog_web/templates/team_card.ex:49
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/head_code.ex:170
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:229
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:234
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:300
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:470
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:233
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:299
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:469
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:225
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:301
 #: deps/mishka_document/lib/mishka_document_web/live/admin/dashboard/section/index.ex:1319
@@ -2000,7 +1936,7 @@ msgstr ""
 msgid "Drawn at the document's own address"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1064
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1053
 #, elixir-autogen, elixir-format
 msgid "Drawn at the document's own address instead of under it. One page per version, and only a page with no parent."
 msgstr ""
@@ -2012,16 +1948,16 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:55
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:394
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:62
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:499
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:497
 #, elixir-autogen, elixir-format
 msgid "EEx"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:650
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:642
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:506
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:581
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:573
 #: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:537
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:435
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:427
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:519
 #: deps/mishka_cms_core/lib/mishka_cms_core/accounts/permission.ex:209
 #: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:420
@@ -2030,17 +1966,17 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/head_code.ex:233
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:357
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:467
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:622
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:556
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:626
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:554
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:313
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:501
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:397
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:299
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:591
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:810
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:597
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:324
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:587
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:799
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:585
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:315
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:586
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:327
 #, elixir-autogen, elixir-format
 msgid "Edit"
@@ -2056,7 +1992,7 @@ msgstr ""
 msgid "Emails"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1715
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1716
 #, elixir-autogen, elixir-format
 msgid "End of results"
 msgstr ""
@@ -2083,8 +2019,8 @@ msgstr ""
 msgid "Error codes"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2457
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1935
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2454
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1936
 #, elixir-autogen, elixir-format
 msgid "Error loading data"
 msgstr ""
@@ -2094,17 +2030,17 @@ msgstr ""
 msgid "Event"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1058
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1048
 #, elixir-autogen, elixir-format
 msgid "Event Code"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1051
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1041
 #, elixir-autogen, elixir-format
 msgid "Event Name"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1044
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1034
 #, elixir-autogen, elixir-format
 msgid "Events (handle_event)"
 msgstr ""
@@ -2119,7 +2055,7 @@ msgstr ""
 msgid "Examples (JSON)"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1275
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1259
 #, elixir-autogen, elixir-format
 msgid "Excerpt"
 msgstr ""
@@ -2139,7 +2075,7 @@ msgstr ""
 msgid "Expertise Areas"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:962
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:952
 #, elixir-autogen, elixir-format
 msgid "Extra (JSON)"
 msgstr ""
@@ -2167,38 +2103,38 @@ msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:494
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:595
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:984
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:968
 #: deps/mishka_blog/lib/mishka_blog_web/templates/post_card.ex:291
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:803
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:356
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:358
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:482
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:356
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:807
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:355
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:357
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:481
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:362
 #, elixir-autogen, elixir-format
 msgid "Featured"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1284
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1268
 #, elixir-autogen, elixir-format
 msgid "Featured Image"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:514
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:518
 #, elixir-autogen, elixir-format
 msgid "Featured Only"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:549
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:541
 #, elixir-autogen, elixir-format
 msgid "Featured only"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4664
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4666
 #, elixir-autogen, elixir-format
 msgid "Feb"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4651
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4653
 #, elixir-autogen, elixir-format
 msgid "February"
 msgstr ""
@@ -2209,13 +2145,13 @@ msgstr ""
 msgid "Feedback"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:3345
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4768
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:3350
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4770
 #, elixir-autogen, elixir-format
 msgid "File"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1101
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1091
 #, elixir-autogen, elixir-format
 msgid "File Uploads"
 msgstr ""
@@ -2230,18 +2166,18 @@ msgstr ""
 msgid "File type not accepted"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:909
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:915
 #, elixir-autogen, elixir-format
 msgid "Files"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:450
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:449
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:988
 #, elixir-autogen, elixir-format
 msgid "Filter"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:549
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:550
 #, elixir-autogen, elixir-format
 msgid "Filters"
 msgstr ""
@@ -2251,12 +2187,12 @@ msgstr ""
 msgid "Finished jobs"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1684
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1685
 #, elixir-autogen, elixir-format
 msgid "First"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1034
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1024
 #, elixir-autogen, elixir-format
 msgid "First Value"
 msgstr ""
@@ -2273,7 +2209,7 @@ msgstr ""
 msgid "Flagged"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:444
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:448
 #, elixir-autogen, elixir-format
 msgid "Folder"
 msgstr ""
@@ -2283,7 +2219,7 @@ msgstr ""
 msgid "Followers"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1090
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1079
 #, elixir-autogen, elixir-format
 msgid "For a group: it also has a page of its own at its slug, with its text and notes, while the pages under it keep their address. Nothing for a page that is not a group."
 msgstr ""
@@ -2297,8 +2233,8 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:364
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:210
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:279
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:411
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:374
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:415
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:372
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:233
 #, elixir-autogen, elixir-format
 msgid "Format"
@@ -2310,7 +2246,7 @@ msgstr ""
 msgid "Forms"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4682
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4684
 #, elixir-autogen, elixir-format
 msgid "Fr"
 msgstr ""
@@ -2328,7 +2264,7 @@ msgid "From query"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:353
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1061
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1050
 #: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:338
 #, elixir-autogen, elixir-format
 msgid "Front page"
@@ -2362,7 +2298,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:992
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:843
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:775
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1171
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1161
 #, elixir-autogen, elixir-format
 msgid "Function Body"
 msgstr ""
@@ -2370,12 +2306,12 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:978
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:829
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:761
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1157
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1147
 #, elixir-autogen, elixir-format
 msgid "Function Name"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:72
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:78
 #, elixir-autogen, elixir-format
 msgid "Gallery"
 msgstr ""
@@ -2418,7 +2354,7 @@ msgid "Global — every site"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:676
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2430
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2427
 #, elixir-autogen, elixir-format
 msgid "Go to page 1"
 msgstr ""
@@ -2434,14 +2370,14 @@ msgid "Grid"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:322
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1074
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1063
 #: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:317
 #, elixir-autogen, elixir-format
 msgid "Group"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:334
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1087
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1076
 #: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:330
 #, elixir-autogen, elixir-format
 msgid "Group page"
@@ -2455,7 +2391,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:492
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:506
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:393
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:498
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:496
 #, elixir-autogen, elixir-format
 msgid "HEEx"
 msgstr ""
@@ -2471,7 +2407,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:971
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:822
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:754
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1150
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1140
 #, elixir-autogen, elixir-format
 msgid "Helper Functions"
 msgstr ""
@@ -2481,7 +2417,7 @@ msgstr ""
 msgid "Hide"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:408
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:412
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
 msgstr ""
@@ -2496,7 +2432,7 @@ msgstr ""
 msgid "Host"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4576
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4578
 #, elixir-autogen, elixir-format
 msgid "Hour"
 msgstr ""
@@ -2508,18 +2444,18 @@ msgid "Hybrid"
 msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:318
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:59
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:226
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:60
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:229
 #, elixir-autogen, elixir-format
 msgid "Image"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:83
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:89
 #, elixir-autogen, elixir-format
 msgid "Image and media gallery with thumbnails"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:500
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:504
 #, elixir-autogen, elixir-format
 msgid "Images"
 msgstr ""
@@ -2547,7 +2483,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:412
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:254
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:318
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:419
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:417
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:233
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:342
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:269
@@ -2567,7 +2503,7 @@ msgid "Incorrect content"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:505
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:517
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:516
 #, elixir-autogen, elixir-format
 msgid "Increment Type"
 msgstr ""
@@ -2583,12 +2519,12 @@ msgstr ""
 msgid "Info"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1082
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1072
 #, elixir-autogen, elixir-format
 msgid "Info Code"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1075
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1065
 #, elixir-autogen, elixir-format
 msgid "Info Name"
 msgstr ""
@@ -2598,7 +2534,7 @@ msgstr ""
 msgid "Information"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1068
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1058
 #, elixir-autogen, elixir-format
 msgid "Infos (handle_info)"
 msgstr ""
@@ -2657,12 +2593,12 @@ msgstr ""
 msgid "JS Hook"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4663
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4665
 #, elixir-autogen, elixir-format
 msgid "Jan"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4650
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4652
 #, elixir-autogen, elixir-format
 msgid "January"
 msgstr ""
@@ -2673,22 +2609,22 @@ msgstr ""
 msgid "JavaScript"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4669
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4671
 #, elixir-autogen, elixir-format
 msgid "Jul"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4656
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4658
 #, elixir-autogen, elixir-format
 msgid "July"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4668
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4670
 #, elixir-autogen, elixir-format
 msgid "Jun"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4655
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4657
 #, elixir-autogen, elixir-format
 msgid "June"
 msgstr ""
@@ -2728,28 +2664,28 @@ msgid "Label"
 msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:490
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:612
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:543
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:413
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:834
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:604
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:535
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:405
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:824
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/translation.ex:262
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:668
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:537
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:304
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:352
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:830
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:657
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:525
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:295
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:351
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:821
 #, elixir-autogen, elixir-format
 msgid "Language"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1119
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:937
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:748
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:868
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1168
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:832
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:479
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:862
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1103
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:921
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:732
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:858
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1146
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:812
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:462
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:853
 #, elixir-autogen, elixir-format
 msgid "Language Group"
 msgstr ""
@@ -2761,25 +2697,25 @@ msgid "Language editions"
 msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog_web/templates/edition_chips.ex:74
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:327
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:325
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/translation.ex:125
 #, elixir-autogen, elixir-format
 msgid "Languages"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1688
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1689
 #, elixir-autogen, elixir-format
 msgid "Last"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:792
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:781
 #, elixir-autogen, elixir-format
 msgid "Last Updated"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:448
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:236
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:900
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:890
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:371
 #, elixir-autogen, elixir-format
 msgid "Layout"
@@ -2800,7 +2736,7 @@ msgstr ""
 msgid "Leave empty to show the key itself"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1013
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1003
 #, elixir-autogen, elixir-format
 msgid "Leave empty to use the default WebPage."
 msgstr ""
@@ -2822,14 +2758,14 @@ msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/notify/notification.ex:275
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:794
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1324
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1670
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1325
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1671
 #, elixir-autogen, elixir-format
 msgid "Load More"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:648
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1827
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1828
 #, elixir-autogen, elixir-format
 msgid "Load earlier"
 msgstr ""
@@ -2846,9 +2782,9 @@ msgstr ""
 msgid "Load more events"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:845
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1156
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1358
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:846
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1157
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1359
 #, elixir-autogen, elixir-format
 msgid "Load more..."
 msgstr ""
@@ -2863,7 +2799,7 @@ msgstr ""
 msgid "Loading comments…"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:437
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:441
 #, elixir-autogen, elixir-format
 msgid "Loading details…"
 msgstr ""
@@ -2878,17 +2814,17 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:893
 #: deps/mishka_document/lib/mishka_document_web/templates/issue_card.ex:564
 #: deps/mishka_document/lib/mishka_document_web/templates/issue_card.ex:567
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:715
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:783
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1666
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2502
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:722
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:790
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1667
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2499
 #: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/table.ex:928
 #: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/table.ex:963
 #: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/table.ex:1005
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3034
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3082
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4978
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5020
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3036
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3084
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4976
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5018
 #, elixir-autogen, elixir-format
 msgid "Loading..."
 msgstr ""
@@ -2896,32 +2832,32 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:990
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:1008
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:312
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1340
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1740
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1826
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:844
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1155
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1357
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1954
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1341
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1741
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1827
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:845
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1156
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1358
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1955
 #, elixir-autogen, elixir-format
 msgid "Loading…"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1367
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1074
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:498
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:981
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1345
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1054
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:481
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:972
 #, elixir-autogen, elixir-format
 msgid "Localization"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:338
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:337
 #, elixir-autogen, elixir-format
 msgid "Maintainers"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:495
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:507
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:506
 #, elixir-autogen, elixir-format
 msgid "Major"
 msgstr ""
@@ -2931,12 +2867,12 @@ msgstr ""
 msgid "Make independent"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4665
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4667
 #, elixir-autogen, elixir-format
 msgid "Mar"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4652
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4654
 #, elixir-autogen, elixir-format
 msgid "March"
 msgstr ""
@@ -2968,7 +2904,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:56
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:395
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:63
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:500
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:498
 #, elixir-autogen, elixir-format
 msgid "Markdown"
 msgstr ""
@@ -2988,18 +2924,18 @@ msgstr ""
 msgid "Match a query string"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1129
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1119
 #, elixir-autogen, elixir-format
 msgid "Maximum Files"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1136
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1126
 #, elixir-autogen, elixir-format
 msgid "Maximum Size (bytes)"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4654
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4667
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4656
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4669
 #, elixir-autogen, elixir-format
 msgid "May"
 msgstr ""
@@ -3027,7 +2963,7 @@ msgid "Meta"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:974
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1110
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1090
 #, elixir-autogen, elixir-format
 msgid "Metadata"
 msgstr ""
@@ -3038,12 +2974,12 @@ msgid "Minimum 8 characters"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:496
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:508
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:507
 #, elixir-autogen, elixir-format
 msgid "Minor"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4577
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4579
 #, elixir-autogen, elixir-format
 msgid "Minute"
 msgstr ""
@@ -3054,7 +2990,7 @@ msgstr ""
 msgid "Missing"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4678
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4680
 #, elixir-autogen, elixir-format
 msgid "Mo"
 msgstr ""
@@ -3074,7 +3010,7 @@ msgstr ""
 msgid "Motion"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:608
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:612
 #, elixir-autogen, elixir-format
 msgid "Move"
 msgstr ""
@@ -3094,12 +3030,12 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:509
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:618
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:250
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:349
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:353
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:137
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:655
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:550
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:421
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:775
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:412
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:774
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr ""
@@ -3112,16 +3048,16 @@ msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:466
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:624
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:478
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:477
 #, elixir-autogen, elixir-format
 msgid "Needs Revision"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:254
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:806
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1199
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:878
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:508
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1177
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:858
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:512
 #, elixir-autogen, elixir-format
 msgid "Needs revision"
 msgstr ""
@@ -3131,31 +3067,31 @@ msgstr ""
 msgid "New"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1102
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:920
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:731
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:854
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1154
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:465
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:848
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1086
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:904
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:715
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:844
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1132
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:448
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:839
 #, elixir-autogen, elixir-format
 msgid "New Language Group (auto-generate)"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:906
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:1128
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1680
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3585
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1681
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3587
 #, elixir-autogen, elixir-format
 msgid "Next"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4522
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4524
 #, elixir-autogen, elixir-format
 msgid "Next month"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4523
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4525
 #, elixir-autogen, elixir-format
 msgid "Next year"
 msgstr ""
@@ -3165,23 +3101,23 @@ msgstr ""
 msgid "No JS hooks found"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:818
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:798
 #, elixir-autogen, elixir-format
 msgid "No Language Group"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:881
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:871
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:352
 #, elixir-autogen, elixir-format
 msgid "No Layout"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:946
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:930
 #, elixir-autogen, elixir-format
 msgid "No Parent (Top Level)"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:985
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:977
 #, elixir-autogen, elixir-format
 msgid "No blog posts found"
 msgstr ""
@@ -3196,7 +3132,7 @@ msgstr ""
 msgid "No changes recorded yet"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:837
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:829
 #, elixir-autogen, elixir-format
 msgid "No collections found"
 msgstr ""
@@ -3257,7 +3193,7 @@ msgstr ""
 msgid "No matching events"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:728
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:732
 #, elixir-autogen, elixir-format
 msgid "No media files found"
 msgstr ""
@@ -3277,13 +3213,13 @@ msgstr ""
 msgid "No notifications match your filters."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:676
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:674
 #, elixir-autogen, elixir-format
 msgid "No pages found"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1046
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:927
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1035
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:907
 #, elixir-autogen, elixir-format
 msgid "No parent section"
 msgstr ""
@@ -3295,10 +3231,10 @@ msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:1062
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:177
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2417
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2423
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:463
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1894
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2414
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2420
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:464
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1895
 #, elixir-autogen, elixir-format
 msgid "No records found"
 msgstr ""
@@ -3314,7 +3250,7 @@ msgid "No restore point"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:669
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2429
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2426
 #, elixir-autogen, elixir-format
 msgid "No rows on this page"
 msgstr ""
@@ -3329,12 +3265,12 @@ msgstr ""
 msgid "No section draft"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:681
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:669
 #, elixir-autogen, elixir-format
 msgid "No section drafts found"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:931
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:920
 #, elixir-autogen, elixir-format
 msgid "No sections found"
 msgstr ""
@@ -3354,8 +3290,8 @@ msgstr ""
 msgid "No source note"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1103
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:909
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1092
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:889
 #, elixir-autogen, elixir-format
 msgid "No source section"
 msgstr ""
@@ -3365,8 +3301,8 @@ msgstr ""
 msgid "No stylesheets found"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:651
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:396
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:643
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:387
 #, elixir-autogen, elixir-format
 msgid "No tags found"
 msgstr ""
@@ -3396,7 +3332,7 @@ msgstr ""
 msgid "No versions found for this workspace"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:746
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:745
 #, elixir-autogen, elixir-format
 msgid "No workspaces found"
 msgstr ""
@@ -3407,7 +3343,7 @@ msgid "Non-global Only"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:499
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:511
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:510
 #, elixir-autogen, elixir-format
 msgid "None"
 msgstr ""
@@ -3425,7 +3361,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:444
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:437
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:343
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:444
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:442
 #, elixir-autogen, elixir-format
 msgid "Not precompiled"
 msgstr ""
@@ -3457,7 +3393,7 @@ msgid "Note title"
 msgstr ""
 
 #: deps/mishka_cms_builder/lib/mishka_cms_builder/audit_finding.ex:133
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:822
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:811
 #, elixir-autogen, elixir-format
 msgid "Notes"
 msgstr ""
@@ -3494,22 +3430,22 @@ msgstr ""
 msgid "Notifications"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4673
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4675
 #, elixir-autogen, elixir-format
 msgid "Nov"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4660
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4662
 #, elixir-autogen, elixir-format
 msgid "November"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4672
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4674
 #, elixir-autogen, elixir-format
 msgid "Oct"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4659
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4661
 #, elixir-autogen, elixir-format
 msgid "October"
 msgstr ""
@@ -3544,7 +3480,7 @@ msgstr ""
 msgid "On:"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1268
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1252
 #, elixir-autogen, elixir-format
 msgid "One line under the title"
 msgstr ""
@@ -3555,7 +3491,7 @@ msgstr ""
 msgid "Only a heading in the contents, with no address"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1077
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1066
 #, elixir-autogen, elixir-format
 msgid "Only a heading in the contents: it has no page of its own, and the pages under it keep their address as if it were not there."
 msgstr ""
@@ -3595,7 +3531,7 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:527
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:526
 #, elixir-autogen, elixir-format
 msgid "Open workspace"
 msgstr ""
@@ -3610,15 +3546,10 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:243
-#, elixir-autogen, elixir-format
-msgid "Order %{order}"
-msgstr ""
-
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:242
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:793
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1186
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:865
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1164
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:845
 #, elixir-autogen, elixir-format
 msgid "Order Position"
 msgstr ""
@@ -3628,7 +3559,7 @@ msgstr ""
 msgid "Order position"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:870
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:854
 #, elixir-autogen, elixir-format
 msgid "Organization"
 msgstr ""
@@ -3658,20 +3589,15 @@ msgid "Overlays"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:237
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:263
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:261
 #, elixir-autogen, elixir-format
 msgid "Page"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:1079
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1694
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2905
 #, elixir-autogen, elixir-format
 msgid "Page %{page} of %{total}"
-msgstr ""
-
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1693
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2903
-#, elixir-autogen, elixir-format
-msgid "Page {page} of {total}"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/head_code.ex:374
@@ -3684,7 +3610,7 @@ msgstr ""
 msgid "Parent"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:960
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:944
 #, elixir-autogen, elixir-format
 msgid "Parent Collection"
 msgstr ""
@@ -3694,13 +3620,13 @@ msgstr ""
 msgid "Parent Comment"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1055
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:936
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1044
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:916
 #, elixir-autogen, elixir-format
 msgid "Parent Section"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:770
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:754
 #, elixir-autogen, elixir-format
 msgid "Parent Tag"
 msgstr ""
@@ -3711,7 +3637,7 @@ msgid "Password"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:497
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:509
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:508
 #, elixir-autogen, elixir-format
 msgid "Patch"
 msgstr ""
@@ -3720,8 +3646,8 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page_draft.ex:247
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:626
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:258
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:856
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:758
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:862
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:756
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:290
 #, elixir-autogen, elixir-format
 msgid "Path"
@@ -3733,7 +3659,7 @@ msgid "Path & Error Count"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:262
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:301
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:299
 #, elixir-autogen, elixir-format
 msgid "Path & Section"
 msgstr ""
@@ -3746,19 +3672,19 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:463
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:803
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:621
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1196
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:475
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:875
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:506
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1174
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:474
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:855
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:510
 #, elixir-autogen, elixir-format
 msgid "Pending"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:893
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:885
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:655
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:644
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:636
 #: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:679
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:561
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:553
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:597
 #, elixir-autogen, elixir-format
 msgid "Permanent"
@@ -3769,7 +3695,7 @@ msgstr ""
 msgid "Permanently delete selected JS hooks? This cannot be undone."
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:784
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:776
 #, elixir-autogen, elixir-format
 msgid "Permanently delete selected collections? This cannot be undone."
 msgstr ""
@@ -3789,7 +3715,7 @@ msgstr ""
 msgid "Permanently delete selected error pages? This cannot be undone."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:694
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:698
 #, elixir-autogen, elixir-format
 msgid "Permanently delete selected files? This cannot be undone."
 msgstr ""
@@ -3799,12 +3725,12 @@ msgstr ""
 msgid "Permanently delete selected layouts? This cannot be undone."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:654
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:652
 #, elixir-autogen, elixir-format
 msgid "Permanently delete selected pages? This cannot be undone."
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:933
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:925
 #, elixir-autogen, elixir-format
 msgid "Permanently delete selected posts? This cannot be undone."
 msgstr ""
@@ -3824,7 +3750,7 @@ msgstr ""
 msgid "Permanently delete selected stylesheets? This cannot be undone."
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:599
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:591
 #, elixir-autogen, elixir-format
 msgid "Permanently delete selected tags? This cannot be undone."
 msgstr ""
@@ -3839,7 +3765,7 @@ msgstr ""
 msgid "Permanently delete selected versions? This cannot be undone."
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:377
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:368
 #, elixir-autogen, elixir-format
 msgid "Permanently delete selected?"
 msgstr ""
@@ -3869,7 +3795,7 @@ msgstr ""
 msgid "Permanently delete this layout? This cannot be undone."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:614
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:612
 #, elixir-autogen, elixir-format
 msgid "Permanently delete this page? This cannot be undone."
 msgstr ""
@@ -3894,26 +3820,26 @@ msgstr ""
 msgid "Permanently delete this stylesheet? This cannot be undone."
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:1380
+#: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:1379
 #, elixir-autogen, elixir-format
 msgid "Permanently delete this version? This cannot be undone."
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:362
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:645
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:900
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:659
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:688
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:889
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:647
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:687
 #, elixir-autogen, elixir-format
 msgid "Permanently delete?"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:333
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:622
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:870
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:636
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:356
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:641
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:859
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:624
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:347
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:640
 #, elixir-autogen, elixir-format
 msgid "Permanently delete? This cannot be undone."
 msgstr ""
@@ -3923,19 +3849,19 @@ msgstr ""
 msgid "Permission Name"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1368
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1065
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:844
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1352
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1049
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:828
 #: deps/mishka_cms_core/lib/mishka_cms_core/accounts/user.ex:368
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:1004
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:593
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:787
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1192
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1182
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:387
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:626
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1312
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1003
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:955
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1290
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:983
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:946
 #, elixir-autogen, elixir-format
 msgid "Permissions"
 msgstr ""
@@ -3946,17 +3872,17 @@ msgstr ""
 msgid "Phoenix Only"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4643
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4645
 #, elixir-autogen, elixir-format
 msgid "Pick a date"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4644
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4646
 #, elixir-autogen, elixir-format
 msgid "Pick a date and time"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1306
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1296
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:449
 #, elixir-autogen, elixir-format
 msgid "Pick a kind when each address of this page shows one record, such as a post at /:lang/blog/:slug. Its extension then fills the SEO, and the record's own permissions apply."
@@ -3988,7 +3914,7 @@ msgstr ""
 msgid "Post"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1017
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1009
 #, elixir-autogen, elixir-format
 msgid "Post title"
 msgstr ""
@@ -4001,7 +3927,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:805
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:761
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:413
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:518
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:516
 #, elixir-autogen, elixir-format
 msgid "Precompile"
 msgstr ""
@@ -4009,40 +3935,40 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:443
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:436
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:342
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:443
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:441
 #, elixir-autogen, elixir-format
 msgid "Precompiled"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:498
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:510
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:509
 #, elixir-autogen, elixir-format
 msgid "Prerelease"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:282
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:288
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:874
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:1095
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1676
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1677
 #, elixir-autogen, elixir-format
 msgid "Previous"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4499
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4501
 #, elixir-autogen, elixir-format
 msgid "Previous month"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4498
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4500
 #, elixir-autogen, elixir-format
 msgid "Previous year"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:750
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:748
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:282
 #, elixir-autogen, elixir-format
 msgid "Pricing"
@@ -4052,32 +3978,32 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:375
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:231
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:289
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:385
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:383
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:318
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:243
 #, elixir-autogen, elixir-format
 msgid "Priority"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3511
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3513
 #, elixir-autogen, elixir-format
 msgid "Progress"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:771
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:763
 #: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/history_event.ex:191
 #, elixir-autogen, elixir-format
 msgid "Publish"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1064
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1056
 #, elixir-autogen, elixir-format
 msgid "Publish At"
 msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:521
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:581
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1034
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1026
 #: deps/mishka_blog/lib/mishka_blog_web/templates/post_card.ex:53
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/head_code.ex:405
 #, elixir-autogen, elixir-format
@@ -4146,8 +4072,8 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:554
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:317
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:947
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1358
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1056
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1336
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1036
 #, elixir-autogen, elixir-format
 msgid "References"
 msgstr ""
@@ -4156,46 +4082,46 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:465
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:805
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:623
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1198
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:477
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:877
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:507
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1176
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:476
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:857
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:511
 #, elixir-autogen, elixir-format
 msgid "Rejected"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1312
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1296
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:906
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1011
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:797
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:995
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:781
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:853
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:776
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:718
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:972
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:962
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:286
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1265
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:956
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:901
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1243
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:936
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:892
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:1165
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:2456
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:2619
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:2669
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4023
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4025
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1291
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1292
 #, elixir-autogen, elixir-format
 msgid "Remove %{label}"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:3308
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:3313
 #, elixir-autogen, elixir-format
 msgid "Remove %{name}"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4802
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4804
 #, elixir-autogen, elixir-format
 msgid "Remove file"
 msgstr ""
@@ -4241,7 +4167,7 @@ msgid "Resource"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:716
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1093
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1083
 #, elixir-autogen, elixir-format
 msgid "Resource Links"
 msgstr ""
@@ -4251,26 +4177,26 @@ msgstr ""
 msgid "Responsive card grid layout"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:688
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:680
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:557
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:617
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:609
 #: deps/mishka_blog/lib/mishka_blog/resources/comment.ex:588
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:471
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:463
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:555
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:616
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:580
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/head_code.ex:261
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:391
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:499
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:658
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:606
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:662
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:604
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:341
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:532
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:431
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:323
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:860
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:348
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:631
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:849
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:339
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:630
 #: deps/mishka_gervaz/lib/mishka_gervaz/table/types/action/unarchive.ex:39
 #, elixir-autogen, elixir-format
 msgid "Restore"
@@ -4281,7 +4207,7 @@ msgstr ""
 msgid "Restore selected JS hooks?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:778
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:770
 #, elixir-autogen, elixir-format
 msgid "Restore selected collections?"
 msgstr ""
@@ -4306,17 +4232,17 @@ msgstr ""
 msgid "Restore selected layouts?"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:688
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:692
 #, elixir-autogen, elixir-format
 msgid "Restore selected media files?"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:648
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:646
 #, elixir-autogen, elixir-format
 msgid "Restore selected pages?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:927
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:919
 #, elixir-autogen, elixir-format
 msgid "Restore selected posts?"
 msgstr ""
@@ -4336,7 +4262,7 @@ msgstr ""
 msgid "Restore selected stylesheets?"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:593
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:585
 #, elixir-autogen, elixir-format
 msgid "Restore selected tags?"
 msgstr ""
@@ -4348,10 +4274,10 @@ msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:357
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:640
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:895
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:654
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:372
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:678
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:884
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:642
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:363
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:677
 #, elixir-autogen, elixir-format
 msgid "Restore selected?"
 msgstr ""
@@ -4391,7 +4317,7 @@ msgstr ""
 msgid "Restore this note draft?"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:597
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:595
 #, elixir-autogen, elixir-format
 msgid "Restore this page?"
 msgstr ""
@@ -4406,12 +4332,12 @@ msgstr ""
 msgid "Restore this redirect?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:626
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:614
 #, elixir-autogen, elixir-format
 msgid "Restore this section draft?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:856
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:845
 #, elixir-autogen, elixir-format
 msgid "Restore this section?"
 msgstr ""
@@ -4426,12 +4352,12 @@ msgstr ""
 msgid "Restore this stylesheet?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:342
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:333
 #, elixir-autogen, elixir-format
 msgid "Restore this tag?"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:619
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:618
 #, elixir-autogen, elixir-format
 msgid "Restore this workspace?"
 msgstr ""
@@ -4440,7 +4366,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:676
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:493
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:602
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:713
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:711
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:534
 #, elixir-autogen, elixir-format
 msgid "Restored as inactive — activate it to go live."
@@ -4452,7 +4378,7 @@ msgid "Restores the document in the editor. What is live does not change until y
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core/activity/record_entry.ex:97
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2463
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2460
 #, elixir-autogen, elixir-format
 msgid "Retry"
 msgstr ""
@@ -4463,12 +4389,12 @@ msgid "Revert"
 msgstr ""
 
 #: deps/mishka_cms_builder/lib/mishka_cms_builder_web/templates/review_comments.ex:61
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1083
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1063
 #, elixir-autogen, elixir-format
 msgid "Review"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1376
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1354
 #, elixir-autogen, elixir-format
 msgid "Review & Ordering"
 msgstr ""
@@ -4524,36 +4450,36 @@ msgstr ""
 msgid "Rule"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1273
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1403
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1101
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1263
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1381
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1081
 #, elixir-autogen, elixir-format
 msgid "SEO"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1310
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1009
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:795
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1294
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:993
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:779
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:724
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:970
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:960
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:284
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1263
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:954
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:899
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1241
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:934
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:890
 #, elixir-autogen, elixir-format
 msgid "SEO Tags"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4683
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4685
 #, elixir-autogen, elixir-format
 msgid "Sa"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/mishka_blog.ex:379
+#: deps/mishka_blog/lib/mishka_blog/mishka_blog.ex:381
 #: deps/mishka_cms_builder/lib/mishka_cms_builder/mishka_cms_builder.ex:58
-#: deps/mishka_cms_core/lib/mishka_cms_core/accounts.ex:231
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime.ex:410
-#: deps/mishka_document/lib/mishka_document.ex:368
+#: deps/mishka_cms_core/lib/mishka_cms_core/accounts.ex:232
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime.ex:412
+#: deps/mishka_document/lib/mishka_document.ex:370
 #, elixir-autogen, elixir-format
 msgid "Save Changes"
 msgstr ""
@@ -4577,16 +4503,16 @@ msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:523
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:583
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1035
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1027
 #: deps/mishka_blog/lib/mishka_blog_web/templates/post_card.ex:58
 #, elixir-autogen, elixir-format
 msgid "Scheduled"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1351
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1048
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1009
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:938
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1335
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1032
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:999
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:929
 #, elixir-autogen, elixir-format
 msgid "Schema (JSON)"
 msgstr ""
@@ -4620,8 +4546,8 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/head_code.ex:205
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:372
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:126
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:479
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:477
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:483
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:475
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:157
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:264
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:436
@@ -4630,15 +4556,15 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:230
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:456
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:605
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:468
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:273
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:462
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:467
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:272
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:461
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:294
 #, elixir-autogen, elixir-format
 msgid "Search"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:151
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:152
 #, elixir-autogen, elixir-format
 msgid "Search %{label}..."
 msgstr ""
@@ -4658,7 +4584,7 @@ msgstr ""
 msgid "Search collections…"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:776
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:765
 #, elixir-autogen, elixir-format
 msgid "Search contributors..."
 msgstr ""
@@ -4669,7 +4595,7 @@ msgstr ""
 msgid "Search events…"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:560
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:564
 #, elixir-autogen, elixir-format
 msgid "Search folders..."
 msgstr ""
@@ -4706,7 +4632,7 @@ msgid "Search section drafts..."
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:531
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:563
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:551
 #, elixir-autogen, elixir-format
 msgid "Search sections..."
 msgstr ""
@@ -4728,43 +4654,43 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/head_code.ex:219
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:291
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:386
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:493
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:491
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:497
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:489
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:278
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:310
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/translation.ex:250
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:279
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:558
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:577
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:287
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:496
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:565
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:286
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:495
 #, elixir-autogen, elixir-format
 msgid "Search sites..."
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:518
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:550
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:538
 #, elixir-autogen, elixir-format
 msgid "Search versions..."
 msgstr ""
 
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:1259
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/relation.ex:213
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:798
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:694
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1213
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:799
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:695
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1214
 #, elixir-autogen, elixir-format
 msgid "Search..."
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:211
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:1038
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:371
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:372
 #, elixir-autogen, elixir-format
 msgid "Search…"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:797
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:795
 #: deps/mishka_document/lib/mishka_document/resources/event_log.ex:273
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:478
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:214
@@ -4782,20 +4708,20 @@ msgstr ""
 msgid "Section Draft"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1175
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:943
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1153
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:923
 #, elixir-autogen, elixir-format
 msgid "Section content..."
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1028
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:715
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1017
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:703
 #, elixir-autogen, elixir-format
 msgid "Section title"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:328
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:547
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:327
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:546
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:299
 #, elixir-autogen, elixir-format
 msgid "Sections"
@@ -4807,12 +4733,12 @@ msgid "Security"
 msgstr ""
 
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:2033
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:758
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:759
 #, elixir-autogen, elixir-format
 msgid "Select %{field} first"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:561
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:565
 #, elixir-autogen, elixir-format
 msgid "Select Site first"
 msgstr ""
@@ -4821,7 +4747,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:440
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/notification_card.ex:349
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:189
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:230
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:236
 #, elixir-autogen, elixir-format
 msgid "Select all"
 msgstr ""
@@ -4830,7 +4756,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:513
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:304
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:400
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:505
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:503
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:334
 #, elixir-autogen, elixir-format
 msgid "Select format..."
@@ -4846,7 +4772,7 @@ msgstr ""
 msgid "Select mode..."
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:761
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:762
 #, elixir-autogen, elixir-format
 msgid "Select parent filter first"
 msgstr ""
@@ -4856,7 +4782,7 @@ msgstr ""
 msgid "Select permissions to assign to this user"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:774
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:778
 #, elixir-autogen, elixir-format
 msgid "Select site..."
 msgstr ""
@@ -4868,8 +4794,8 @@ msgstr ""
 
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/relation.ex:215
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/types/field/select.ex:94
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:835
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1076
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:836
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1077
 #, elixir-autogen, elixir-format
 msgid "Select..."
 msgstr ""
@@ -4879,17 +4805,17 @@ msgstr ""
 msgid "Sent"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4671
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4673
 #, elixir-autogen, elixir-format
 msgid "Sep"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4658
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4660
 #, elixir-autogen, elixir-format
 msgid "September"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:999
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:990
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:534
 #, elixir-autogen, elixir-format
 msgid "Settings"
@@ -4906,13 +4832,13 @@ msgstr ""
 msgid "Shadow"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1297
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1281
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:871
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1002
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:788
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:986
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:772
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:837
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1330
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:880
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1308
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:871
 #, elixir-autogen, elixir-format
 msgid "Share image"
 msgstr ""
@@ -4925,7 +4851,7 @@ msgstr ""
 #: deps/mishka_cms_builder/lib/mishka_cms_builder/audit_finding.ex:139
 #: deps/mishka_cms_core/lib/mishka_cms_core/activity/activity_entry.ex:292
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:932
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2004
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2005
 #, elixir-autogen, elixir-format
 msgid "Show"
 msgstr ""
@@ -4949,23 +4875,22 @@ msgstr ""
 msgid "Show older"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:1079
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:414
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:415
 #, elixir-autogen, elixir-format
 msgid "Showing %{count}"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1968
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1969
 #, elixir-autogen, elixir-format
 msgid "Showing %{first}–%{last} of %{total}"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1975
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:1976
 #, elixir-autogen, elixir-format
 msgid "Showing 0 of %{total}"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:937
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:927
 #, elixir-autogen, elixir-format
 msgid "Shown by search engines and link previews."
 msgstr ""
@@ -4986,9 +4911,9 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:265
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:354
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout_draft.ex:275
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:492
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:496
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:152
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:455
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:453
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:339
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:245
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:241
@@ -4999,10 +4924,10 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document/resources/issue_comment.ex:125
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:187
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:557
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:958
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:576
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:286
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:495
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:947
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:564
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:285
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:494
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:440
 #, elixir-autogen, elixir-format
 msgid "Site"
@@ -5015,19 +4940,19 @@ msgstr ""
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:318
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:392
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:521
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:404
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:217
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:407
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:403
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:216
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:406
 #, elixir-autogen, elixir-format
 msgid "Site / Date"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:431
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:435
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:837
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:843
 #, elixir-autogen, elixir-format
 msgid "Size (bytes)"
 msgstr ""
@@ -5053,15 +4978,15 @@ msgstr ""
 msgid "Slots"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1025
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1017
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:780
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:870
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:695
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:862
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:687
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:805
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1036
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:723
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:429
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:783
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1025
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:711
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:420
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:782
 #, elixir-autogen, elixir-format
 msgid "Slug"
 msgstr ""
@@ -5091,8 +5016,8 @@ msgstr ""
 msgid "Source Note"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1116
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:562
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1105
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:550
 #, elixir-autogen, elixir-format
 msgid "Source Section"
 msgstr ""
@@ -5122,7 +5047,7 @@ msgstr ""
 msgid "Standard Form"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1020
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1010
 #, elixir-autogen, elixir-format
 msgid "State (starting assigns)"
 msgstr ""
@@ -5134,8 +5059,8 @@ msgstr ""
 #: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:326
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:386
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:446
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:249
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:315
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:248
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:314
 #, elixir-autogen, elixir-format
 msgid "Stats"
 msgstr ""
@@ -5152,7 +5077,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/redirect.ex:194
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:328
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:186
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:284
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:283
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:210
 #, elixir-autogen, elixir-format
 msgid "Status"
@@ -5173,7 +5098,7 @@ msgstr ""
 msgid "Stylesheet"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4684
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4686
 #, elixir-autogen, elixir-format
 msgid "Su"
 msgstr ""
@@ -5188,7 +5113,7 @@ msgstr ""
 msgid "Submit"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1267
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1251
 #, elixir-autogen, elixir-format
 msgid "Subtitle"
 msgstr ""
@@ -5217,17 +5142,17 @@ msgstr ""
 msgid "Table"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1326
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1025
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:811
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1310
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1009
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:795
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:731
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:986
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:976
 #: deps/mishka_document/lib/mishka_document/resources/event_log.ex:277
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:291
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1279
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:970
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:192
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:915
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1257
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:950
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:191
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:906
 #: deps/mishka_document/lib/mishka_document_web/live/admin/dashboard/section/index.ex:1299
 #, elixir-autogen, elixir-format
 msgid "Tag"
@@ -5238,21 +5163,21 @@ msgstr ""
 msgid "Tag content text"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1341
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1040
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:826
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1325
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1024
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:810
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:746
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1001
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1294
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:985
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:930
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:991
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1272
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:965
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:921
 #, elixir-autogen, elixir-format
 msgid "Tag content text..."
 msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:473
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1248
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1257
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1232
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1235
 #, elixir-autogen, elixir-format
 msgid "Tags"
 msgstr ""
@@ -5276,8 +5201,8 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:278
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:488
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:648
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:500
-#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:383
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:499
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:387
 #, elixir-autogen, elixir-format
 msgid "Technical Review"
 msgstr ""
@@ -5291,19 +5216,14 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:837
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:793
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:690
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:946
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:936
 #, elixir-autogen, elixir-format
 msgid "Template"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4681
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4683
 #, elixir-autogen, elixir-format
 msgid "Th"
-msgstr ""
-
-#: deps/mishka_cms_core/lib/mishka_cms_core_web/live/admin/components/translation_group.ex:131
-#, elixir-autogen, elixir-format
-msgid "That is not a language code — try en, fa or pt-br."
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/live/admin/components/translation_group.ex:45
@@ -5323,7 +5243,7 @@ msgid "The Studio's saved snippet list"
 msgstr ""
 
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/web/events.ex:914
-#: deps/mishka_gervaz/lib/mishka_gervaz/form/web/events/submit_handler.ex:142
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/web/events/submit_handler.ex:148
 #, elixir-autogen, elixir-format
 msgid "The changes were not saved."
 msgstr ""
@@ -5395,12 +5315,12 @@ msgstr ""
 msgid "This document"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:3245
+#: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:3250
 #, elixir-autogen, elixir-format
 msgid "This file is empty: %{name}"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:790
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:788
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:322
 #, elixir-autogen, elixir-format
 msgid "This page shows each"
@@ -5421,19 +5341,19 @@ msgstr ""
 msgid "This site"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4572
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4574
 #, elixir-autogen, elixir-format
 msgid "Time"
 msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:347
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:749
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:747
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:281
 #: deps/mishka_document/lib/mishka_document/resources/issue.ex:177
 #: deps/mishka_document/lib/mishka_document/resources/note.ex:222
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:700
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1027
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:714
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1016
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:702
 #, elixir-autogen, elixir-format
 msgid "Title"
 msgstr ""
@@ -5446,7 +5366,7 @@ msgstr ""
 msgid "To"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:633
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:637
 #, elixir-autogen, elixir-format
 msgid "Toggle Featured"
 msgstr ""
@@ -5461,7 +5381,7 @@ msgstr ""
 msgid "Too many files"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:462
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:466
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media_category.ex:170
 #, elixir-autogen, elixir-format
 msgid "Top level"
@@ -5492,7 +5412,7 @@ msgstr ""
 msgid "Try a different severity or search term."
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4679
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4681
 #, elixir-autogen, elixir-format
 msgid "Tu"
 msgstr ""
@@ -5511,17 +5431,17 @@ msgstr ""
 #: deps/mishka_cms_builder/lib/mishka_cms_builder/resources/page_comment.ex:170
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:276
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/component.ex:945
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:399
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:403
 #, elixir-autogen, elixir-format
 msgid "Type"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5715
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5713
 #, elixir-autogen, elixir-format
 msgid "Type this to confirm"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/question.ex:209
+#: deps/mishka_gervaz/lib/mishka_gervaz/question.ex:207
 #, elixir-autogen, elixir-format
 msgid "Type “%{answer}” exactly as it is written."
 msgstr ""
@@ -5560,7 +5480,7 @@ msgstr ""
 msgid "Unpin"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:787
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:779
 #, elixir-autogen, elixir-format
 msgid "Unpublish"
 msgstr ""
@@ -5570,7 +5490,7 @@ msgstr ""
 msgid "Unread"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:613
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/media_gallery.ex:619
 #, elixir-autogen, elixir-format
 msgid "Untitled"
 msgstr ""
@@ -5580,13 +5500,13 @@ msgstr ""
 msgid "Unused"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4093
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4095
 #, elixir-autogen, elixir-format
 msgid "Up to %{count}"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3717
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4752
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3719
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4754
 #, elixir-autogen, elixir-format
 msgid "Up to %{count} file"
 msgid_plural "Up to %{count} files"
@@ -5604,22 +5524,17 @@ msgstr ""
 msgid "Updated"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:369
-#, elixir-autogen, elixir-format
-msgid "Updated %{date}"
-msgstr ""
-
 #: deps/mishka_document/lib/mishka_document/resources/workspace_version.ex:285
 #, elixir-autogen, elixir-format
 msgid "Updated at"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1143
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1133
 #, elixir-autogen, elixir-format
 msgid "Upload Immediately"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1115
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1105
 #, elixir-autogen, elixir-format
 msgid "Upload Name"
 msgstr ""
@@ -5635,12 +5550,12 @@ msgid "Upload failed"
 msgstr ""
 
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:1431
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3707
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3709
 #, elixir-autogen, elixir-format
 msgid "Uploading…"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:581
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:585
 #, elixir-autogen, elixir-format
 msgid "Use"
 msgstr ""
@@ -5698,24 +5613,24 @@ msgstr ""
 msgid "Version Number"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1065
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1045
 #, elixir-autogen, elixir-format
 msgid "Versioning"
 msgstr ""
 
 #: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:477
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:755
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:747
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:420
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:521
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:638
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:505
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:630
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:497
 #: deps/mishka_blog/lib/mishka_blog/resources/team.ex:576
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:601
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:491
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:834
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:607
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:333
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:567
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:823
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:595
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:332
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:566
 #: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:301
 #, elixir-autogen, elixir-format
 msgid "Versions"
@@ -5726,12 +5641,12 @@ msgstr ""
 msgid "Vertical timeline for an activity log"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:58
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:59
 #, elixir-autogen, elixir-format
 msgid "Video"
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:501
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/media.ex:505
 #, elixir-autogen, elixir-format
 msgid "Videos"
 msgstr ""
@@ -5742,7 +5657,7 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/error_page.ex:532
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/js_hook.ex:341
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/layout.ex:451
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:540
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:538
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/site.ex:490
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/stylesheet.ex:381
 #, elixir-autogen, elixir-format
@@ -5768,7 +5683,7 @@ msgstr ""
 msgid "Warning"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4680
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4682
 #, elixir-autogen, elixir-format
 msgid "We"
 msgstr ""
@@ -5799,7 +5714,7 @@ msgstr ""
 msgid "What this address answers: send the visitor on, serve another page here, or show the error page."
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1067
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1059
 #, elixir-autogen, elixir-format
 msgid "When the post is published, in UTC."
 msgstr ""
@@ -5814,43 +5729,43 @@ msgstr ""
 msgid "Where the code loads scripts from or sends data to. Each is added to this site's Content Security Policy."
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:793
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:792
 #, elixir-autogen, elixir-format
 msgid "Where this document is read, such as /product/docs. Leave it empty to read it at /docs/<slug>."
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:1006
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:986
 #, elixir-autogen, elixir-format
 msgid "Who may open the page once this draft is applied: anyone holding one of these. None: as the page above it, else its document."
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1068
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:1052
 #, elixir-autogen, elixir-format
 msgid "Who may open this category: anyone holding one of these. None: everyone."
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:958
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:949
 #, elixir-autogen, elixir-format
 msgid "Who may open this document: anyone holding one of these. None: everyone."
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:1315
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1293
 #, elixir-autogen, elixir-format
 msgid "Who may open this page: anyone holding one of these. None: as the page above it, else its document."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1322
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1312
 #: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page_draft.ex:465
 #, elixir-autogen, elixir-format
 msgid "Who may open this page; empty means everyone. If the page shows records, leave it empty: each record's own Permissions are used."
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1371
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1355
 #, elixir-autogen, elixir-format
 msgid "Who may open this post: anyone holding one of these. None: everyone."
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:847
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:831
 #, elixir-autogen, elixir-format
 msgid "Who may open this tag: anyone holding one of these. None: everyone."
 msgstr ""
@@ -5863,21 +5778,21 @@ msgstr ""
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:1449
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:1459
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:1463
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1703
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2754
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3586
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3601
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5565
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5886
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:1704
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:2755
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3588
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3603
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5563
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:5884
 #, elixir-autogen, elixir-format
 msgid "Working…"
 msgstr ""
 
 #: deps/mishka_document/lib/mishka_document/resources/event_log.ex:270
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:738
-#: deps/mishka_document/lib/mishka_document/resources/section.ex:993
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:761
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:257
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:982
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:749
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:256
 #: deps/mishka_document/lib/mishka_document_web/live/admin/dashboard/section/index.ex:1293
 #, elixir-autogen, elixir-format
 msgid "Workspace"
@@ -5886,7 +5801,7 @@ msgstr ""
 #: deps/mishka_document/lib/mishka_document/resources/event_log.ex:271
 #: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:517
 #: deps/mishka_document/lib/mishka_document/resources/section.ex:613
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:549
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:537
 #: deps/mishka_document/lib/mishka_document_web/live/admin/dashboard/section/index.ex:1294
 #, elixir-autogen, elixir-format
 msgid "Workspace Version"
@@ -5929,7 +5844,7 @@ msgstr ""
 msgid "You have no notifications."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:798
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:796
 #, elixir-autogen, elixir-format
 msgid "blog, docs, etc."
 msgstr ""
@@ -5949,7 +5864,7 @@ msgstr ""
 msgid "bug"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:871
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:863
 #, elixir-autogen, elixir-format
 msgid "collection-slug"
 msgstr ""
@@ -6004,16 +5919,6 @@ msgstr ""
 msgid "e.g., admin:dashboard:runtime:page, *"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1085
-#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:901
-#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:714
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:802
-#: deps/mishka_document/lib/mishka_document/resources/tag.ex:448
-#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:831
-#, elixir-autogen, elixir-format
-msgid "en, fa, ar, ..."
-msgstr ""
-
 #: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:851
 #, elixir-autogen, elixir-format
 msgid "https://example.com/avatar.jpg"
@@ -6024,7 +5929,7 @@ msgstr ""
 msgid "https://example.com/cover.jpg"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1285
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1269
 #, elixir-autogen, elixir-format
 msgid "https://example.com/image.jpg"
 msgstr ""
@@ -6049,7 +5954,7 @@ msgstr ""
 msgid "now"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3711
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:3713
 #, elixir-autogen, elixir-format
 msgid "or drag and drop"
 msgstr ""
@@ -6060,12 +5965,12 @@ msgid "other"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:947
-#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2031
+#: deps/mishka_gervaz/lib/mishka_gervaz/table/templates/shared.ex:2032
 #, elixir-autogen, elixir-format
 msgid "per page"
 msgstr ""
 
-#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1026
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1018
 #, elixir-autogen, elixir-format
 msgid "post-slug"
 msgstr ""
@@ -6085,7 +5990,7 @@ msgstr ""
 msgid "restore"
 msgstr ""
 
-#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:724
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:712
 #, elixir-autogen, elixir-format
 msgid "section-slug"
 msgstr ""
@@ -6143,11 +6048,6 @@ msgctxt "list separator"
 msgid ", "
 msgstr ""
 
-#: deps/mishka_cms_builder/lib/mishka_cms_builder_web/templates/history_timeline.ex:377
-#, elixir-autogen, icu-format
-msgid "%{agent} for %{who}"
-msgstr ""
-
 #: deps/mishka_gervaz/lib/mishka_gervaz/form/templates/standard.ex:2318
 #, elixir-autogen, icu-format
 msgid "+%{count} more"
@@ -6183,14 +6083,20 @@ msgstr ""
 msgid ".input {$count :number}\n.match $count\none {{{$translations} is deleted for good.}}\n* {{{$translations} are deleted for good.}}"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4388
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4390
 #, elixir-autogen, icu-format
 msgid "1 more: type to narrow the list"
 msgid_plural "%{count} more: type to narrow the list"
 msgstr[0] ""
 msgstr[1] ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:975
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1299
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:998
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:784
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:965
+#: deps/mishka_document/lib/mishka_document/resources/section.ex:1246
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:939
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:895
 #, elixir-autogen, icu-format
 msgid "A title replaces the page's title; meta and link tags each replace the default with the same name. A value may name a variable such as \\{\\{page.title\\}\\}."
 msgstr ""
@@ -6232,7 +6138,7 @@ msgstr ""
 msgid "Delete {$translations} for good? This can't be undone."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1106
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:1096
 #, elixir-autogen, icu-format
 msgid "Each one becomes an allow_upload/3 the page calls when a visitor opens it. Use the name in a file field: live and upload=\\{@uploads.<name>\\}."
 msgstr ""
@@ -6257,18 +6163,19 @@ msgstr ""
 msgid "Name of the draft"
 msgstr ""
 
-#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4400
+#: deps/mishka_gervaz/lib/mishka_gervaz/ui_adapters/tailwind.ex:4402
 #, elixir-autogen, icu-format
 msgid "Nothing in the list holds it: what you typed is kept."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:356
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:354
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:477
 #, elixir-autogen, icu-format
 msgid "Open the {$language} edition"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:911
+#: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:1079
 #, elixir-autogen, icu-format
 msgid "Page {$page} of {$total}"
 msgstr ""
@@ -6298,12 +6205,12 @@ msgstr ""
 msgid "Restored {$restored} layout(s) as inactive — activate them to go live; skipped {$skipped} (a layout with the same name already exists)."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:697
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:695
 #, elixir-autogen, icu-format
 msgid "Restored {$restored} page(s) as inactive — activate them to go live."
 msgstr ""
 
-#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:690
+#: deps/mishka_cms_core/lib/mishka_cms_core/runtime/resources/page.ex:688
 #, elixir-autogen, icu-format
 msgid "Restored {$restored} page(s) as inactive — activate them to go live; skipped {$skipped} (a page with the same name already exists)."
 msgstr ""
@@ -6368,16 +6275,6 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/activity_timeline.ex:635
 #, elixir-autogen, icu-format
 msgid "Showing 0 of {$total}"
-msgstr ""
-
-#: deps/mishka_cms_core/lib/mishka_cms_core/mail/delivery.ex:190
-#, elixir-autogen, icu-format
-msgid "Showing \\{count\\} emails"
-msgstr ""
-
-#: deps/mishka_cms_core/lib/mishka_cms_core/notify/notification.ex:276
-#, elixir-autogen, icu-format
-msgid "Showing \\{count\\} notifications"
 msgstr ""
 
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/templates/_card_chrome.ex:537
@@ -6502,4 +6399,101 @@ msgstr ""
 #: deps/mishka_cms_core/lib/mishka_cms_core_web/live/admin/components/translations_refusal.ex:233
 #, elixir-autogen, icu-format
 msgid "“{$title}”"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:360
+#, elixir-autogen, icu-format
+msgid ".input {$count :number}\n.match $count\none {{1 contributor}}\n* {{{$count} contributors}}"
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder_web/templates/history_timeline.ex:402
+#, elixir-autogen, icu-format
+msgid "Assistant · annotated by {$who}"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:243
+#, elixir-autogen, icu-format
+msgid "Order {$order}"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/mail/delivery.ex:190
+#, elixir-autogen, icu-format
+msgid "Showing %{count} emails"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core/notify/notification.ex:276
+#, elixir-autogen, icu-format
+msgid "Showing %{count} notifications"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document_web/templates/document_card.ex:1079
+#, elixir-autogen, icu-format
+msgid "Showing {$count}"
+msgstr ""
+
+#: deps/mishka_cms_core/lib/mishka_cms_core_web/live/admin/components/translation_group.ex:131
+#, elixir-autogen, icu-format
+msgid "That is not a language code — try en, de or pt-BR."
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document/resources/note_draft.ex:369
+#, elixir-autogen, icu-format
+msgid "Updated {$date}"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blog_post.ex:1069
+#: deps/mishka_blog/lib/mishka_blog/resources/collection.ex:885
+#: deps/mishka_blog/lib/mishka_blog/resources/tag.ex:698
+#: deps/mishka_document/lib/mishka_document/resources/section_draft.ex:782
+#: deps/mishka_document/lib/mishka_document/resources/tag.ex:431
+#: deps/mishka_document/lib/mishka_document/resources/workspace.ex:822
+#, elixir-autogen, icu-format
+msgid "en, de, es, ..."
+msgstr ""
+
+#: deps/mishka_cms_builder/lib/mishka_cms_builder_web/templates/history_timeline.ex:377
+#, elixir-autogen, icu-format
+msgid "{$agent} for {$who}"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog_web/templates/blogger_card.ex:280
+#: deps/mishka_blog/lib/mishka_blog_web/templates/team_card.ex:276
+#, elixir-autogen, icu-format
+msgid "{$count} followers"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog_web/templates/team_card.ex:215
+#: deps/mishka_blog/lib/mishka_blog_web/templates/team_card.ex:266
+#, elixir-autogen, icu-format
+msgid "{$count} members"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:371
+#, elixir-autogen, icu-format
+msgid "{$count} pending"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog_web/templates/blogger_card.ex:270
+#, elixir-autogen, icu-format
+msgid "{$count} posts"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:296
+#, elixir-autogen, icu-format
+msgid "{$count} versions"
+msgstr ""
+
+#: deps/mishka_document/lib/mishka_document_web/templates/document_section.ex:356
+#, elixir-autogen, icu-format
+msgid "{$count} words"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog/resources/blogger.ex:747
+#, elixir-autogen, icu-format
+msgid "{$email} (master)"
+msgstr ""
+
+#: deps/mishka_blog/lib/mishka_blog_web/templates/collection_card.ex:246
+#, elixir-autogen, icu-format
+msgid "{$posts} posts · {$versions} versions"
 msgstr ""
