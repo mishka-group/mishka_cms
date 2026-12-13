@@ -457,7 +457,7 @@ defmodule MishkaCmsCore.Dev.SeedsInstallTest do
   } do
     by_host = Map.new(core.sites, &{&1.host, Languages.site(&1.id)})
 
-    assert by_host["localhost"] == ["en", "fa"]
+    assert by_host["localhost"] == ["en", "ar"]
     assert by_host["site-a.localhost"] == ["en", "fr"]
     assert by_host["site-b.localhost"] == ["en"]
 
@@ -649,7 +649,7 @@ defmodule MishkaCmsCore.Dev.SeedsInstallTest do
   # WHAT USED TO BE THE HOME IS A PAGE OF ITS OWN, at `/showcase`: the same demo, on the layout every
   # page of the site shares, and in the languages its site publishes in.
   @showcases %{
-    "localhost" => {"localhost-showcase", "LocalhostConsoleLogger", ["en", "fa"]},
+    "localhost" => {"localhost-showcase", "LocalhostConsoleLogger", ["en", "ar"]},
     "site-a" => {"site-a-showcase", "SiteAConsoleLogger", ["en", "fr"]},
     "site-b" => {"site-b-showcase", "SiteBConsoleLogger", ["en"]}
   }
@@ -742,8 +742,8 @@ defmodule MishkaCmsCore.Dev.SeedsInstallTest do
     end
   end
 
-  # THE SIGN-IN PAGES EVERY SITE GETS, and their Persian words only where a site publishes in `fa`.
-  test "every site gets the sign-in pages, and a site publishing in fa their Persian words", %{
+  # THE SIGN-IN PAGES EVERY SITE GETS, and their Arabic words only where a site publishes in `ar`.
+  test "every site gets the sign-in pages, and a site publishing in ar their Arabic words", %{
     core: core
   } do
     for site <- core.sites do
@@ -755,14 +755,14 @@ defmodule MishkaCmsCore.Dev.SeedsInstallTest do
     localhost = Enum.find(core.sites, &(&1.host == "localhost"))
     site_b = Enum.find(core.sites, &(&1.host == "site-b.localhost"))
 
-    assert persian(localhost, "Sign in") == "ورود"
-    assert persian(site_b, "Sign in") == nil
+    assert arabic(localhost, "Sign in") == "تسجيل الدخول"
+    assert arabic(site_b, "Sign in") == nil
   end
 
-  defp persian(site, key) do
+  defp arabic(site, key) do
     MishkaCmsCore.Runtime.Translation
     |> Ash.Query.for_read(:read_any, %{}, authorize?: false)
-    |> Ash.Query.filter(site_id == ^site.id and language == "fa" and key == ^key)
+    |> Ash.Query.filter(site_id == ^site.id and language == "ar" and key == ^key)
     |> Ash.read_one!(authorize?: false)
     |> case do
       nil -> nil

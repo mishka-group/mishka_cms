@@ -25,5 +25,7 @@ defmodule MishkaCmsWeb.Gettext do
 
   See the [Gettext Docs](https://hexdocs.pm/gettext) for detailed usage.
   """
-  use Gettext.Backend, otp_app: :mishka_cms
+  use Gettext.Backend,
+    otp_app: :mishka_cms,
+    interpolation: MishkaCmsCore.Gettext.Interpolation
 end

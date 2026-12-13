@@ -62,7 +62,7 @@ defmodule MishkaCmsWeb.BlogPageSourceSecurityTest do
 
     :persistent_term.put(:mishka_installed, true)
     Settings.put("cms.offline", false)
-    {:ok, _} = Settings.put("site.languages", ["en", "fa", "ar"], site_id: site.id)
+    {:ok, _} = Settings.put("site.languages", ["en", "he", "ar"], site_id: site.id)
     {:ok, _} = Settings.put("site.language_urls", "prefix_others", site_id: site.id)
 
     on_exit(fn ->
@@ -83,7 +83,7 @@ defmodule MishkaCmsWeb.BlogPageSourceSecurityTest do
     setup %{site: site} do
       open = post!(site, "open-post", "Open to all", "en")
       group = open.language_group_id || open.id
-      post!(site, "ghofl", "Behind the lock", "fa", language_group_id: group, permissions: @lock)
+      post!(site, "ghofl", "Behind the lock", "he", language_group_id: group, permissions: @lock)
       :ok
     end
 
@@ -92,7 +92,7 @@ defmodule MishkaCmsWeb.BlogPageSourceSecurityTest do
 
       assert html =~ "Open to all"
       refute html =~ "Behind the lock"
-      refute html =~ "/fa/blog/ghofl"
+      refute html =~ "/he/blog/ghofl"
       assert offered(html) == []
       assert hreflangs(html) == []
     end
@@ -100,8 +100,8 @@ defmodule MishkaCmsWeb.BlogPageSourceSecurityTest do
     test "is offered to a reader holding the lock, in the menu and in the head", %{site: site} do
       html = page(signed_in(site, @lock), "/blog/open-post")
 
-      assert {"fa", "/fa/blog/ghofl"} in offered(html)
-      assert {"fa", "/fa/blog/ghofl"} in hreflangs(html)
+      assert {"he", "/he/blog/ghofl"} in offered(html)
+      assert {"he", "/he/blog/ghofl"} in hreflangs(html)
       assert html =~ "Behind the lock"
     end
   end
@@ -150,7 +150,7 @@ defmodule MishkaCmsWeb.BlogPageSourceSecurityTest do
     setup %{site: site} do
       post = post!(site, "filed-away", "Filed away from guests", "en")
       group = post.language_group_id || post.id
-      post!(site, "bayegani", "Bayegani", "fa", language_group_id: group)
+      post!(site, "bayegani", "Bayegani", "he", language_group_id: group)
 
       locked =
         create_collection!(
@@ -178,7 +178,7 @@ defmodule MishkaCmsWeb.BlogPageSourceSecurityTest do
       html = page(signed_in(site, @lock), "/blog/filed-away")
 
       assert html =~ "Filed away from guests"
-      assert {"fa", "/fa/blog/bayegani"} in offered(html)
+      assert {"he", "/he/blog/bayegani"} in offered(html)
     end
   end
 
@@ -188,7 +188,7 @@ defmodule MishkaCmsWeb.BlogPageSourceSecurityTest do
     setup %{site: site} do
       locked = post!(site, "members-only", "A title for members", "en", permissions: @lock)
       group = locked.language_group_id || locked.id
-      post!(site, "baraye-hame", "Baraye hame", "fa", language_group_id: group)
+      post!(site, "lekulam", "Lekulam", "he", language_group_id: group)
       :ok
     end
 
@@ -201,7 +201,7 @@ defmodule MishkaCmsWeb.BlogPageSourceSecurityTest do
 
       assert html =~ "A title for members"
       assert {"en", "/blog/members-only"} in offered(html)
-      assert {"fa", "/fa/blog/baraye-hame"} in offered(html)
+      assert {"he", "/he/blog/lekulam"} in offered(html)
     end
   end
 
@@ -209,7 +209,7 @@ defmodule MishkaCmsWeb.BlogPageSourceSecurityTest do
     setup %{site: site} do
       open = post!(site, "out-now", "Out now", "en")
       group = open.language_group_id || open.id
-      post!(site, "pish-nevis", "Not written yet", "fa", language_group_id: group, status: :draft)
+      post!(site, "teuta", "Not written yet", "he", language_group_id: group, status: :draft)
       :ok
     end
 
@@ -219,12 +219,12 @@ defmodule MishkaCmsWeb.BlogPageSourceSecurityTest do
 
         assert html =~ "Out now"
         refute html =~ "Not written yet"
-        refute html =~ "pish-nevis"
+        refute html =~ "teuta"
         assert offered(html) == []
       end
 
-      assert_missing(on_site(site), "/fa/blog/pish-nevis", "Not written yet")
-      assert_missing(signed_in(site, @lock), "/fa/blog/pish-nevis", "Not written yet")
+      assert_missing(on_site(site), "/he/blog/teuta", "Not written yet")
+      assert_missing(signed_in(site, @lock), "/he/blog/teuta", "Not written yet")
     end
   end
 

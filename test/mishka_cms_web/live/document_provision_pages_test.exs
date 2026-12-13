@@ -72,7 +72,7 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
 
     :persistent_term.put(:mishka_installed, true)
     Settings.put("cms.offline", false)
-    {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+    {:ok, _} = Settings.put("site.languages", ["en", "ar"], site_id: site.id)
     {:ok, _} = Settings.put("site.language_urls", url_mode, site_id: site.id)
 
     on_exit(fn ->
@@ -321,21 +321,21 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
       installation = Enum.find(sections, &(&1.slug == "installation"))
       note!(site, installation, title: "Requirements", order_position: 0)
 
-      persian =
+      arabic =
         document!(site,
-          name: "میشکا",
-          slug: "mishka-cms-fa",
-          language: "fa",
+          name: "ميشكا",
+          slug: "mishka-cms-ar",
+          language: "ar",
           language_group_id: document.language_group_id
         )
 
-      persian_version = version!(site, persian, version_number: "0.3.0")
+      arabic_version = version!(site, arabic, version_number: "0.3.0")
 
-      section!(site, persian_version,
-        title: "نصب",
-        slug: "nasb",
+      section!(site, arabic_version,
+        title: "التثبيت",
+        slug: "tathbit",
         order_position: 0,
-        language: "fa",
+        language: "ar",
         language_group_id: installation.language_group_id
       )
 
@@ -347,7 +347,7 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
           english(url_mode, "/docs/mishka-cms"),
           english(url_mode, "/docs/mishka-cms/installation")
         ],
-        "fa" => ["/fa/docs", "/fa/docs/mishka-cms-fa", "/fa/docs/mishka-cms-fa/nasb"]
+        "ar" => ["/ar/docs", "/ar/docs/mishka-cms-ar", "/ar/docs/mishka-cms-ar/tathbit"]
       }
 
       for {language, urls} <- read_at, url <- urls do
@@ -371,7 +371,7 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
     } do
       provision!(site)
 
-      for language <- ~w(en fa) do
+      for language <- ~w(en ar) do
         assert {:ok, _view, _html} = live(conn, language_path(url_mode, language, "/docs"))
       end
 
@@ -435,7 +435,7 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
 
       {:ok, _view, html} = live(conn, english(url_mode, "/docs"))
 
-      assert [{"en", english(url_mode, "/docs")}, {"fa", "/fa/docs"}] == offered(html)
+      assert [{"en", english(url_mode, "/docs")}, {"ar", "/ar/docs"}] == offered(html)
     end
 
     # A PAGER ON A PATTERN PAGE MUST NOT WRITE THE PATTERN. `@page.path` is `/:lang/docs`, so a page
@@ -544,17 +544,17 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
     # ONE DOCUMENT, ONE URL. `/:lang/docs/:workspace` is one row answering every language the site
     # publishes in, and a workspace slug belongs to ONE edition — so without the page telling the
     # blocks which language it is being read in, the English manual also answers at
-    # /fa/docs/mishka-cms, inside the Persian right-to-left shell this page draws around it.
+    # /ar/docs/mishka-cms, inside the Arabic right-to-left shell this page draws around it.
     test "are not where an edition in another language answers", %{site: site, conn: conn} do
       provision!(site)
 
       assert_raise MishkaCmsCore.ErrorsExceptions.NotFoundError, fn ->
-        live(conn, "/fa/docs/mishka-cms")
+        live(conn, "/ar/docs/mishka-cms")
       end
     end
 
     # AND THE SWITCH THAT TAKES A READER THERE POINTS AT THE RIGHT ONE. `@page_languages` would swap
-    # the language and keep `mishka-cms` — the English edition's slug — under Persian, which is a
+    # the language and keep `mishka-cms` — the English edition's slug — under Arabic, which is a
     # URL its own page answers as not published. This is why the docs answer for their pages'
     # languages (`MishkaDocument.Plugins.PageFrame`), and the header's switcher lists what it maps:
     # the document AND the page being read, through `language_group_id`.
@@ -567,21 +567,21 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
     } do
       installation = Enum.find(sections, &(&1.slug == "installation"))
 
-      persian =
+      arabic =
         document!(site,
-          name: "میشکا",
-          slug: "mishka-cms-fa",
-          language: "fa",
+          name: "ميشكا",
+          slug: "mishka-cms-ar",
+          language: "ar",
           language_group_id: document.language_group_id
         )
 
-      persian_version = version!(site, persian, version_number: "0.3.0")
+      arabic_version = version!(site, arabic, version_number: "0.3.0")
 
-      section!(site, persian_version,
-        title: "نصب",
-        slug: "nasb",
+      section!(site, arabic_version,
+        title: "التثبيت",
+        slug: "tathbit",
         order_position: 0,
-        language: "fa",
+        language: "ar",
         language_group_id: installation.language_group_id
       )
 
@@ -591,14 +591,14 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
       english_page = english(url_mode, "/docs/mishka-cms/installation")
       {:ok, view, _html} = live(conn, english_page)
 
-      assert [{"en", english_page}, {"fa", "/fa/docs/mishka-cms-fa/nasb"}] ==
+      assert [{"en", english_page}, {"ar", "/ar/docs/mishka-cms-ar/tathbit"}] ==
                offered(render_async(view, @async))
 
-      {:ok, translated, _html} = live(conn, "/fa/docs/mishka-cms-fa/nasb")
+      {:ok, translated, _html} = live(conn, "/ar/docs/mishka-cms-ar/tathbit")
       html = render_async(translated, @async)
 
-      assert texts(html, ~s([data-role="doc-section-title"])) == ["نصب"]
-      assert [{"en", english_page}, {"fa", "/fa/docs/mishka-cms-fa/nasb"}] == offered(html)
+      assert texts(html, ~s([data-role="doc-section-title"])) == ["التثبيت"]
+      assert [{"en", english_page}, {"ar", "/ar/docs/mishka-cms-ar/tathbit"}] == offered(html)
     end
   end
 
@@ -607,7 +607,7 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
   # is what makes one rule enough for both: a page's language is its `:lang` capture where the path
   # has one and the page row's own where it has none, so there is no page an author can drop this on
   # whose language it would have to guess at. Left to read a `?lang=` instead, it lists the English
-  # masters inside a Persian page and links them under /en, which is the one thing every other case
+  # masters inside a Arabic page and links them under /en, which is the one thing every other case
   # here exists to prevent.
   describe "the latest-documents snippet" do
     setup %{site: site} do
@@ -621,9 +621,9 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
       document: document
     } do
       document!(site,
-        name: "میشکا",
-        slug: "mishka-cms-fa",
-        language: "fa",
+        name: "ميشكا",
+        slug: "mishka-cms-ar",
+        language: "ar",
         language_group_id: document.language_group_id
       )
 
@@ -640,13 +640,13 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
 
       register_routes!(site)
 
-      {:ok, persian, _html} = live(conn, "/fa/home")
-      persian_html = render_async(persian, @async)
+      {:ok, arabic, _html} = live(conn, "/ar/home")
+      arabic_html = render_async(arabic, @async)
 
-      assert texts(persian_html, ~s(#doc-latest [data-role="doc-list-title"])) == ["میشکا"]
+      assert texts(arabic_html, ~s(#doc-latest [data-role="doc-list-title"])) == ["ميشكا"]
 
-      assert attributes(persian_html, ~s(#doc-latest [data-role="doc-list-read"]), "href") ==
-               ["/fa/docs/mishka-cms-fa"]
+      assert attributes(arabic_html, ~s(#doc-latest [data-role="doc-list-read"]), "href") ==
+               ["/ar/docs/mishka-cms-ar"]
 
       {:ok, english, _html} = live(conn, english(url_mode, "/home"))
 
@@ -658,7 +658,7 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
 
     # AND ON A PAGE WHOSE PATH CAPTURES NOTHING, which is the half of the rule a capture hides: with
     # no `lang` segment there, the page's language is the page ROW's own and a `?lang=` a visitor
-    # appended is not it — the shell drawn around this block is `<html lang="fa" dir="rtl">` from
+    # appended is not it — the shell drawn around this block is `<html lang="ar" dir="rtl">` from
     # that same row, and a list of English documents inside it is the very mismatch the pattern
     # pages take `lang={@page.language}` to avoid. The base the cards are built from still names the
     # capture either way — the documentation is published nowhere but under `/:lang/docs` — so this
@@ -670,9 +670,9 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
       document: document
     } do
       document!(site,
-        name: "میشکا",
-        slug: "mishka-cms-fa",
-        language: "fa",
+        name: "ميشكا",
+        slug: "mishka-cms-ar",
+        language: "ar",
         language_group_id: document.language_group_id
       )
 
@@ -683,7 +683,7 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
         name: "Document desk",
         path: "/doc-desk",
         section: "document",
-        language: "fa",
+        language: "ar",
         template: snippet_source(site),
         active: true
       )
@@ -697,7 +697,7 @@ defmodule MishkaCmsWeb.DocumentProvisionPagesTest do
         assert captures_left(html) == [], "#{url} drew a URL the runtime never filled in"
 
         assert attributes(html, ~s(#doc-latest [data-role="doc-list-read"]), "href") ==
-                 ["/fa/docs/mishka-cms-fa"],
+                 ["/ar/docs/mishka-cms-ar"],
                "#{url} did not list its own page's language at the address that edition answers"
       end
     end

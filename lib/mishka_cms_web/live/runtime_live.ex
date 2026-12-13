@@ -964,8 +964,8 @@ defmodule MishkaCmsWeb.RuntimeLive do
 
   @doc """
   The document's `<html dir>`: the direction of a database page's language, and of the language its
-  admin reads an admin page in (`admin_css`), so a Persian dashboard reads right to left as a
-  Persian page does. The page builder and its canvas (`live_tailwind`) keep left to right: the
+  admin reads an admin page in (`admin_css`), so a Arabic dashboard reads right to left as a
+  Arabic page does. The page builder and its canvas (`live_tailwind`) keep left to right: the
   builder places its panels, overlays and drops by pixel. Everything else keeps the tag it had,
   with no `dir` at all.
   """
@@ -1007,9 +1007,10 @@ defmodule MishkaCmsWeb.RuntimeLive do
     |> assign(:page_languages, PageEditions.alternates(editions, captured, site_id))
   end
 
-  # THE LANGUAGE THIS SOCKET IS READING IN, kept on the socket, in Gettext and in `t/1` together.
+  # THE LANGUAGE THIS SOCKET IS READING IN, kept on the socket, in Localize, in Gettext and in `t/1`
+  # together (`Languages.speak/1`).
   #
-  # Gettext's locale is per-PROCESS, and a LiveView is not the process the plug ran in — so a page
+  # The locale is per-PROCESS, and a LiveView is not the process the plug ran in — so a page
   # whose strings come from `dgettext` would answer in the default locale for the whole of a
   # connected session if this were left to `MishkaCmsCore.Runtime.Plugs.LanguagePlug` alone.
   #
@@ -1019,7 +1020,7 @@ defmodule MishkaCmsWeb.RuntimeLive do
   # which is the one the address asked for.
   defp speaking(socket, language, site_id) do
     language = Languages.remembered(language, site_id) || Languages.primary(site_id)
-    Gettext.put_locale(language)
+    :ok = Languages.speak(language)
     MishkaCmsCore.Runtime.Translations.put_site(site_id)
     assign(socket, :site_language, language)
   end
@@ -1462,7 +1463,7 @@ defmodule MishkaCmsWeb.RuntimeLive do
   end
 
   # THE SIGN-IN PAGE IN THE LANGUAGE THE VISITOR IS READING — the one `speaking/3` read off the
-  # address — so a reader on `/fa/...` signs in on `/fa/auth`, and one in the site's first language
+  # address — so a reader on `/ar/...` signs in on `/ar/auth`, and one in the site's first language
   # on `/auth` when the site leaves it unprefixed.
   defp sign_in_address(socket, site_id) do
     address = SiteLookupPlug.auth_address(socket.assigns[:site_language], site_id)
@@ -1620,7 +1621,7 @@ defmodule MishkaCmsWeb.RuntimeLive do
   # anything the component remembered.
   #
   # A CAPTURED SEGMENT WINS OVER A QUERY KEY OF THE SAME NAME, as a path param does in Phoenix's
-  # router. The resolver let the page answer for that value — `/fa/about?lang=xyz` must not hand `xyz`
+  # router. The resolver let the page answer for that value — `/ar/about?lang=xyz` must not hand `xyz`
   # to the template after `/xyz/about` was a 404 — and a capture is always a string, while
   # `?slug[a]=b` arrives as a map that a record read could not take.
   defp query_params(params, captured) when is_map(params) and is_map(captured) do

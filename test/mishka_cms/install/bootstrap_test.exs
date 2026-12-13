@@ -13,6 +13,7 @@ defmodule MishkaCmsCore.Install.BootstrapTest do
   use Oban.Testing, repo: MishkaCms.Repo
 
   import Swoosh.TestAssertions
+  import MishkaCmsCore.Test.Text, only: [unmarked: 1]
 
   alias MishkaCmsCore.Install
   alias MishkaCmsCore.Install.Bootstrap
@@ -224,7 +225,8 @@ defmodule MishkaCmsCore.Install.BootstrapTest do
 
       # ONE PAGE: about, contact and privacy are the dev seeds', not a first install's.
       assert starter_pages(site) |> Enum.map(& &1.path) == ["/:lang"]
-      assert_received {{"mishka_cms_core", "starter_content"}, :log, "1 page, 2 components"}
+      assert_received {{"mishka_cms_core", "starter_content"}, :log, said}
+      assert unmarked(said) == "1 page, 2 components"
 
       assert names(Component, site) == ["site-footer", "site-header"]
       assert names(Layout, site) == ["auth", "site-main"]
@@ -313,14 +315,14 @@ defmodule MishkaCmsCore.Install.BootstrapTest do
 
       assert {:ok, %{site: site}} =
                Bootstrap.run(
-                 Map.put(@params, :languages, ["en", "fa"]),
+                 Map.put(@params, :languages, ["en", "ar"]),
                  &send(parent, {:progress, &1})
                )
 
-      assert Settings.get_own("site.languages", nil, site.id) == ["en", "fa"]
-      assert Languages.site(site.id) == ["en", "fa"]
+      assert Settings.get_own("site.languages", nil, site.id) == ["en", "ar"]
+      assert Languages.site(site.id) == ["en", "ar"]
       assert Languages.primary(site.id) == "en"
-      assert_received {:progress, {{"mishka_cms_core", "languages"}, :log, "English and Persian"}}
+      assert_received {:progress, {{"mishka_cms_core", "languages"}, :log, "Arabic and English"}}
     end
 
     test "leaves the site reading the global list when given none" do
@@ -330,14 +332,14 @@ defmodule MishkaCmsCore.Install.BootstrapTest do
     end
 
     test "refuses a list that is not language codes, and does not mark installed" do
-      assert {:error, {:invalid_languages, ["en", "Persian"]}} =
-               Bootstrap.run(Map.put(@params, :languages, ["en", "Persian"]))
+      assert {:error, {:invalid_languages, ["en", "Arabic"]}} =
+               Bootstrap.run(Map.put(@params, :languages, ["en", "Arabic"]))
 
       refute Install.installed?()
     end
 
     test "saves how the site's addresses name a language as the new site's own" do
-      params = Map.merge(@params, %{languages: ["en", "fa"], language_urls: "prefix_all"})
+      params = Map.merge(@params, %{languages: ["en", "ar"], language_urls: "prefix_all"})
 
       assert {:ok, %{site: site}} = Bootstrap.run(params)
 
@@ -378,9 +380,9 @@ defmodule MishkaCmsCore.Install.BootstrapTest do
 
       on_exit(fn -> MishkaInstaller.Event.Event.unregister(:name, LanguagesHeard, false) end)
 
-      assert {:ok, %{site: site}} = Bootstrap.run(Map.put(@params, :languages, ["en", "fa"]))
+      assert {:ok, %{site: site}} = Bootstrap.run(Map.put(@params, :languages, ["en", "ar"]))
 
-      assert_received {:languages_saved, %{site_id: site_id, languages: ["en", "fa"]}}
+      assert_received {:languages_saved, %{site_id: site_id, languages: ["en", "ar"]}}
       assert site_id == site.id
     end
   end
@@ -406,8 +408,9 @@ defmodule MishkaCmsCore.Install.BootstrapTest do
       assert names(Layout, site) == ["auth", "site-main"]
       assert length(auth_pages(site)) == 8
 
-      assert_received {{"mishka_cms_core", "auth_pages"}, :log,
-                       "8 sign-in pages, 0 translated words"}
+      # The two words are the English plural rows of the wait message, which every site gets.
+      assert_received {{"mishka_cms_core", "auth_pages"}, :log, said}
+      assert unmarked(said) == "8 sign-in pages, 2 translated words"
 
       assert_received {{"mishka_cms_core", "auth_pages"}, :done, nil}
     end

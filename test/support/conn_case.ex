@@ -57,7 +57,7 @@ defmodule MishkaCmsWeb.ConnCase do
   under its own.
 
       language_path("prefix_others", "en", "/blog") #=> "/blog"
-      language_path("prefix_others", "fa", "/blog") #=> "/fa/blog"
+      language_path("prefix_others", "ar", "/blog") #=> "/ar/blog"
       language_path("prefix_all", "en", "/")        #=> "/en"
   """
   def language_path("prefix_others", "en", path), do: path

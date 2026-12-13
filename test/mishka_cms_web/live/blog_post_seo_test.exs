@@ -56,7 +56,7 @@ defmodule MishkaCmsWeb.BlogPostSeoTest do
 
     :persistent_term.put(:mishka_installed, true)
     Settings.put("cms.offline", false)
-    {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+    {:ok, _} = Settings.put("site.languages", ["en", "ar"], site_id: site.id)
     {:ok, _} = Settings.put("site.language_urls", url_mode, site_id: site.id)
     {:ok, _} = Settings.put("site.title", "The Studio", site_id: site.id)
 

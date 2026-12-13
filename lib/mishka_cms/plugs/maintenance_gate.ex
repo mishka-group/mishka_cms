@@ -173,7 +173,7 @@ defmodule MishkaCms.Plugs.MaintenanceGate do
     title = Plug.HTML.html_escape(gettext("Down for Maintenance"))
 
     sign_in =
-      gettext("Administrators of this site can %{link} to continue.",
+      gettext("Administrators of this site can {$link} to continue.",
         link:
           ~s(<a href="#{sign_in_address}?master_user=false">#{Plug.HTML.html_escape(gettext("sign in"))}</a>)
       )

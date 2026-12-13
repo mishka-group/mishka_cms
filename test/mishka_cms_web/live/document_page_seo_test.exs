@@ -48,7 +48,7 @@ defmodule MishkaCmsWeb.DocumentPageSeoTest do
 
     :persistent_term.put(:mishka_installed, true)
     Settings.put("cms.offline", false)
-    {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+    {:ok, _} = Settings.put("site.languages", ["en", "ar"], site_id: site.id)
     {:ok, _} = Settings.put("site.language_urls", url_mode, site_id: site.id)
 
     # The extension registers the plugin as it starts; registering it again keeps the one record, and

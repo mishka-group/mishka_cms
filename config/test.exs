@@ -102,5 +102,9 @@ config :mishka_cms_core, :official_ui_kits, [
   %{key: :styled, label: "Chelekom — styled", file: "chelekom.json", tag: "test", url: nil}
 ]
 
-# The tests read dates and numbers in English, which ships with `localize`: nothing is downloaded.
-config :localize, allow_runtime_locale_download: false
+# The tests read dates and numbers in English, which ships with `localize`: nothing is downloaded,
+# and the languages the dev server downloaded into priv/localize are not read either, so a test
+# reads the same digits and names on every machine.
+config :localize,
+  allow_runtime_locale_download: false,
+  locale_cache_dir: Path.expand("../_build/test/localize_locales", __DIR__)

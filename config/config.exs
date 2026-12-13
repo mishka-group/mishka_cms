@@ -72,7 +72,8 @@ config :mishka_cms, Oban,
     maintenance: 2,
     notify: 5,
     mail: 2,
-    share_cards: [limit: 1, paused: true]
+    share_cards: [limit: 1, paused: true],
+    media: 1
   ],
   repo: MishkaCms.Repo,
   # A job a stopped node was running (a restart, a deploy) stays `executing` until this moves it

@@ -134,15 +134,25 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
     refute html =~ ~s(href="#")
   end
 
-  test "draws the media library's logo three times, and the endpoint serves it", %{
-    site: site,
-    logo: logo
-  } do
+  test "draws the media library's logo three times, as the file or one of its variants, and the endpoint serves it",
+       %{
+         site: site,
+         logo: logo
+       } do
     {:ok, _view, html} = live(on_site(), "/")
 
-    src = ~s(src="#{logo.relative_path}")
     assert String.starts_with?(logo.relative_path, "/uploads/#{site.id}/media/")
-    assert length(String.split(html, src)) - 1 == 3, "header, hero and footer"
+
+    file = Path.basename(logo.relative_path)
+
+    logos =
+      for [img] <- Regex.scan(~r/<img [^>]*>/, html),
+          [_, src] <- [Regex.run(~r/ src="([^"]+)"/, img)],
+          String.contains?(src, file),
+          do: src
+
+    assert length(logos) == 3, "header, hero and footer"
+    assert Enum.all?(logos, &String.starts_with?(&1, "/uploads/#{site.id}/"))
 
     conn = get(on_site(), logo.relative_path)
 
@@ -367,24 +377,24 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
 
     test "lists every language of a site that has two, flagged and named, the current one marked",
          %{site: site} do
-      {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+      {:ok, _} = Settings.put("site.languages", ["en", "he"], site_id: site.id)
 
       {:ok, _view, html} = live(on_site(), "/")
 
       assert html =~ "site-language-menu"
-      assert html =~ ~s(href="/fa")
+      assert html =~ ~s(href="/he")
       assert html =~ Languages.flag("en")
-      assert html =~ Languages.flag("fa")
+      assert html =~ Languages.flag("he")
       assert html =~ Languages.name("en")
-      assert html =~ Languages.name("fa")
+      assert html =~ Languages.name("he")
 
       assert [[english]] = Regex.scan(~r/<a [^>]*aria-current="true"[^>]*>/, html)
       assert english =~ ~s(hreflang="en")
 
-      {:ok, _view, in_persian} = live(on_site(), "/fa")
+      {:ok, _view, in_hebrew} = live(on_site(), "/he")
 
-      assert [[persian]] = Regex.scan(~r/<a [^>]*aria-current="true"[^>]*>/, in_persian)
-      assert persian =~ ~s(hreflang="fa")
+      assert [[hebrew]] = Regex.scan(~r/<a [^>]*aria-current="true"[^>]*>/, in_hebrew)
+      assert hebrew =~ ~s(hreflang="he")
     end
 
     # A LANGUAGE CHANGE IS A LIVE NAVIGATION: the switcher's links are `navigate` links, so the click
@@ -394,7 +404,7 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
     # language and direction in an element whose `phx-mounted` sets them on the document.
     test "changes language in the open socket, and each page names its language and direction",
          %{site: site} do
-      {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+      {:ok, _} = Settings.put("site.languages", ["en", "he"], site_id: site.id)
 
       {:ok, view, html} = live(on_site(), "/")
 
@@ -402,17 +412,17 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
       assert html_tag(html) =~ ~s(dir="ltr")
       assert lang_dir(view) == {"en", "ltr"}
 
-      result = view |> element(~s(#site-language-menu a[hreflang="fa"])) |> render_click()
-      assert {:error, {:live_redirect, %{to: "/fa", kind: :push}}} = result
+      result = view |> element(~s(#site-language-menu a[hreflang="he"])) |> render_click()
+      assert {:error, {:live_redirect, %{to: "/he", kind: :push}}} = result
 
-      {:ok, persian, _html} = follow_redirect(result, on_site())
+      {:ok, hebrew, _html} = follow_redirect(result, on_site())
 
-      assert lang_dir(persian) == {"fa", "rtl"}
-      assert has_element?(persian, "#site-lang-fa")
-      refute has_element?(persian, "#site-lang-en")
+      assert lang_dir(hebrew) == {"he", "rtl"}
+      assert has_element?(hebrew, "#site-lang-he")
+      refute has_element?(hebrew, "#site-lang-en")
 
       # AND BACK, the same way, to the page that says English and left to right.
-      result = persian |> element(~s(#site-language-menu a[hreflang="en"])) |> render_click()
+      result = hebrew |> element(~s(#site-language-menu a[hreflang="en"])) |> render_click()
       assert {:error, {:live_redirect, %{to: "/"}}} = result
 
       {:ok, english, _html} = follow_redirect(result, on_site())
@@ -423,18 +433,18 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
 
     # THE FIRST LOAD STILL SAYS IT IN THE DOCUMENT, which is what a crawler and a browser without a
     # socket read; the element only repeats it.
-    test ~s(a full load of a Persian page is `<html lang="fa" dir="rtl">`), %{site: site} do
-      {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+    test ~s(a full load of a Hebrew page is `<html lang="he" dir="rtl">`), %{site: site} do
+      {:ok, _} = Settings.put("site.languages", ["en", "he"], site_id: site.id)
 
-      {:ok, view, html} = live(on_site(), "/fa")
+      {:ok, view, html} = live(on_site(), "/he")
 
-      assert html_tag(html) =~ ~s(lang="fa")
+      assert html_tag(html) =~ ~s(lang="he")
       assert html_tag(html) =~ ~s(dir="rtl")
-      assert lang_dir(view) == {"fa", "rtl"}
+      assert lang_dir(view) == {"he", "rtl"}
     end
 
     test "is in the navbar and not the footer", %{site: site} do
-      {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+      {:ok, _} = Settings.put("site.languages", ["en", "he"], site_id: site.id)
 
       {:ok, _view, html} = live(on_site(), "/")
 
@@ -553,17 +563,17 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
 
   describe "the languages a page hands the layout" do
     setup %{site: site} do
-      {:ok, _} = Settings.put("site.languages", ["en", "ar", "fa"], site_id: site.id)
+      {:ok, _} = Settings.put("site.languages", ["en", "ar", "he"], site_id: site.id)
       :ok
     end
 
     test "are the page's own editions when no extension answers for it", %{} do
       {:ok, _view, html} = live(on_site(), "/")
 
-      assert hreflangs(html) == ["en", "ar", "fa"]
+      assert hreflangs(html) == ["en", "ar", "he"]
     end
 
-    # AN ENGLISH RECORD WITH AN ARABIC TRANSLATION AND NO PERSIAN ONE, each at its own address.
+    # AN ENGLISH RECORD WITH AN ARABIC TRANSLATION AND NO HEBREW ONE, each at its own address.
     test "are the record's own when an extension answers for it, a missing one left out", %{} do
       answer!(fn _frame ->
         %{
@@ -582,12 +592,12 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
       assert [ar] = Regex.run(~r/<a [^>]*hreflang="ar"[^>]*>/, header)
       assert ar =~ ~s(href="/ar")
       assert ar =~ ~s(title="الرئيسية")
-      refute header =~ ~s(hreflang="fa")
+      refute header =~ ~s(hreflang="he")
 
       # THE HEAD SAYS THE SAME: an `hreflang` link per language the record is in.
       [head, _body] = String.split(html, "</head>", parts: 2)
       assert head =~ ~r/<link[^>]*hreflang="ar"/
-      refute head =~ ~r/<link[^>]*hreflang="fa"/
+      refute head =~ ~r/<link[^>]*hreflang="he"/
     end
 
     # A PATH ON THE SITE IS LIVE, AN ADDRESS ON THE WEB IS ANOTHER SITE: only a plain link gets a
@@ -597,7 +607,7 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
         %{
           translations: [
             %{language: "en", path: "/"},
-            %{language: "fa", path: "/fa"},
+            %{language: "he", path: "/he"},
             %{language: "ar", path: "https://ar.example.test/"}
           ]
         }
@@ -607,9 +617,9 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
 
       [header, _rest] = String.split(html, "</header>", parts: 2)
 
-      assert [fa] = Regex.run(~r/<a [^>]*hreflang="fa"[^>]*>/, header)
-      assert fa =~ ~s(href="/fa")
-      assert fa =~ ~s(data-phx-link="redirect")
+      assert [he] = Regex.run(~r/<a [^>]*hreflang="he"[^>]*>/, header)
+      assert he =~ ~s(href="/he")
+      assert he =~ ~s(data-phx-link="redirect")
 
       assert [ar] = Regex.run(~r/<a [^>]*hreflang="ar"[^>]*>/, header)
       assert ar =~ ~s(href="https://ar.example.test/")

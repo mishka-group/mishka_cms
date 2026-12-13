@@ -5,7 +5,7 @@
 defmodule MishkaCmsWeb.AdminDirectionTest do
   @moduledoc """
   The dashboard is written in the direction of the language its admin reads it in
-  (`MishkaCmsWeb.RuntimeLive.html_dir/1`): `<html dir="rtl">` for Persian, as a Persian page of the
+  (`MishkaCmsWeb.RuntimeLive.html_dir/1`): `<html dir="rtl">` for Arabic, as a Arabic page of the
   site is, and `ltr` for English.
   """
   use MishkaCmsWeb.ConnCase, async: false
@@ -57,8 +57,8 @@ defmodule MishkaCmsWeb.AdminDirectionTest do
     %{admin: admin, site: site}
   end
 
-  test "reads right to left in Persian, and left to right in English", %{admin: admin} do
-    assert dashboard(admin, "fa") =~ ~s(<html lang="fa" dir="rtl")
+  test "reads right to left in Arabic, and left to right in English", %{admin: admin} do
+    assert dashboard(admin, "ar") =~ ~s(<html lang="ar" dir="rtl")
     assert dashboard(admin, "en") =~ ~s(<html lang="en" dir="ltr")
   end
 
@@ -68,11 +68,11 @@ defmodule MishkaCmsWeb.AdminDirectionTest do
     admin: admin,
     site: site
   } do
-    {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+    {:ok, _} = Settings.put("site.languages", ["en", "ar"], site_id: site.id)
     on_exit(fn -> SettingsState.delete(site.id, "site.languages") end)
 
-    assert sign_out(dashboard(admin, "en", %{Languages.session() => "fa"})) == "/auth/sign-out"
-    assert sign_out(dashboard(admin, "fa", %{Languages.session() => "en"})) == "/auth/sign-out"
+    assert sign_out(dashboard(admin, "en", %{Languages.session() => "ar"})) == "/auth/sign-out"
+    assert sign_out(dashboard(admin, "ar", %{Languages.session() => "en"})) == "/auth/sign-out"
   end
 
   defp sign_out(html) do

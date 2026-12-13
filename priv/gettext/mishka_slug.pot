@@ -11,32 +11,32 @@
 msgid ""
 msgstr ""
 
-#: deps/mishka_slug/lib/mishka_slug/messages.ex:36
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:60
 #, elixir-autogen, elixir-format
 msgid "has no letters or digits to make a slug from"
 msgstr ""
 
-#: deps/mishka_slug/lib/mishka_slug/messages.ex:69
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:93
 #, elixir-autogen, elixir-format
 msgid "is not a string value"
 msgstr ""
 
-#: deps/mishka_slug/lib/mishka_slug/messages.ex:51
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:75
 #, elixir-autogen, elixir-format
 msgid "is not valid UTF-8 text"
 msgstr ""
 
-#: deps/mishka_slug/lib/mishka_slug/messages.ex:48
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:72
 #, elixir-autogen, elixir-format
 msgid "mixes writing systems inside one word"
 msgstr ""
 
-#: deps/mishka_slug/lib/mishka_slug/messages.ex:55
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:79
 #, elixir-autogen, elixir-format
 msgid "uses a site language the slug does not know: %{code}"
 msgstr ""
 
-#: deps/mishka_slug/lib/mishka_slug/messages.ex:41
+#: deps/mishka_slug/lib/mishka_slug/messages.ex:65
 #, elixir-autogen, elixir-format
 msgid "uses letters or digits that the site languages do not allow in a slug"
 msgstr ""

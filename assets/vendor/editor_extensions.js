@@ -763,7 +763,7 @@ function direction(fallback) {
   };
 }
 
-// EACH BLOCK FINDS ITS OWN DIRECTION, so a Persian paragraph beside an English one reads right in
+// EACH BLOCK FINDS ITS OWN DIRECTION, so an Arabic paragraph beside an English one reads right in
 // the editor and on the page — what Tiptap's `textDirection: "auto"` does, which the engine does
 // not pass. Code is always left to right: whatever `dir` a stored block or the paragraph it was
 // made from holds, it is written `ltr`.

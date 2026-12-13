@@ -112,7 +112,7 @@ defmodule MishkaCmsWeb.DraftPreviewLive do
 
       {:ok,
        socket
-       |> assign(:page_title, gettext("%{name} · preview", name: Map.get(record, :name)))
+       |> assign(:page_title, gettext("{$name} · preview", name: Map.get(record, :name)))
        |> assign(record: record, module: module, asset_site: asset_site)
        |> assign(:preview_css, "/_preview/#{resource}/#{token}/css")
        # The preview layout (layouts/preview.html.heex) reads it.
@@ -322,7 +322,7 @@ defmodule MishkaCmsWeb.DraftPreviewLive do
 
   # THE PREVIEW IS THE ONE SCREEN A TRANSLATION IS CHECKED ON, so it answers in the language the page
   # is written in — the live page has since `3beb2e1e`, this had `lang="en"` nailed into the layout,
-  # and a Persian page therefore previewed left to right in an English locale, which is precisely
+  # and a Arabic page therefore previewed left to right in an English locale, which is precisely
   # where an rtl mistake hides. A layout or a component carries no language of its own, so it takes
   # the site's first, the same one its pages default to.
   defp site_language(site), do: Languages.primary(site_id(site))
@@ -332,7 +332,7 @@ defmodule MishkaCmsWeb.DraftPreviewLive do
   # a preview read only the global rows, in the admin's locale, and a site's translation checked here
   # showed the key.
   defp speaking(language, site) do
-    Gettext.put_locale(language)
+    _spoken_or_not_a_language = Languages.speak(language)
     MishkaCmsCore.Runtime.Translations.put_site(site_id(site))
   end
 
