@@ -134,15 +134,25 @@ defmodule MishkaCmsWeb.StarterHomePageTest do
     refute html =~ ~s(href="#")
   end
 
-  test "draws the media library's logo three times, and the endpoint serves it", %{
-    site: site,
-    logo: logo
-  } do
+  test "draws the media library's logo three times, as the file or one of its variants, and the endpoint serves it",
+       %{
+         site: site,
+         logo: logo
+       } do
     {:ok, _view, html} = live(on_site(), "/")
 
-    src = ~s(src="#{logo.relative_path}")
     assert String.starts_with?(logo.relative_path, "/uploads/#{site.id}/media/")
-    assert length(String.split(html, src)) - 1 == 3, "header, hero and footer"
+
+    file = Path.basename(logo.relative_path)
+
+    logos =
+      for [img] <- Regex.scan(~r/<img [^>]*>/, html),
+          [_, src] <- [Regex.run(~r/ src="([^"]+)"/, img)],
+          String.contains?(src, file),
+          do: src
+
+    assert length(logos) == 3, "header, hero and footer"
+    assert Enum.all?(logos, &String.starts_with?(&1, "/uploads/#{site.id}/"))
 
     conn = get(on_site(), logo.relative_path)
 
