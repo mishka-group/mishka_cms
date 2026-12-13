@@ -170,9 +170,12 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
       published!(site, path: "/:lang/guide-#{n}", extra: @every_language)
       published!(site, path: "/shop-#{n}/:category/:lang", extra: @every_language)
 
-      for path <- ["/xyz/guide-#{n}", "/shop-#{n}/books/xyz", "/FA/guide-#{n}"] do
+      for path <- ["/xyz/guide-#{n}", "/shop-#{n}/books/xyz"] do
         assert_raise NotFoundError, fn -> live(on_site(), path) end
       end
+
+      # A language written in another form is sent to the site's, never served as a second copy.
+      assert on_site() |> get("/FA/guide-#{n}") |> redirected_to(301) == "/fa/guide-#{n}"
     end
 
     test "leaves the language to the path, whatever the query string says", %{site: site, n: n} do
