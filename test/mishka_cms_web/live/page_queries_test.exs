@@ -15,7 +15,7 @@ defmodule MishkaCmsWeb.PageQueriesTest do
   shared → now): a page of a document 27 → 8, a document's front page 20 → 7, the library 6 → 4.
   The blog's pages are `MishkaCmsWeb.BlogPageQueriesTest`'s.
 
-  A page of the site's own — the home page, and a page translated into Persian — asks the database
+  A page of the site's own — the home page, and a page translated into Arabic — asks the database
   nothing at all once it is compiled (1 → 0 each, before its editions were kept in `SiteState`):
   its data is in its module, and the other languages it is in are read from
   `MishkaCmsCore.Runtime.States.SiteState.page_editions/2`, which every write of a page keeps — so
@@ -78,7 +78,7 @@ defmodule MishkaCmsWeb.PageQueriesTest do
 
     :persistent_term.put(:mishka_installed, true)
     Settings.put("cms.offline", false)
-    {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+    {:ok, _} = Settings.put("site.languages", ["en", "ar"], site_id: site.id)
     {:ok, _} = Settings.put("site.language_urls", "prefix_others", site_id: site.id)
 
     on_exit(fn ->
@@ -90,7 +90,7 @@ defmodule MishkaCmsWeb.PageQueriesTest do
 
     %{layout_id: layout_id} = seed_site_layout!(site)
     records!(site)
-    {about, fa} = translated!(site, layout_id)
+    {about, ar} = translated!(site, layout_id)
     MishkaDocument.Provision.ensure!(site)
     register_routes!(site)
 
@@ -98,7 +98,7 @@ defmodule MishkaCmsWeb.PageQueriesTest do
     |> Map.put(:site, site)
     |> Map.put(:layout_id, layout_id)
     |> Map.put(:about, about)
-    |> Map.put(:fa, fa)
+    |> Map.put(:ar, ar)
   end
 
   for {page, path, label} <- [
@@ -107,7 +107,7 @@ defmodule MishkaCmsWeb.PageQueriesTest do
         {:front, "/docs/guide", "a document's front page and its overview"},
         {:library, "/docs", "the library"},
         {:home, "/", "the home page"},
-        {:translated, "/about", "a page translated into Persian"}
+        {:translated, "/about", "a page translated into Arabic"}
       ] do
     test "#{label} reads each of its rows once", %{site: site} do
       path = unquote(path)
@@ -146,28 +146,28 @@ defmodule MishkaCmsWeb.PageQueriesTest do
     site: site,
     layout_id: layout_id,
     about: about,
-    fa: fa
+    ar: ar
   } do
     _built = get(on_site(site), "/about")
 
-    assert offered(site, "/about") == {[{"en", "/about"}, {"fa", "/fa/about"}], ["en", "fa"]}
+    assert offered(site, "/about") == {[{"en", "/about"}, {"ar", "/ar/about"}], ["en", "ar"]}
 
-    fa
+    ar
     |> Ash.Changeset.for_destroy(:destroy, %{}, tenant: site.id)
     |> Ash.destroy!(authorize?: false)
 
     assert offered(site, "/about") == {[], []},
-           "/about still offered the Persian edition that was archived"
+           "/about still offered the Arabic edition that was archived"
 
     edition!(site, layout_id,
-      name: "about-fa-again",
-      path: "/fa/darbare",
-      language: "fa",
+      name: "about-ar-again",
+      path: "/ar/hawl",
+      language: "ar",
       language_group_id: about.id
     )
 
-    assert offered(site, "/about") == {[{"en", "/about"}, {"fa", "/fa/darbare"}], ["en", "fa"]},
-           "/about did not offer the Persian edition written after it was compiled"
+    assert offered(site, "/about") == {[{"en", "/about"}, {"ar", "/ar/hawl"}], ["en", "ar"]},
+           "/about did not offer the Arabic edition written after it was compiled"
   end
 
   # A LIVE PATCH TO ANOTHER PAGE OF THE SAME DOCUMENT reads that page, its text and its notes, and
@@ -276,7 +276,7 @@ defmodule MishkaCmsWeb.PageQueriesTest do
   end
 
   # A document in two languages, joined by their group of translations; the English one with an
-  # older version beside its latest, two pages and a note on the first, and the Persian one with the
+  # older version beside its latest, two pages and a note on the first, and the Arabic one with the
   # first page's translation.
   defp records!(site) do
     guide = document!(site, "Guide", "guide", "en", nil)
@@ -297,9 +297,9 @@ defmodule MishkaCmsWeb.PageQueriesTest do
       technical_review_status: :approved
     })
 
-    rahnama = document!(site, "Rahnama", "rahnama", "fa", guide.language_group_id || guide.id)
-    persian = version!(site, rahnama, "1.0.0", true, ~U[2026-03-01 00:00:00Z])
-    page!(site, persian, "nasb", "Nasb", 0, "fa", install.language_group_id || install.id)
+    dalil = document!(site, "Dalil", "dalil", "ar", guide.language_group_id || guide.id)
+    arabic = version!(site, dalil, "1.0.0", true, ~U[2026-03-01 00:00:00Z])
+    page!(site, arabic, "tathbit", "Tathbit", 0, "ar", install.language_group_id || install.id)
 
     :ok
   end
@@ -342,20 +342,20 @@ defmodule MishkaCmsWeb.PageQueriesTest do
     )
   end
 
-  # A page of the site's own in English and in Persian, two rows of one language group under the
+  # A page of the site's own in English and in Arabic, two rows of one language group under the
   # site's layout — the header's switcher is the layout's.
   defp translated!(site, layout_id) do
     about = edition!(site, layout_id, name: "about", path: "/about")
 
-    fa =
+    ar =
       edition!(site, layout_id,
-        name: "about-fa",
-        path: "/fa/about",
-        language: "fa",
+        name: "about-ar",
+        path: "/ar/about",
+        language: "ar",
         language_group_id: about.id
       )
 
-    {about, fa}
+    {about, ar}
   end
 
   defp edition!(site, layout_id, attrs) do

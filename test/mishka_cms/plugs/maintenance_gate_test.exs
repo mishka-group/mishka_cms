@@ -195,11 +195,11 @@ defmodule MishkaCms.Plugs.MaintenanceGateTest do
     # before `LanguagePlug` would — at the address the site's URL mode gives it.
     test "the built-in page links the sign-in in the visitor's language" do
       site = a_site(%{master: true})
-      :ok = SettingsState.put(site.id, "site.languages", %{"value" => ["en", "fa"]})
-      reading_fa = call("/", current_site: site, session: %{"site_language" => "fa"}).resp_body
+      :ok = SettingsState.put(site.id, "site.languages", %{"value" => ["en", "ar"]})
+      reading_ar = call("/", current_site: site, session: %{"site_language" => "ar"}).resp_body
 
-      assert reading_fa =~ ~s(href="/fa/auth?master_user=false")
-      assert reading_fa =~ ~s(href="/fa/auth?master_user=true")
+      assert reading_ar =~ ~s(href="/ar/auth?master_user=false")
+      assert reading_ar =~ ~s(href="/ar/auth?master_user=true")
       assert call("/", current_site: site).resp_body =~ ~s(href="/auth?master_user=false")
 
       :ok = SettingsState.put(site.id, "site.language_urls", %{"value" => "prefix_all"})

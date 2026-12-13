@@ -125,7 +125,7 @@ defmodule MishkaCmsWeb.RuntimeHeadTest do
             %{tag: "link", attrs: %{"rel" => "canonical", "href" => "/en/about"}},
             %{
               tag: "link",
-              attrs: %{"rel" => "alternate", "hreflang" => "fa", "href" => "/fa/about"}
+              attrs: %{"rel" => "alternate", "hreflang" => "ar", "href" => "/ar/about"}
             },
             %{tag: "script", attrs: %{"src" => "/evil.js"}, content: "alert(1)"},
             %{
@@ -176,8 +176,8 @@ defmodule MishkaCmsWeb.RuntimeHeadTest do
       assert attr(doc, ~s(meta[property="og:site_name"]), "content") == ["Layout Site"]
       assert attr(doc, ~s(link[rel="canonical"]), "href") == [base() <> "/en/about"]
 
-      assert attr(doc, ~s(link[rel="alternate"][hreflang="fa"]), "href") == [
-               base() <> "/fa/about"
+      assert attr(doc, ~s(link[rel="alternate"][hreflang="ar"]), "href") == [
+               base() <> "/ar/about"
              ]
 
       assert attr(doc, ~s(meta[name="robots"]), "content") == ["index"]

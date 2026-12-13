@@ -9,7 +9,7 @@ defmodule MishkaCmsWeb.PageFallThroughTest do
   When the extension that owns a pattern page finds no record for the address
   (`MishkaCmsCore.Runtime.PageSource.missing/0`), the next page that matches it is tried, so
   `/:year/:month/:slug` and a catch-all can stand side by side; when none is left the visitor gets
-  the site's 404 with a 404 status, not a page saying the post is not here. A page path in Persian
+  the site's 404 with a 404 status, not a page saying the post is not here. A page path in Arabic
   is reached however the browser spelled it.
 
   `async: false`: the install flag, `SiteState`, the routing table and the plugin registry are
@@ -160,11 +160,11 @@ defmodule MishkaCmsWeb.PageFallThroughTest do
     end
   end
 
-  describe "a page path in Persian" do
+  describe "a page path in Arabic" do
     test "is reached as typed and %-escaped", %{site: site} do
-      published!(site, "/%D9%88%D8%B1%D8%AF%D9%BE%D8%B1%D8%B3", "wordpress")
+      published!(site, "/%D9%88%D9%88%D8%B1%D8%AF%D8%A8%D8%B1%D9%8A%D8%B3", "wordpress")
 
-      for path <- ["/وردپرس", "/%D9%88%D8%B1%D8%AF%D9%BE%D8%B1%D8%B3"] do
+      for path <- ["/ووردبريس", "/%D9%88%D9%88%D8%B1%D8%AF%D8%A8%D8%B1%D9%8A%D8%B3"] do
         assert site |> on_site() |> get(path) |> html_response(200) |> said() == ["wordpress"]
       end
     end

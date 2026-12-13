@@ -59,7 +59,7 @@ defmodule MishkaCmsWeb.DocumentPageSourceSecurityTest do
 
     :persistent_term.put(:mishka_installed, true)
     Settings.put("cms.offline", false)
-    {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+    {:ok, _} = Settings.put("site.languages", ["en", "ar"], site_id: site.id)
     {:ok, _} = Settings.put("site.language_urls", "prefix_others", site_id: site.id)
 
     on_exit(fn ->
@@ -80,8 +80,8 @@ defmodule MishkaCmsWeb.DocumentPageSourceSecurityTest do
     setup %{site: site} do
       guide = document!(site, "guide", "Open guide", "en")
       install = page!(site, version!(site, guide), "install", "Install it", "en")
-      rahnama = document!(site, "rahnama", "Locked rahnama", "fa", guide, permissions: @lock)
-      page!(site, version!(site, rahnama), "nasb", "Locked nasb", "fa", group: install)
+      dalil = document!(site, "dalil", "Locked dalil", "ar", guide, permissions: @lock)
+      page!(site, version!(site, dalil), "tathbit", "Locked tathbit", "ar", group: install)
       :ok
     end
 
@@ -90,9 +90,9 @@ defmodule MishkaCmsWeb.DocumentPageSourceSecurityTest do
         html = page(on_site(site), path)
 
         assert html =~ "Open guide"
-        refute html =~ "Locked rahnama"
-        refute html =~ "Locked nasb"
-        refute html =~ "/fa/docs/rahnama"
+        refute html =~ "Locked dalil"
+        refute html =~ "Locked tathbit"
+        refute html =~ "/ar/docs/dalil"
         assert offered(html) == []
         assert hreflangs(html) == []
       end
@@ -101,9 +101,9 @@ defmodule MishkaCmsWeb.DocumentPageSourceSecurityTest do
     test "is offered to a reader holding the lock, in the menu and in the head", %{site: site} do
       html = page(signed_in(site, @lock), "/docs/guide/install")
 
-      assert {"fa", "/fa/docs/rahnama/nasb"} in offered(html)
-      assert {"fa", "/fa/docs/rahnama/nasb"} in hreflangs(html)
-      assert html =~ "Locked nasb"
+      assert {"ar", "/ar/docs/dalil/tathbit"} in offered(html)
+      assert {"ar", "/ar/docs/dalil/tathbit"} in hreflangs(html)
+      assert html =~ "Locked tathbit"
     end
   end
 
@@ -138,8 +138,8 @@ defmodule MishkaCmsWeb.DocumentPageSourceSecurityTest do
     setup %{site: site} do
       guide = document!(site, "handbook", "Members handbook", "en", nil, permissions: @lock)
       install = page!(site, version!(site, guide), "install", "Members install", "en")
-      rahnama = document!(site, "rahnama", "Open rahnama", "fa", guide)
-      page!(site, version!(site, rahnama), "nasb", "Open nasb", "fa", group: install)
+      dalil = document!(site, "dalil", "Open dalil", "ar", guide)
+      page!(site, version!(site, dalil), "tathbit", "Open tathbit", "ar", group: install)
       :ok
     end
 
@@ -155,7 +155,7 @@ defmodule MishkaCmsWeb.DocumentPageSourceSecurityTest do
 
       assert html =~ "Members install"
       assert {"en", "/docs/handbook/install"} in offered(html)
-      assert {"fa", "/fa/docs/rahnama/nasb"} in offered(html)
+      assert {"ar", "/ar/docs/dalil/tathbit"} in offered(html)
     end
   end
 
@@ -210,9 +210,12 @@ defmodule MishkaCmsWeb.DocumentPageSourceSecurityTest do
       page!(site, draft, "install", "Install it again", "en")
 
       unwritten =
-        document!(site, "pish-nevis", "Unfinished rahnama", "fa", guide, status: :draft)
+        document!(site, "musawwada", "Unfinished dalil", "ar", guide, status: :draft)
 
-      page!(site, version!(site, unwritten), "nasb", "Unfinished nasb", "fa", group: install)
+      page!(site, version!(site, unwritten), "tathbit", "Unfinished tathbit", "ar",
+        group: install
+      )
+
       :ok
     end
 
@@ -228,7 +231,7 @@ defmodule MishkaCmsWeb.DocumentPageSourceSecurityTest do
         assert offered(html) == []
 
         assert_missing(conn, "/docs/guide/upcoming", "Not written yet")
-        assert_missing(conn, "/fa/docs/pish-nevis/nasb", "Unfinished nasb")
+        assert_missing(conn, "/ar/docs/musawwada/tathbit", "Unfinished tathbit")
       end
     end
   end

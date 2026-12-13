@@ -1251,7 +1251,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
 
       assert has_element?(view, "#install-language-search-form #install-language-search")
       assert has_element?(view, "#install-language-options[role=listbox]")
-      assert has_element?(view, "#install-language-option-fa[role=option][type=button]")
+      assert has_element?(view, "#install-language-option-ar[role=option][type=button]")
 
       assert language_options(view) ==
                MishkaCmsCore.Localized.sort_by(Languages.known() -- ["en"], &Languages.name/1)
@@ -1262,20 +1262,20 @@ defmodule MishkaCmsWeb.InstallLiveTest do
     test "a search narrows the list by name, in any case and trimmed", %{conn: conn} do
       view = to_settings(conn)
 
-      for query <- ["pers", "  PERS  ", "Persian"] do
+      for query <- ["arab", "  ARAB  ", "Arabic"] do
         search_languages(view, query)
 
-        assert language_options(view) == ["fa"], inspect(query)
+        assert language_options(view) == ["ar"], inspect(query)
       end
     end
 
     test "a search narrows the list by code", %{conn: conn} do
       view = to_settings(conn)
 
-      for query <- ["fa", " FA "] do
+      for query <- ["ar", " AR "] do
         search_languages(view, query)
 
-        assert language_options(view) == ["fa"], inspect(query)
+        assert language_options(view) == ["ar"], inspect(query)
       end
     end
 
@@ -1290,33 +1290,33 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       search_languages(view, "")
 
       refute has_element?(view, "#install-language-none")
-      assert has_element?(view, "#install-language-option-fa")
+      assert has_element?(view, "#install-language-option-ar")
     end
 
     test "a language chosen from the list is added and the search is cleared", %{conn: conn} do
       view = to_settings(conn)
 
       search_languages(view, "pers")
-      view |> element("#install-language-option-fa") |> render_click()
+      view |> element("#install-language-option-ar") |> render_click()
 
       assert has_element?(view, "#install-language-list li:first-child#install-language-en")
-      assert has_element?(view, "#install-language-list li:nth-child(2)#install-language-fa")
-      assert has_element?(view, "#install-language-remove-fa")
-      assert has_element?(view, "#install-language-primary-fa")
+      assert has_element?(view, "#install-language-list li:nth-child(2)#install-language-ar")
+      assert has_element?(view, "#install-language-remove-ar")
+      assert has_element?(view, "#install-language-primary-ar")
       assert has_element?(view, "#install-language-search[value='']")
 
       assert language_options(view) ==
                MishkaCmsCore.Localized.sort_by(
-                 Languages.known() -- ["en", "fa"],
+                 Languages.known() -- ["en", "ar"],
                  &Languages.name/1
                )
 
       refute has_element?(view, "#install-language-error")
 
-      view |> element("#install-language-remove-fa") |> render_click()
+      view |> element("#install-language-remove-ar") |> render_click()
 
-      refute has_element?(view, "#install-language-fa")
-      assert has_element?(view, "#install-language-option-fa")
+      refute has_element?(view, "#install-language-ar")
+      assert has_element?(view, "#install-language-option-ar")
     end
 
     test "Enter adds the only match and does nothing else, never the install", %{conn: conn} do
@@ -1331,7 +1331,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
 
       view |> form("#install-language-search-form", language_query: "pers") |> render_submit()
 
-      assert has_element?(view, "#install-language-list li:nth-child(2)#install-language-fa")
+      assert has_element?(view, "#install-language-list li:nth-child(2)#install-language-ar")
       assert has_element?(view, "#install-language-search[value='']")
       refute has_element?(view, "#install-progress")
       refute Install.installed?()
@@ -1342,20 +1342,20 @@ defmodule MishkaCmsWeb.InstallLiveTest do
     } do
       view = to_settings(conn)
 
-      view |> element("#install-language-option-fa") |> render_click()
-      view |> element("#install-language-primary-fa") |> render_click()
+      view |> element("#install-language-option-ar") |> render_click()
+      view |> element("#install-language-primary-ar") |> render_click()
 
-      assert has_element?(view, "#install-language-list li:first-child#install-language-fa")
-      assert has_element?(view, "#install-language-fa.is-primary")
-      refute has_element?(view, "#install-language-remove-fa")
-      refute has_element?(view, "#install-language-primary-fa")
+      assert has_element?(view, "#install-language-list li:first-child#install-language-ar")
+      assert has_element?(view, "#install-language-ar.is-primary")
+      refute has_element?(view, "#install-language-remove-ar")
+      refute has_element?(view, "#install-language-primary-ar")
       assert has_element?(view, "#install-language-list li:nth-child(2)#install-language-en")
       refute has_element?(view, "#install-language-en.is-primary")
       assert has_element?(view, "#install-language-primary-en")
 
       view |> element("#install-language-remove-en") |> render_click()
 
-      assert has_element?(view, "#install-language-list li:first-child#install-language-fa")
+      assert has_element?(view, "#install-language-list li:first-child#install-language-ar")
       refute has_element?(view, "#install-language-en")
       refute has_element?(view, "#install-language-list li:nth-child(2)")
       assert has_element?(view, "#install-language-option-en")
@@ -1366,16 +1366,16 @@ defmodule MishkaCmsWeb.InstallLiveTest do
     } do
       view = to_settings(conn)
 
-      view |> element("#install-language-option-fa") |> render_click()
-      view |> element("#install-language-primary-fa") |> render_click()
+      view |> element("#install-language-option-ar") |> render_click()
+      view |> element("#install-language-primary-ar") |> render_click()
 
-      render_click(view, "remove_language", %{"code" => "fa"})
+      render_click(view, "remove_language", %{"code" => "ar"})
 
-      for code <- ["de", "xx", "", "FA"] do
+      for code <- ["de", "xx", "", "AR"] do
         render_click(view, "make_primary", %{"code" => code})
       end
 
-      assert has_element?(view, "#install-language-list li:first-child#install-language-fa")
+      assert has_element?(view, "#install-language-list li:first-child#install-language-ar")
       assert has_element?(view, "#install-language-list li:nth-child(2)#install-language-en")
       refute has_element?(view, "#install-language-list li:nth-child(3)")
       refute has_element?(view, "#install-language-de")
@@ -1384,7 +1384,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
     test "a code the list does not offer cannot be added", %{conn: conn} do
       view = to_settings(conn)
 
-      for code <- ["xx", "Persian", "", "en", "FA", " fa"] do
+      for code <- ["xx", "Arabic", "", "en", "AR", " ar"] do
         render_click(view, "add_language", %{"language" => code})
 
         assert has_element?(view, "#install-language-error"), inspect(code)
@@ -1393,7 +1393,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       assert has_element?(view, "#install-language-en")
       refute has_element?(view, "#install-language-list li:nth-child(2)")
 
-      view |> element("#install-language-option-fa") |> render_click()
+      view |> element("#install-language-option-ar") |> render_click()
 
       refute has_element?(view, "#install-language-error")
     end
@@ -1403,20 +1403,20 @@ defmodule MishkaCmsWeb.InstallLiveTest do
     } do
       view = to_settings(conn)
 
-      view |> element("#install-language-option-fa") |> render_click()
-      view |> element("#install-language-primary-fa") |> render_click()
+      view |> element("#install-language-option-ar") |> render_click()
+      view |> element("#install-language-primary-ar") |> render_click()
       view |> element("#settings-back") |> render_click()
       view |> element("#uikit-next") |> render_click()
 
-      assert has_element?(view, "#install-language-list li:first-child#install-language-fa")
+      assert has_element?(view, "#install-language-list li:first-child#install-language-ar")
       assert has_element?(view, "#install-language-list li:nth-child(2)#install-language-en")
     end
 
     test "finishing the install saves them to the new site, the primary first", %{conn: conn} do
       view = to_settings(conn)
 
-      view |> element("#install-language-option-fa") |> render_click()
-      view |> element("#install-language-primary-fa") |> render_click()
+      view |> element("#install-language-option-ar") |> render_click()
+      view |> element("#install-language-primary-ar") |> render_click()
       view |> form("#install-settings-form") |> render_submit()
 
       assert has_element?(view, "#step-mishka_cms_core-languages")
@@ -1424,9 +1424,9 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       assert has_element?(view, "#install-complete")
 
       assert [site] = Site |> Ash.read!(authorize?: false)
-      assert Settings.get_own("site.languages", nil, site.id) == ["fa", "en"]
-      assert Languages.site(site.id) == ["fa", "en"]
-      assert Languages.primary(site.id) == "fa"
+      assert Settings.get_own("site.languages", nil, site.id) == ["ar", "en"]
+      assert Languages.site(site.id) == ["ar", "en"]
+      assert Languages.primary(site.id) == "ar"
     end
   end
 
@@ -1440,16 +1440,16 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       refute has_element?(view, "#install-language-urls-prefix_all input[checked]")
       assert view |> element("#install-language-urls-prefix_others") |> render() =~ "/blog"
 
-      view |> element("#install-language-option-fa") |> render_click()
+      view |> element("#install-language-option-ar") |> render_click()
 
-      assert view |> element("#install-language-urls-prefix_others") |> render() =~ "/fa/blog"
+      assert view |> element("#install-language-urls-prefix_others") |> render() =~ "/ar/blog"
       assert view |> element("#install-language-urls-prefix_all") |> render() =~ "/en/blog"
     end
 
     test "the choice is saved to the new site, with its languages", %{conn: conn} do
       view = to_settings(conn)
 
-      view |> element("#install-language-option-fa") |> render_click()
+      view |> element("#install-language-option-ar") |> render_click()
 
       view
       |> form("#install-language-urls-form", language_urls: "prefix_all")

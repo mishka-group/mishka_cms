@@ -7,7 +7,7 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
   A database page says which language it is in, and where it is in every other one.
 
   Two ways to translate a page reach the same place. A literal path per language (`/about`,
-  `/fa/about`) is one row per edition, sharing a `language_group_id`; one pattern (`/:lang/about`) is
+  `/he/about`) is one row per edition, sharing a `language_group_id`; one pattern (`/:lang/about`) is
   one row whose template branches on the language it was asked for. Either way:
 
     * `<html lang dir>` is the response's language — the captured one on a pattern page — and `rtl`
@@ -70,7 +70,7 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
     on_exit(fn -> :persistent_term.erase(:mishka_installed) end)
     MishkaCmsCore.Settings.put("cms.offline", false)
 
-    {:ok, _} = Settings.put("site.languages", ["en", "fa", "ar"], site_id: site.id)
+    {:ok, _} = Settings.put("site.languages", ["en", "he", "ar"], site_id: site.id)
     on_exit(fn -> SettingsState.delete(site.id, "site.languages") end)
 
     %{site: site, n: System.unique_integer([:positive])}
@@ -80,11 +80,11 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
     setup %{site: site, n: n} do
       master = published!(site, name: "about-#{n}", path: "/about-#{n}")
 
-      fa =
+      he =
         published!(site,
-          name: "about-#{n}-fa",
-          path: "/fa/about-#{n}",
-          language: "fa",
+          name: "about-#{n}-he",
+          path: "/he/about-#{n}",
+          language: "he",
           language_group_id: master.id
         )
 
@@ -96,18 +96,18 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
         active: false
       )
 
-      %{master: master, fa: fa}
+      %{master: master, he: he}
     end
 
-    test "is in its own language, and right to left where that is", %{master: master, fa: fa} do
+    test "is in its own language, and right to left where that is", %{master: master, he: he} do
       assert html_attrs(get_page(master.path)) == {["en"], ["ltr"]}
-      assert html_attrs(get_page(fa.path)) == {["fa"], ["rtl"]}
+      assert html_attrs(get_page(he.path)) == {["he"], ["rtl"]}
     end
 
-    test "links every active edition from each of them", %{master: master, fa: fa} do
-      expected = absolute([{"en", master.path}, {"fa", fa.path}])
+    test "links every active edition from each of them", %{master: master, he: he} do
+      expected = absolute([{"en", master.path}, {"he", he.path}])
 
-      for page <- [master, fa] do
+      for page <- [master, he] do
         doc = LazyHTML.from_document(get_page(page.path))
 
         assert alternates(doc) == expected,
@@ -118,12 +118,12 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
       end
     end
 
-    test "hands a template its language and its editions", %{master: master, fa: fa} do
-      {:ok, view, _html} = live(on_site(), fa.path)
+    test "hands a template its language and its editions", %{master: master, he: he} do
+      {:ok, view, _html} = live(on_site(), he.path)
       doc = LazyHTML.from_fragment(render(view))
 
-      assert texts(doc, ~s([data-role="language"])) == ["fa"]
-      assert editions(doc) == [{"en", master.path}, {"fa", fa.path}]
+      assert texts(doc, ~s([data-role="language"])) == ["he"]
+      assert editions(doc) == [{"en", master.path}, {"he", he.path}]
     end
   end
 
@@ -134,7 +134,7 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
       published!(site, path: "/shop-#{n}/:category/:lang", extra: @every_language)
 
       for {path, language, direction} <- [
-            {"/fa/guide-#{n}", "fa", "rtl"},
+            {"/he/guide-#{n}", "he", "rtl"},
             {"/docs-#{n}/ar/setup", "ar", "rtl"},
             {"/shop-#{n}/books/en", "en", "ltr"}
           ] do
@@ -148,8 +148,8 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
     test "links the same page in each of the site's languages", %{site: site, n: n} do
       published!(site, path: "/docs-#{n}/:lang", extra: @every_language)
 
-      doc = LazyHTML.from_document(get_page("/docs-#{n}/fa"))
-      expected = for language <- ~w(en fa ar), do: {language, "/docs-#{n}/#{language}"}
+      doc = LazyHTML.from_document(get_page("/docs-#{n}/he"))
+      expected = for language <- ~w(en he ar), do: {language, "/docs-#{n}/#{language}"}
 
       assert alternates(doc) == absolute(expected)
       assert x_default(doc) == ["#{base()}/docs-#{n}/en"]
@@ -159,7 +159,7 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
     test "offers no language it would have to invent a slug for", %{site: site, n: n} do
       published!(site, path: "/:lang/blog-#{n}/:slug", extra: @every_language)
 
-      doc = LazyHTML.from_document(get_page("/fa/blog-#{n}/an-article"))
+      doc = LazyHTML.from_document(get_page("/he/blog-#{n}/an-article"))
 
       assert alternates(doc) == []
       assert x_default(doc) == []
@@ -175,16 +175,16 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
       end
 
       # A language written in another form is sent to the site's, never served as a second copy.
-      assert on_site() |> get("/FA/guide-#{n}") |> redirected_to(301) == "/fa/guide-#{n}"
+      assert on_site() |> get("/HE/guide-#{n}") |> redirected_to(301) == "/he/guide-#{n}"
     end
 
     test "leaves the language to the path, whatever the query string says", %{site: site, n: n} do
       published!(site, path: "/:lang/guide-#{n}", extra: @every_language)
 
-      {:ok, view, _html} = live(on_site(), "/fa/guide-#{n}?lang=xyz")
+      {:ok, view, _html} = live(on_site(), "/he/guide-#{n}?lang=xyz")
       doc = LazyHTML.from_fragment(render(view))
 
-      assert texts(doc, ~s([data-role="asked"])) == ["fa"]
+      assert texts(doc, ~s([data-role="asked"])) == ["he"]
     end
 
     test "gives way to a literal edition for its language", %{site: site, n: n} do
@@ -192,9 +192,9 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
         published!(site, name: "guide-#{n}", path: "/:lang/guide-#{n}", extra: @every_language)
 
       published!(site,
-        name: "guide-#{n}-fa",
-        path: "/fa/rahnama-#{n}",
-        language: "fa",
+        name: "guide-#{n}-he",
+        path: "/he/madrich-#{n}",
+        language: "he",
         language_group_id: master.id
       )
 
@@ -203,14 +203,14 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
       assert alternates(doc) ==
                absolute([
                  {"en", "/guide-#{n}"},
-                 {"fa", "/fa/rahnama-#{n}"},
+                 {"he", "/he/madrich-#{n}"},
                  {"ar", "/ar/guide-#{n}"}
                ])
     end
   end
 
   # `/:lang/about` WRITTEN IN ENGLISH ANSWERS `/about` AND NOTHING ELSE — the resolver 404s
-  # `/fa/about` for it — so neither the head nor a language switcher may offer that address.
+  # `/he/about` for it — so neither the head nor a language switcher may offer that address.
   describe "a pattern page written in one language" do
     test "offers no language it does not answer", %{site: site, n: n} do
       published!(site, path: "/:lang/about-#{n}")
@@ -219,22 +219,22 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
 
       assert alternates(doc) == []
       assert editions(doc) == []
-      assert_raise NotFoundError, fn -> live(on_site(), "/fa/about-#{n}") end
+      assert_raise NotFoundError, fn -> live(on_site(), "/he/about-#{n}") end
     end
 
     test "offers its literal translation, and no language it has none in", %{site: site, n: n} do
       master = published!(site, name: "about-#{n}", path: "/:lang/about-#{n}")
 
       published!(site,
-        name: "about-#{n}-fa",
-        path: "/fa/about-#{n}",
-        language: "fa",
+        name: "about-#{n}-he",
+        path: "/he/about-#{n}",
+        language: "he",
         language_group_id: master.id
       )
 
-      expected = [{"en", "/about-#{n}"}, {"fa", "/fa/about-#{n}"}]
+      expected = [{"en", "/about-#{n}"}, {"he", "/he/about-#{n}"}]
 
-      for path <- ["/about-#{n}", "/fa/about-#{n}"] do
+      for path <- ["/about-#{n}", "/he/about-#{n}"] do
         doc = LazyHTML.from_document(get_page(path))
 
         assert alternates(doc) == absolute(expected), "#{path} offered a language nothing answers"
@@ -257,13 +257,13 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
     end
 
     test "the primary language has no prefix by default", %{n: n} do
-      for path <- ["/home-#{n}", "/fa/home-#{n}"] do
+      for path <- ["/home-#{n}", "/he/home-#{n}"] do
         doc = LazyHTML.from_document(get_page(path))
 
         assert alternates(doc) ==
                  absolute([
                    {"en", "/home-#{n}"},
-                   {"fa", "/fa/home-#{n}"},
+                   {"he", "/he/home-#{n}"},
                    {"ar", "/ar/home-#{n}"}
                  ])
 
@@ -271,7 +271,7 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
 
         assert editions(doc) == [
                  {"en", "/home-#{n}"},
-                 {"fa", "/fa/home-#{n}"},
+                 {"he", "/he/home-#{n}"},
                  {"ar", "/ar/home-#{n}"}
                ]
       end
@@ -280,12 +280,12 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
     test "every language is prefixed in prefix_all", %{site: site, n: n} do
       {:ok, _} = Settings.put("site.language_urls", "prefix_all", site_id: site.id)
 
-      doc = LazyHTML.from_document(get_page("/fa/home-#{n}"))
+      doc = LazyHTML.from_document(get_page("/he/home-#{n}"))
 
       assert alternates(doc) ==
                absolute([
                  {"en", "/en/home-#{n}"},
-                 {"fa", "/fa/home-#{n}"},
+                 {"he", "/he/home-#{n}"},
                  {"ar", "/ar/home-#{n}"}
                ])
 
@@ -293,12 +293,12 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
     end
 
     test "x-default follows the site's first language", %{site: site, n: n} do
-      {:ok, _} = Settings.put("site.languages", ["fa", "en", "ar"], site_id: site.id)
+      {:ok, _} = Settings.put("site.languages", ["he", "en", "ar"], site_id: site.id)
 
       doc = LazyHTML.from_document(get_page("/en/home-#{n}"))
 
       assert x_default(doc) == [base() <> "/home-#{n}"]
-      assert {"fa", base() <> "/home-#{n}"} in alternates(doc)
+      assert {"he", base() <> "/home-#{n}"} in alternates(doc)
     end
   end
 
@@ -323,21 +323,21 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
           seo_tags: [
             %{
               tag: "link",
-              attrs: %{"rel" => "alternate", "hreflang" => "fa", "href" => "/custom"}
+              attrs: %{"rel" => "alternate", "hreflang" => "he", "href" => "/custom"}
             }
           ]
         )
 
       published!(site,
-        name: "team-#{n}-fa",
-        path: "/fa/team-#{n}",
-        language: "fa",
+        name: "team-#{n}-he",
+        path: "/he/team-#{n}",
+        language: "he",
         language_group_id: master.id
       )
 
       doc = LazyHTML.from_document(get_page(master.path))
 
-      assert alternates(doc) == [{"en", base() <> master.path}, {"fa", base() <> "/custom"}]
+      assert alternates(doc) == [{"en", base() <> master.path}, {"he", base() <> "/custom"}]
     end
   end
 
@@ -363,11 +363,11 @@ defmodule MishkaCmsWeb.RuntimePageLanguageTest do
 
   describe "the site's language list" do
     test "is English alone when it cannot be read", %{site: site, n: n} do
-      {:ok, _} = Settings.put("site.languages", "en, fa", site_id: site.id)
+      {:ok, _} = Settings.put("site.languages", "en, he", site_id: site.id)
       published!(site, path: "/:lang/notes-#{n}", extra: @every_language)
 
       assert html_attrs(get_page("/notes-#{n}")) == {["en"], ["ltr"]}
-      assert_raise NotFoundError, fn -> live(on_site(), "/fa/notes-#{n}") end
+      assert_raise NotFoundError, fn -> live(on_site(), "/he/notes-#{n}") end
     end
   end
 

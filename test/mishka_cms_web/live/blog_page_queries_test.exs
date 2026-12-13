@@ -103,7 +103,7 @@ defmodule MishkaCmsWeb.BlogPageQueriesTest do
 
     :persistent_term.put(:mishka_installed, true)
     Settings.put("cms.offline", false)
-    {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+    {:ok, _} = Settings.put("site.languages", ["en", "ar"], site_id: site.id)
     {:ok, _} = Settings.put("site.language_urls", "prefix_others", site_id: site.id)
 
     on_exit(fn ->
@@ -268,12 +268,12 @@ defmodule MishkaCmsWeb.BlogPageQueriesTest do
       status: :active,
       name: "Akhbar",
       slug: "akhbar",
-      language: "fa",
+      language: "ar",
       language_group_id: category.language_group_id || category.id
     )
 
     post = post!(site, "First", "en", featured: true)
-    post!(site, "Avval", "fa", language_group_id: post.language_group_id || post.id)
+    post!(site, "Avval", "ar", language_group_id: post.language_group_id || post.id)
     second = post!(site, "Second", "en", featured: true)
     others = for title <- ~w(Third Fourth Fifth), do: post!(site, title, "en", [])
 
@@ -290,7 +290,7 @@ defmodule MishkaCmsWeb.BlogPageQueriesTest do
     [
       name: "iksir",
       slug: "iksir",
-      language: "fa",
+      language: "ar",
       language_group_id: tag.language_group_id || tag.id
     ]
     |> tag(site.id)

@@ -15,7 +15,7 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
 
   What it proves:
 
-    * a page published at `/:lang/…` renders its translation under `/fa/…` and the key under `/en/…`;
+    * a page published at `/:lang/…` renders its translation under `/ar/…` and the key under `/en/…`;
     * a translation written after a page was served reaches it with no recompile, and one emptied
       again shows the key;
     * a component the page draws and the layout around it answer in the same language;
@@ -41,8 +41,8 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
   require Ash.Query
 
   # The zero-width non-joiners are written as escapes so the assertion cannot pass on a copy that
-  # lost them: `دسته‌بندی‌ها` without them is the same letters, joined, and a different word.
-  @categories_fa "دسته\u200cبندی\u200cها"
+  # lost them: `الفئات‌والوسوم‌معًا` without them is the same letters, joined, and a different word.
+  @categories_ar "الفئات\u200cوالوسوم\u200cمعًا"
 
   @template ~S"""
   <div>
@@ -56,7 +56,7 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
     site = create_site!(name: "localhost", host: "localhost", active: true, master: true)
     SiteState.save(site_entry(site))
 
-    put_setting!("site.languages", ["en", "fa"], site.id)
+    put_setting!("site.languages", ["en", "ar"], site.id)
     # The addresses below name every language, English included.
     put_setting!("site.language_urls", "prefix_all", site.id)
     put_setting!("cms.offline", false, nil)
@@ -75,14 +75,14 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
   end
 
   describe "a page whose template asks t/1 for a word" do
-    test "renders its translation under /fa and the key itself under /en", %{
+    test "renders its translation under /ar and the key itself under /en", %{
       site: site,
       slug: slug
     } do
       published!(site, slug)
-      translate!(site.id, "Categories", "fa", @categories_fa)
+      translate!(site.id, "Categories", "ar", @categories_ar)
 
-      assert text(served("/fa/#{slug}"), "heading") == @categories_fa
+      assert text(served("/ar/#{slug}"), "heading") == @categories_ar
       assert text(served("/en/#{slug}"), "heading") == "Categories"
     end
 
@@ -94,31 +94,31 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
     } do
       published!(site, slug)
 
-      assert text(served("/fa/#{slug}"), "heading") == "Categories"
+      assert text(served("/ar/#{slug}"), "heading") == "Categories"
 
-      translate!(site.id, "Categories", "fa", @categories_fa)
+      translate!(site.id, "Categories", "ar", @categories_ar)
 
-      assert text(served("/fa/#{slug}"), "heading") == @categories_fa
+      assert text(served("/ar/#{slug}"), "heading") == @categories_ar
     end
 
     # Clearing a value in the admin means "show the key again". A cache entry left behind by the
     # write before it would keep rendering the old word.
     test "shows the key again once its translation is emptied", %{site: site, slug: slug} do
       published!(site, slug)
-      translate!(site.id, "Categories", "fa", @categories_fa)
-      assert text(served("/fa/#{slug}"), "heading") == @categories_fa
+      translate!(site.id, "Categories", "ar", @categories_ar)
+      assert text(served("/ar/#{slug}"), "heading") == @categories_ar
 
-      translate!(site.id, "Categories", "fa", nil)
+      translate!(site.id, "Categories", "ar", nil)
 
-      assert text(served("/fa/#{slug}"), "heading") == "Categories"
+      assert text(served("/ar/#{slug}"), "heading") == "Categories"
     end
 
     test "fills its placeholders after translating", %{site: site, slug: slug} do
       published!(site, slug)
-      translate!(site.id, "Read %{count} posts", "fa", "خواندن %{count} نوشته")
+      translate!(site.id, "Read %{count} posts", "ar", "قراءة %{count} مقالات")
 
       # The value sits in bidi isolates, so a left-to-right number cannot reorder the words.
-      assert text(served("/fa/#{slug}"), "count") == "خواندن \u20683\u2069 نوشته"
+      assert text(served("/ar/#{slug}"), "count") == "قراءة \u20683\u2069 مقالات"
       assert text(served("/en/#{slug}"), "count") == "Read 3 posts"
     end
 
@@ -128,9 +128,9 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
       markup = ~s|<img src="x" onerror="alert(1)" data-role="injected">|
 
       published!(site, slug)
-      translate!(site.id, "Categories", "fa", markup)
+      translate!(site.id, "Categories", "ar", markup)
 
-      page = served("/fa/#{slug}")
+      page = served("/ar/#{slug}")
 
       assert text(page, "heading") == markup
       assert LazyHTML.query(page, ~s([data-role="injected"])) |> Enum.empty?()
@@ -141,11 +141,11 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
     # the page back into the key.
     test "answers in the same words once its socket connects", %{site: site, slug: slug} do
       published!(site, slug)
-      translate!(site.id, "Categories", "fa", @categories_fa)
+      translate!(site.id, "Categories", "ar", @categories_ar)
 
-      {:ok, view, _html} = live(on_site(), "/fa/#{slug}")
+      {:ok, view, _html} = live(on_site(), "/ar/#{slug}")
 
-      assert view |> render() |> LazyHTML.from_fragment() |> text("heading") == @categories_fa
+      assert view |> render() |> LazyHTML.from_fragment() |> text("heading") == @categories_ar
     end
   end
 
@@ -165,9 +165,9 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
           ~s(<div><.component component_name="#{component.name}" site="#{site.name}" /></div>)
       )
 
-      translate!(site.id, "Tags", "fa", "برچسب‌ها")
+      translate!(site.id, "Tags", "ar", "الوسوم")
 
-      assert text(served("/fa/#{slug}"), "component") == "برچسب‌ها"
+      assert text(served("/ar/#{slug}"), "component") == "الوسوم"
       assert text(served("/en/#{slug}"), "component") == "Tags"
     end
 
@@ -182,11 +182,11 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
       :ok = WebRunTimeMetaDataState.save(route(layout, site, "Layout"))
 
       published!(site, slug, layout_id: layout.id)
-      translate!(site.id, "Menu", "fa", "فهرست")
+      translate!(site.id, "Menu", "ar", "قائمة")
 
-      page = served("/fa/#{slug}")
+      page = served("/ar/#{slug}")
 
-      assert text(page, "menu") == "فهرست"
+      assert text(page, "menu") == "قائمة"
       assert text(served("/en/#{slug}"), "menu") == "Menu"
       assert text(page, "heading") == "Categories"
     end
@@ -200,7 +200,7 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
       site: site,
       slug: slug
     } do
-      put_setting!("site.languages", ["en", "fa"], nil)
+      put_setting!("site.languages", ["en", "ar"], nil)
 
       create_component!(
         name: "global-shelf-#{System.unique_integer([:positive])}",
@@ -209,16 +209,16 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
 
       published!(site, slug)
 
-      translate!(nil, "Categories", "fa", "رده‌ها")
-      assert text(served("/fa/#{slug}"), "heading") == "رده‌ها"
+      translate!(nil, "Categories", "ar", "الأقسام")
+      assert text(served("/ar/#{slug}"), "heading") == "الأقسام"
 
-      translate!(site.id, "Categories", "fa", @categories_fa)
-      assert text(served("/fa/#{slug}"), "heading") == @categories_fa
+      translate!(site.id, "Categories", "ar", @categories_ar)
+      assert text(served("/ar/#{slug}"), "heading") == @categories_ar
     end
 
     # The first site is requested FIRST on purpose. An HTTP render runs in the calling process, and
     # the site `t/1` reads is kept in the process — so a request that failed to name its own would
-    # inherit the one before it and show that site's Persian.
+    # inherit the one before it and show that site's Arabic.
     test "another site at the same address does not see the first site's", %{
       site: site,
       slug: slug
@@ -227,10 +227,10 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
 
       published!(site, slug)
       published!(other, slug)
-      translate!(site.id, "Categories", "fa", @categories_fa)
+      translate!(site.id, "Categories", "ar", @categories_ar)
 
-      assert text(served("/fa/#{slug}"), "heading") == @categories_fa
-      assert text(served("/fa/#{slug}", other.host), "heading") == "Categories"
+      assert text(served("/ar/#{slug}"), "heading") == @categories_ar
+      assert text(served("/ar/#{slug}", other.host), "heading") == "Categories"
     end
 
     # A master who leaves the form's site empty is writing for every site, and a key no global
@@ -239,12 +239,12 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
       site: site,
       slug: slug
     } do
-      put_setting!("site.languages", ["en", "fa"], nil)
+      put_setting!("site.languages", ["en", "ar"], nil)
       published!(site, slug)
 
-      written!(nil, "Categories", "fa", "رده‌ها")
+      written!(nil, "Categories", "ar", "الأقسام")
 
-      assert text(served("/fa/#{slug}"), "heading") == "رده‌ها"
+      assert text(served("/ar/#{slug}"), "heading") == "الأقسام"
     end
   end
 
@@ -258,15 +258,15 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
           site_id: site.id,
           name: "shelf-#{System.unique_integer([:positive])}",
           path: "/#{slug}",
-          language: "fa",
+          language: "ar",
           template: @template
         )
 
-      translate!(site.id, "Categories", "fa", @categories_fa)
+      translate!(site.id, "Categories", "ar", @categories_ar)
 
       {:ok, _view, html} = live(on_site(), "/_preview/page/#{page.preview_token}")
 
-      assert html |> LazyHTML.from_document() |> text("heading") == @categories_fa
+      assert html |> LazyHTML.from_document() |> text("heading") == @categories_ar
     end
   end
 
@@ -282,11 +282,11 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
         template: ~S|<div><span data-role="computed">{t(@page.title)}</span></div>|
       )
 
-      assert text(served("/fa/#{slug}"), "computed") == "Shelf"
+      assert text(served("/ar/#{slug}"), "computed") == "Shelf"
 
-      written!(site.id, "Shelf", "fa", "قفسه")
+      written!(site.id, "Shelf", "ar", "رف")
 
-      assert text(served("/fa/#{slug}"), "computed") == "قفسه"
+      assert text(served("/ar/#{slug}"), "computed") == "رف"
     end
   end
 
@@ -396,7 +396,7 @@ defmodule MishkaCmsWeb.TranslationRenderTest do
     site = create_site!(name: "other-#{n}", host: "other-#{n}.localhost", active: true)
 
     SiteState.save(site_entry(site))
-    put_setting!("site.languages", ["en", "fa"], site.id)
+    put_setting!("site.languages", ["en", "ar"], site.id)
 
     on_exit(fn ->
       WebRunTimeMetaDataState.delete_by_site(site.name)

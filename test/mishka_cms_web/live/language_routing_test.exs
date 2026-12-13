@@ -43,7 +43,7 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
       master: site.master
     })
 
-    Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+    Settings.put("site.languages", ["en", "ar"], site_id: site.id)
     Settings.put("site.language_urls", "prefix_others", site_id: site.id)
     :persistent_term.put(:mishka_installed, true)
     Settings.put("cms.offline", false)
@@ -128,28 +128,28 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
     end
 
     test "keeps the reader's language, the first one unprefixed", %{site: _site} do
-      assert on_site() |> get("/fa/auth/sign-out") |> sign_in_page() == "/fa/auth"
+      assert on_site() |> get("/ar/auth/sign-out") |> sign_in_page() == "/ar/auth"
       assert on_site() |> get("/auth/sign-out") |> redirected_to() == "/auth"
     end
 
     test "names every language when the site prefixes them all", %{site: site} do
       prefix_all!(site)
 
-      assert on_site() |> get("/fa/auth/sign-out") |> sign_in_page() == "/fa/auth"
+      assert on_site() |> get("/ar/auth/sign-out") |> sign_in_page() == "/ar/auth"
       assert on_site() |> get("/en/auth/sign-out") |> sign_in_page() == "/en/auth"
     end
 
     test "from a live navigation, in the language of the page navigated to", %{site: _site} do
-      {:ok, view, _html} = live(on_site(), "/fa/pricing")
+      {:ok, view, _html} = live(on_site(), "/ar/pricing")
 
-      assert {:error, {:redirect, %{to: "/fa/auth"}}} =
-               live_redirect(view, to: "/fa/auth/sign-out")
+      assert {:error, {:redirect, %{to: "/ar/auth"}}} =
+               live_redirect(view, to: "/ar/auth/sign-out")
     end
 
     @tag :capture_log
     test "is not what a page that needs a member does: a visitor who is not signed in gets the 404",
          %{site: _site} do
-      for path <- ["/members", "/fa/members"] do
+      for path <- ["/members", "/ar/members"] do
         assert_error_sent(404, fn -> get(on_site(), path) end)
       end
     end
@@ -160,14 +160,14 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
          %{site: site} do
       prefix_all!(site)
 
-      reading = on_site() |> get("/fa/pricing")
-      assert Plug.Conn.get_session(reading, Languages.session()) == "fa"
+      reading = on_site() |> get("/ar/pricing")
+      assert Plug.Conn.get_session(reading, Languages.session()) == "ar"
 
       dashboard = reading |> next() |> get("/admin/dashboard")
-      assert redirected_to(dashboard) == "/fa/auth"
-      assert Plug.Conn.get_session(dashboard, Languages.session()) == "fa"
+      assert redirected_to(dashboard) == "/ar/auth"
+      assert Plug.Conn.get_session(dashboard, Languages.session()) == "ar"
 
-      assert dashboard |> next() |> get("/blog") |> redirected_to(302) == "/fa/blog"
+      assert dashboard |> next() |> get("/blog") |> redirected_to(302) == "/ar/blog"
     end
   end
 
@@ -195,10 +195,10 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
     test "an address that names another language is served in it", %{site: site} do
       published!(site, "/:lang/blog")
 
-      conn = on_site() |> get("/fa/blog")
+      conn = on_site() |> get("/ar/blog")
 
       assert html_response(conn, 200) =~ "served-by-the-cms"
-      assert html_lang(conn) == "fa"
+      assert html_lang(conn) == "ar"
     end
 
     test "the primary language's own prefix is sent away for good, query kept", %{site: site} do
@@ -230,7 +230,7 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
       assert has_element?(view, ~s([data-role="served-by-the-cms"]))
     end
 
-    # The owner's decision: a visitor who chose Persian and asks for an address with no language is
+    # The owner's decision: a visitor who chose Arabic and asks for an address with no language is
     # given the address they asked for.
     test "a remembered language never redirects", %{site: site} do
       published!(site, "/:lang/blog")
@@ -239,7 +239,7 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
       for path <- ["/", "/blog"] do
         conn =
           on_site()
-          |> Plug.Test.init_test_session(%{Languages.session() => "fa"})
+          |> Plug.Test.init_test_session(%{Languages.session() => "ar"})
           |> get(path)
 
         assert html_response(conn, 200) =~ "served-by-the-cms", "#{path} was redirected"
@@ -251,17 +251,17 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
       published!(site, "/:lang", "en")
 
       assert on_site() |> get("/") |> html_response(200) =~ "served-by-the-cms"
-      assert_error_sent(404, fn -> on_site() |> get("/fa") end)
+      assert_error_sent(404, fn -> on_site() |> get("/ar") end)
     end
 
     test "a live navigation to the primary language's prefix lands without it", %{site: site} do
       published!(site, "/:lang/pricing")
       published!(site, "/:lang/blog")
 
-      {:ok, view, _html} = live(on_site(), "/fa/pricing")
+      {:ok, view, _html} = live(on_site(), "/ar/pricing")
       assert {:error, {:live_redirect, %{to: "/blog"}}} = live_redirect(view, to: "/en/blog")
 
-      {:ok, view, _html} = live(on_site(), "/fa/pricing")
+      {:ok, view, _html} = live(on_site(), "/ar/pricing")
       assert {:ok, _view, _html} = live_redirect(view, to: "/blog")
     end
 
@@ -316,22 +316,22 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
 
     test "and is remembered, so the next unprefixed address follows it", %{site: site} do
       published!(site, "/:lang/blog")
-      published!(site, "/fa/pricing")
+      published!(site, "/ar/pricing")
 
-      remembered = on_site() |> get("/fa/pricing") |> Plug.Conn.get_session(Languages.session())
+      remembered = on_site() |> get("/ar/pricing") |> Plug.Conn.get_session(Languages.session())
 
-      assert remembered == "fa"
+      assert remembered == "ar"
 
       conn =
         on_site()
-        |> Plug.Test.init_test_session(%{Languages.session() => "fa"})
+        |> Plug.Test.init_test_session(%{Languages.session() => "ar"})
         |> get("/blog")
 
-      assert redirected_to(conn, 302) == "/fa/blog"
+      assert redirected_to(conn, 302) == "/ar/blog"
     end
 
-    # A visitor who once chose Persian and then asks for the root is not asking for Persian. Sending
-    # them to a Persian home nobody wrote is a 404 that a visitor with no session at all does not get.
+    # A visitor who once chose Arabic and then asks for the root is not asking for Arabic. Sending
+    # them to a Arabic home nobody wrote is a 404 that a visitor with no session at all does not get.
     test "a remembered language the page was not written in falls back to the site's first", %{
       site: site
     } do
@@ -339,15 +339,15 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
 
       conn =
         on_site()
-        |> Plug.Test.init_test_session(%{Languages.session() => "fa"})
+        |> Plug.Test.init_test_session(%{Languages.session() => "ar"})
         |> get("/")
 
       assert redirected_to(conn, 302) == "/en"
 
       assert_error_sent(404, fn ->
         on_site()
-        |> Plug.Test.init_test_session(%{Languages.session() => "fa"})
-        |> get("/fa")
+        |> Plug.Test.init_test_session(%{Languages.session() => "ar"})
+        |> get("/ar")
       end)
     end
 
@@ -360,9 +360,9 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
       published!(site, "/:lang/pricing")
       published!(site, "/:lang/blog")
 
-      {:ok, view, _html} = live(on_site(), "/fa/pricing")
+      {:ok, view, _html} = live(on_site(), "/ar/pricing")
 
-      assert {:error, {:live_redirect, %{to: "/fa/blog"}}} = live_redirect(view, to: "/blog")
+      assert {:error, {:live_redirect, %{to: "/ar/blog"}}} = live_redirect(view, to: "/blog")
     end
 
     # `q[a]=b` and `tags[]=x` arrive as a map and a list, which `URI.encode_query/1` cannot write
@@ -371,12 +371,12 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
       published!(site, "/:lang/pricing")
       published!(site, "/:lang/blog")
 
-      {:ok, view, _html} = live(on_site(), "/fa/pricing")
+      {:ok, view, _html} = live(on_site(), "/ar/pricing")
 
       assert {:error, {:live_redirect, %{to: to}}} =
                live_redirect(view, to: "/blog?page=2&q[a]=b&tags[]=x&tags[]=y")
 
-      assert ["/fa/blog", query] = String.split(to, "?")
+      assert ["/ar/blog", query] = String.split(to, "?")
 
       assert Plug.Conn.Query.decode(query) ==
                %{"page" => "2", "q" => %{"a" => "b"}, "tags" => ["x", "y"]}
@@ -404,7 +404,7 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
       assert on_site() |> get("/auth/password-reset/tok?master_user=false") |> redirected_to(302) ==
                "/en/auth/password-reset/tok?master_user=false"
 
-      {:ok, view, _html} = live(on_site(), "/fa/auth")
+      {:ok, view, _html} = live(on_site(), "/ar/auth")
 
       assert has_element?(view, ~s([data-role="served-by-the-cms"]))
     end
@@ -412,20 +412,20 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
 
   describe "<html lang>" do
     test "is a database page's language, the admin's on an admin page, and English otherwise" do
-      assert RuntimeLive.html_lang(%{runtime_page: true, page: %{language: "fa"}}) == "fa"
+      assert RuntimeLive.html_lang(%{runtime_page: true, page: %{language: "ar"}}) == "ar"
       assert RuntimeLive.html_lang(%{admin_language: "de"}) == "de"
       assert RuntimeLive.html_lang(%{}) == "en"
     end
 
     test "has a direction on a database page and an admin page, and none otherwise" do
-      assert RuntimeLive.html_dir(%{runtime_page: true, page: %{language: "fa"}}) == "rtl"
-      assert RuntimeLive.html_dir(%{admin_css: true, admin_language: "fa"}) == "rtl"
+      assert RuntimeLive.html_dir(%{runtime_page: true, page: %{language: "ar"}}) == "rtl"
+      assert RuntimeLive.html_dir(%{admin_css: true, admin_language: "ar"}) == "rtl"
       assert RuntimeLive.html_dir(%{admin_css: true, admin_language: "en"}) == "ltr"
 
-      assert RuntimeLive.html_dir(%{admin_css: true, live_tailwind: true, admin_language: "fa"}) ==
+      assert RuntimeLive.html_dir(%{admin_css: true, live_tailwind: true, admin_language: "ar"}) ==
                nil
 
-      assert RuntimeLive.html_dir(%{admin_language: "fa"}) == nil
+      assert RuntimeLive.html_dir(%{admin_language: "ar"}) == nil
       assert RuntimeLive.html_dir(%{}) == nil
     end
   end

@@ -78,7 +78,7 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
 
     :persistent_term.put(:mishka_installed, true)
     Settings.put("cms.offline", false)
-    {:ok, _} = Settings.put("site.languages", ["en", "fa"], site_id: site.id)
+    {:ok, _} = Settings.put("site.languages", ["en", "ar"], site_id: site.id)
     {:ok, _} = Settings.put("site.language_urls", url_mode, site_id: site.id)
 
     on_exit(fn ->
@@ -302,14 +302,14 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
       # leaving that link outside the guard.
       english = publish!(site, "Post en")
 
-      persian =
-        publish!(site, "Post fa",
-          language: "fa",
+      arabic =
+        publish!(site, "Post ar",
+          language: "ar",
           language_group_id: english.language_group_id
         )
 
       published =
-        for {language, post} <- %{"en" => english, "fa" => persian}, into: %{} do
+        for {language, post} <- %{"en" => english, "ar" => arabic}, into: %{} do
           category =
             create_collection!(
               site_id: site.id,
@@ -359,8 +359,8 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
       # capture either, so without this the one link built under another language is asserted by
       # nothing above it.
       for {url, translated} <- [
-            {english(url_mode, "/blog/#{english.slug}"), "/fa/blog/#{persian.slug}"},
-            {"/fa/blog/#{persian.slug}", english(url_mode, "/blog/#{english.slug}")}
+            {english(url_mode, "/blog/#{english.slug}"), "/ar/blog/#{arabic.slug}"},
+            {"/ar/blog/#{arabic.slug}", english(url_mode, "/blog/#{english.slug}")}
           ] do
         assert {:ok, view, _html} = live(conn, url)
 
@@ -381,7 +381,7 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
     } do
       provision!(site)
 
-      for language <- ~w(en fa) do
+      for language <- ~w(en ar) do
         assert {:ok, _view, _html} = live(conn, language_path(url_mode, language, "/blog"))
       end
 
@@ -422,7 +422,7 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
 
       {:ok, _view, html} = live(conn, english(url_mode, "/blog"))
 
-      assert [{"en", english(url_mode, "/blog")}, {"fa", "/fa/blog"}] == offered(html)
+      assert [{"en", english(url_mode, "/blog")}, {"ar", "/ar/blog"}] == offered(html)
     end
 
     # A PAGER ON A PATTERN PAGE MUST NOT WRITE THE PATTERN. `@page.path` is `/:lang/blog`, so a page
@@ -513,15 +513,15 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
 
     # ONE ARTICLE, ONE URL. `/:lang/blog/:slug` is one row answering every language the site
     # publishes in, and a slug belongs to one edition — so without the page telling the component
-    # which language it is being read in, the English article also answers at /fa/blog/<its slug>,
-    # inside the Persian shell this page draws around it: `<html lang="fa" dir="rtl">`, a Persian
-    # bar, Persian marked current in the header's switcher. Nothing about that URL is true.
+    # which language it is being read in, the English article also answers at /ar/blog/<its slug>,
+    # inside the Arabic shell this page draws around it: `<html lang="ar" dir="rtl">`, a Arabic
+    # bar, Arabic marked current in the header's switcher. Nothing about that URL is true.
     test "is not the place an edition in another language answers", %{site: site, conn: conn} do
       english = publish!(site, "English post")
       provision!(site)
 
       assert_raise MishkaCmsCore.ErrorsExceptions.NotFoundError, fn ->
-        live(conn, "/fa/blog/#{english.slug}")
+        live(conn, "/ar/blog/#{english.slug}")
       end
     end
 
@@ -529,7 +529,7 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
     # comments block resolve the one `:slug` capture, and a page that told only the first of them
     # which language it is being read in published the English article's comments beneath the
     # message saying that article is not here — with a box, for a signed-in reader, that writes onto
-    # the English post from a Persian URL.
+    # the English post from a Arabic URL.
     test "and neither is it where that edition's comments are published", %{
       url_mode: url_mode,
       site: site,
@@ -544,10 +544,10 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
       provision!(site)
 
       # NOTHING IS PUBLISHED UNDER THAT URL BECAUSE THE URL IS NOT THERE. The question this test
-      # asks — whether the English article's conversation answers beneath a Persian address — is
+      # asks — whether the English article's conversation answers beneath a Arabic address — is
       # answered more completely by the address not answering at all.
       assert_raise MishkaCmsCore.ErrorsExceptions.NotFoundError, fn ->
-        live(conn, "/fa/blog/#{english.slug}")
+        live(conn, "/ar/blog/#{english.slug}")
       end
 
       {:ok, english_url, _html} = live(conn, english(url_mode, "/blog/#{english.slug}"))
@@ -559,7 +559,7 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
 
     # AND THE LINK THAT TAKES A READER THERE POINTS AT THE RIGHT ONE. A base with the page's own
     # language written into it offers every other edition under the language the reader is leaving —
-    # /en/blog/<fa slug>, an hreflang="fa" on a path under English, answered by the English page,
+    # /en/blog/<ar slug>, an hreflang="ar" on a path under English, answered by the English page,
     # which does not have that post.
     test "offers each translation at the URL that answers it", %{
       url_mode: url_mode,
@@ -568,9 +568,9 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
     } do
       english = publish!(site, "English post")
 
-      persian =
-        publish!(site, "نوشته فارسی",
-          language: "fa",
+      arabic =
+        publish!(site, "مقالة عربية",
+          language: "ar",
           language_group_id: english.language_group_id
         )
 
@@ -580,28 +580,28 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
       provision!(site)
 
       english_url = english(url_mode, "/blog/#{english.slug}")
-      persian_url = "/fa/blog/#{persian.slug}"
+      arabic_url = "/ar/blog/#{arabic.slug}"
 
       {:ok, view, html} = live(conn, english_url)
 
-      assert [{"en", english_url}, {"fa", persian_url}] == offered(render_async(view, @async))
+      assert [{"en", english_url}, {"ar", arabic_url}] == offered(render_async(view, @async))
 
       # THE HEAD NAMES THE SAME TWO, each at the absolute address of its own edition.
-      assert [{"en", english_href}, {"fa", persian_href}] = head_languages(html)
+      assert [{"en", english_href}, {"ar", arabic_href}] = head_languages(html)
       assert String.ends_with?(english_href, english_url)
-      assert String.ends_with?(persian_href, persian_url)
+      assert String.ends_with?(arabic_href, arabic_url)
 
-      {:ok, translated, _html} = live(conn, persian_url)
+      {:ok, translated, _html} = live(conn, arabic_url)
 
       assert texts(render_async(translated, @async), ~s([data-role="blog-detail-title"])) == [
-               "نوشته فارسی"
+               "مقالة عربية"
              ]
 
       # A POST WITH NO EDITION BESIDE IT offers no other language, so the header draws no switcher.
       {:ok, alone, _html} = live(conn, english(url_mode, "/blog/#{lonely.slug}"))
 
       assert offered(render_async(alone, @async)) == [],
-             "a post with no Persian edition was offered in Persian"
+             "a post with no Arabic edition was offered in Arabic"
     end
   end
 
@@ -718,26 +718,26 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
   # come out the same on both kinds of page.
   describe "the sidebar snippet on a page of the author's own" do
     setup %{site: site} do
-      persian = publish!(site, "نوشته فارسی", language: "fa")
+      arabic = publish!(site, "مقالة عربية", language: "ar")
 
       category =
         create_collection!(
           site_id: site.id,
           status: :active,
-          name: "دسته",
+          name: "فئة",
           slug: "daste",
-          language: "fa"
+          language: "ar"
         )
 
-      [post_id: persian.id, collection_id: category.id] |> post_collection() |> generate()
+      [post_id: arabic.id, collection_id: category.id] |> post_collection() |> generate()
 
-      %{persian: persian}
+      %{arabic: arabic}
     end
 
     test "is read in that page's own language, whatever the query string says", %{
       site: site,
       conn: conn,
-      persian: persian
+      arabic: arabic
     } do
       provision!(site)
 
@@ -746,7 +746,7 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
         name: "Blog desk",
         path: "/blog-desk",
         section: "blog",
-        language: "fa",
+        language: "ar",
         template: snippet_source(site),
         active: true
       )
@@ -759,7 +759,7 @@ defmodule MishkaCmsWeb.BlogProvisionPagesTest do
 
         assert captures_left(html) == [], "#{url} drew a URL the runtime never filled in"
 
-        assert "/fa/blog/#{persian.slug}" in component_links(html),
+        assert "/ar/blog/#{arabic.slug}" in component_links(html),
                "#{url} did not link the post in its own page's language"
       end
     end
