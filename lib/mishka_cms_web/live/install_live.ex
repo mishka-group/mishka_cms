@@ -3149,7 +3149,7 @@ defmodule MishkaCmsWeb.InstallLive do
 
   # ONLY A CODE THE LIST OFFERS, so an event naming anything else stores nothing.
   defp add_language(socket, code) do
-    if code in addable_languages(socket.assigns.languages) do
+    if addable?(code, socket.assigns.languages) do
       assign(socket,
         languages: socket.assigns.languages ++ [code],
         language_error: nil,
@@ -3203,12 +3203,17 @@ defmodule MishkaCmsWeb.InstallLive do
     ]
   end
 
+  # In the reader's alphabet (`Localized.sort_by/3`), so a name with an accent or in another script
+  # sits where the reader looks for it.
   defp addable_languages(chosen) do
     Languages.known()
     |> Enum.reject(&(&1 in chosen))
     |> Enum.filter(&Languages.valid?([&1]))
-    |> Enum.sort_by(&Languages.name/1)
+    |> MishkaCmsCore.Localized.sort_by(&Languages.name/1)
   end
+
+  defp addable?(code, chosen),
+    do: code not in chosen and code in Languages.known() and Languages.valid?([code])
 
   # The addable codes whose name or code holds the query, trimmed and in any case; every one of them
   # for a blank query.

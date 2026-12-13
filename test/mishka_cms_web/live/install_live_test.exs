@@ -1254,7 +1254,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       assert has_element?(view, "#install-language-option-fa[role=option][type=button]")
 
       assert language_options(view) ==
-               Enum.sort_by(Languages.known() -- ["en"], &Languages.name/1)
+               MishkaCmsCore.Localized.sort_by(Languages.known() -- ["en"], &Languages.name/1)
 
       refute has_element?(view, "#install-language-none")
     end
@@ -1306,7 +1306,10 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       assert has_element?(view, "#install-language-search[value='']")
 
       assert language_options(view) ==
-               Enum.sort_by(Languages.known() -- ["en", "fa"], &Languages.name/1)
+               MishkaCmsCore.Localized.sort_by(
+                 Languages.known() -- ["en", "fa"],
+                 &Languages.name/1
+               )
 
       refute has_element?(view, "#install-language-error")
 
