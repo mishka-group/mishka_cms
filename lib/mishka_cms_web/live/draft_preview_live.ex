@@ -322,7 +322,7 @@ defmodule MishkaCmsWeb.DraftPreviewLive do
 
   # THE PREVIEW IS THE ONE SCREEN A TRANSLATION IS CHECKED ON, so it answers in the language the page
   # is written in — the live page has since `3beb2e1e`, this had `lang="en"` nailed into the layout,
-  # and a Persian page therefore previewed left to right in an English locale, which is precisely
+  # and a Arabic page therefore previewed left to right in an English locale, which is precisely
   # where an rtl mistake hides. A layout or a component carries no language of its own, so it takes
   # the site's first, the same one its pages default to.
   defp site_language(site), do: Languages.primary(site_id(site))
