@@ -25,8 +25,8 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
   import MishkaCms.Test.Factory
   import Phoenix.LiveViewTest
 
-  alias MishkaCmsCore.Runtime.Languages
-  alias MishkaCmsCore.Runtime.States.{SiteState, WebRunTimeMetaDataState}
+  alias MishkaCmsCore.Runtime.{Languages, Redirect}
+  alias MishkaCmsCore.Runtime.States.{RedirectsState, SiteState, WebRunTimeMetaDataState}
   alias MishkaCmsCore.Settings
   alias MishkaCmsWeb.RuntimeLive
 
@@ -113,6 +113,37 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
 
   defp sign_in_page(conn) do
     conn |> redirected_to() |> String.split("?", parts: 2) |> hd()
+  end
+
+  # A visitor who chose a language before and whose browser asks for it.
+  defp as_a_reader_of(conn, language) do
+    conn
+    |> Plug.Test.init_test_session(%{Languages.session() => language})
+    |> put_req_header("accept-language", language)
+  end
+
+  # The request headers a response says it varies on that can change its language.
+  defp language_vary(conn) do
+    conn
+    |> get_resp_header("vary")
+    |> Enum.flat_map(&String.split(&1, ~r/\s*,\s*/))
+    |> Enum.map(&String.downcase/1)
+    |> Enum.filter(&(&1 in ["accept-language", "cookie"]))
+    |> Enum.sort()
+  end
+
+  # `RedirectsState` takes a new rule from the broadcast the create sends, already in its mailbox
+  # when `create!` returns; a call to it is handled after that message.
+  defp rule!(site, attrs) do
+    rule =
+      Redirect
+      |> Ash.Changeset.for_create(:master_create, Map.put(attrs, :site_id, site.id),
+        authorize?: false
+      )
+      |> Ash.create!()
+
+    _handled = :sys.get_state(RedirectsState)
+    rule
   end
 
   # A SIGN-IN IS ASKED FOR IN THE LANGUAGE THE VISITOR IS READING, at the address the site's URL mode
@@ -407,6 +438,111 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
       {:ok, view, _html} = live(on_site(), "/ar/auth")
 
       assert has_element?(view, ~s([data-role="served-by-the-cms"]))
+    end
+  end
+
+  # WHAT A SHARED CACHE IS TOLD, through the whole pipeline: `content-language` names the language
+  # the page is in, and `vary` names each request header that could have changed it. Under
+  # `prefix_others` the address alone decides, so a page and its 301 vary on nothing a visitor sends;
+  # under `prefix_all` an address with no language is a 302 that read the session and the browser.
+  describe "the headers of a language-routed response" do
+    setup %{site: site} do
+      published!(site, "/:lang/blog")
+      :ok
+    end
+
+    test "with no prefix for the primary language, the address alone decides", %{site: _site} do
+      for {path, language} <- [{"/blog", "en"}, {"/ar/blog", "ar"}] do
+        conn = on_site() |> as_a_reader_of("ar") |> get(path)
+
+        assert html_lang(conn) == language
+        assert get_resp_header(conn, "content-language") == [language], path
+        assert language_vary(conn) == [], path
+      end
+
+      moved = on_site() |> as_a_reader_of("ar") |> get("/en/blog")
+
+      assert redirected_to(moved, 301) == "/blog"
+      assert language_vary(moved) == []
+    end
+
+    test "with a prefix for every language, an address with no language says what it read", %{
+      site: site
+    } do
+      prefix_all!(site)
+
+      conn = on_site() |> put_req_header("accept-language", "ar") |> get("/blog")
+
+      assert redirected_to(conn, 302) == "/ar/blog"
+      assert language_vary(conn) == ["accept-language", "cookie"]
+
+      served = on_site() |> as_a_reader_of("ar") |> get("/en/blog")
+
+      assert html_lang(served) == "en"
+      assert get_resp_header(served, "content-language") == ["en"]
+      assert language_vary(served) == []
+    end
+
+    test "a page stored with no language pattern is answered in its own language", %{site: site} do
+      prefix_all!(site)
+      published!(site, "/ar-only", "ar", language: "ar")
+
+      conn = on_site() |> get("/ar-only")
+
+      assert html_lang(conn) == "ar"
+      assert get_resp_header(conn, "content-language") == ["ar"]
+    end
+  end
+
+  # THE SITE'S REDIRECT RULES COME FIRST: `SiteLookupPlug` answers them before `LanguagePlug`, and
+  # `RuntimeLive` asks them before `LanguagePlug.target/3`, so a rule for an address the language
+  # would move sends the visitor where the rule says.
+  describe "a redirect rule" do
+    setup %{site: site} do
+      published!(site, "/:lang/blog")
+      published!(site, "/:lang/pricing")
+      :ok
+    end
+
+    test "for the primary language's prefix wins over its 301", %{site: site} do
+      assert on_site() |> get("/en/pricing") |> redirected_to(301) == "/pricing"
+
+      rule!(site, %{from_path: "/en/pricing", to: "/ar/blog"})
+
+      assert on_site() |> get("/en/pricing?ref=menu") |> redirected_to(301) ==
+               "/ar/blog?ref=menu"
+    end
+
+    test "for an address with no language wins over the 302 to the reader's", %{site: site} do
+      prefix_all!(site)
+      reader = fn -> put_req_header(on_site(), "accept-language", "ar") end
+
+      assert reader.() |> get("/pricing") |> redirected_to(302) == "/ar/pricing"
+
+      rule!(site, %{from_path: "/pricing", to: "/en/blog", status: 308})
+
+      assert reader.() |> get("/pricing") |> redirected_to(308) == "/en/blog"
+    end
+
+    test "wins on a live navigation too", %{site: site} do
+      {:ok, view, _html} = live(on_site(), "/ar/blog")
+
+      assert {:error, {:live_redirect, %{to: "/pricing"}}} =
+               live_redirect(view, to: "/en/pricing")
+
+      rule!(site, %{from_path: "/en/pricing", to: "/ar/blog"})
+      {:ok, view, _html} = live(on_site(), "/ar/blog")
+
+      assert {:error, {:redirect, %{to: "/ar/blog"}}} = live_redirect(view, to: "/en/pricing")
+    end
+
+    test "a rewrite of the primary language's prefix is served where it stands", %{site: site} do
+      rule!(site, %{kind: :rewrite, from_path: "/en/pricing", to: "/ar/blog"})
+
+      conn = on_site() |> get("/en/pricing")
+
+      assert html_response(conn, 200) =~ "served-by-the-cms"
+      assert html_lang(conn) == "ar"
     end
   end
 
