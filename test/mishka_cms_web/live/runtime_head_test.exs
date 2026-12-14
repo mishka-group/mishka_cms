@@ -114,30 +114,22 @@ defmodule MishkaCmsWeb.RuntimeHeadTest do
 
       :ok = WebRunTimeMetaDataState.save(route(layout, site, "Layout"))
 
+      seo_tags = [
+        meta("description", ~s(The page's "own" <description>)),
+        %{tag: "meta", attrs: %{"property" => "og:image"}, content: "/images/about.png"},
+        %{tag: "link", attrs: %{"rel" => "canonical", "href" => "/en/about"}},
+        %{
+          tag: "link",
+          attrs: %{"rel" => "alternate", "hreflang" => "ar", "href" => "/ar/about"}
+        }
+      ]
+
       page =
         published!(site,
           name: "About the studio",
           title: "About the studio",
           layout_id: layout.id,
-          seo_tags: [
-            meta("description", ~s(The page's "own" <description>)),
-            %{tag: "meta", attrs: %{"property" => "og:image"}, content: "/images/about.png"},
-            %{tag: "link", attrs: %{"rel" => "canonical", "href" => "/en/about"}},
-            %{
-              tag: "link",
-              attrs: %{"rel" => "alternate", "hreflang" => "ar", "href" => "/ar/about"}
-            },
-            %{tag: "script", attrs: %{"src" => "/evil.js"}, content: "alert(1)"},
-            %{
-              tag: "meta",
-              attrs: %{
-                "name" => "robots",
-                "onload" => "alert(1)",
-                "data-x onclick" => "alert(2)"
-              },
-              content: "index"
-            }
-          ],
+          seo_tags: seo_tags,
           schema: [
             %{
               "@context" => "https://schema.org",
@@ -146,6 +138,27 @@ defmodule MishkaCmsWeb.RuntimeHeadTest do
             }
           ]
         )
+
+      # No action writes a script tag or an event handler into `seo_tags` any more
+      # (`Validations.SeoTags`), so a row stored before that rule is seeded to show the head still
+      # leaves them out.
+      page =
+        Ash.Seed.update!(page, %{
+          seo_tags:
+            seo_tags ++
+              [
+                %{tag: "script", attrs: %{"src" => "/evil.js"}, content: "alert(1)"},
+                %{
+                  tag: "meta",
+                  attrs: %{
+                    "name" => "robots",
+                    "onload" => "alert(1)",
+                    "data-x onclick" => "alert(2)"
+                  },
+                  content: "index"
+                }
+              ]
+        })
 
       %{page: page}
     end

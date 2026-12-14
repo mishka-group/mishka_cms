@@ -1077,6 +1077,10 @@ describe("what a component holds, on its block", () => {
 
     rows(drawn);
 
+    // The events here are MouseEvents with no pointer id, and jsdom answers NotFoundError for a capture
+    // of a pointer it has not seen, which would stop the drag before it starts.
+    block.querySelector("[data-role='content-part-grip']").setPointerCapture = () => {};
+
     return { ...context, block, drawn };
   }
 

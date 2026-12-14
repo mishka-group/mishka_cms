@@ -296,6 +296,36 @@ defmodule MishkaCmsWeb.LanguageRoutingTest do
       assert {:ok, _view, _html} = live_redirect(view, to: "/blog")
     end
 
+    # A `Location` or a live redirect that starts with `//` or `/\\` is another host to a browser.
+    test "the primary language's redirect never leaves the site, on a fresh load or a live navigation",
+         %{site: site} do
+      published!(site, "/:lang/pricing")
+      published!(site, "/:lang/blog")
+
+      for path <- [
+            "/en//evil.com",
+            "/en/\\evil.com",
+            "/en/%5Cevil.com",
+            "/en/%2F%2Fevil.com",
+            "/AR//evil.com"
+          ] do
+        conn = on_site() |> get(path <> "?next=x")
+
+        assert conn.status == 301, path
+        assert [to] = get_resp_header(conn, "location")
+        refute String.starts_with?(to, ["//", "/\\"]), inspect({path, to})
+        assert %URI{host: nil, scheme: nil} = URI.parse(to), inspect({path, to})
+        assert String.ends_with?(to, "?next=x"), inspect({path, to})
+      end
+
+      for path <- ["/en//evil.com", "/en/\\evil.com", "/AR//evil.com"] do
+        {:ok, view, _html} = live(on_site(), "/ar/pricing")
+        assert {:error, {:live_redirect, %{to: to}}} = live_redirect(view, to: path)
+        refute String.starts_with?(to, ["//", "/\\"]), inspect({path, to})
+        assert %URI{host: nil, scheme: nil} = URI.parse(to), inspect({path, to})
+      end
+    end
+
     test "the sign-in page is at /auth, query and all", %{site: site} do
       published!(site, "/:lang/auth")
 
