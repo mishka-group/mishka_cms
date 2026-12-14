@@ -28,8 +28,8 @@ defmodule MishkaCms.FormPictureFieldsTest do
         do: module
   end
 
-  # A field whose `ui` is a function draws itself, so it names no media library.
-  defp media(%{ui: ui}) when is_map(ui), do: get_in(ui, [:extra, :media])
+  # A field whose `extra` is a function draws itself, so it names no media library.
+  defp media(%{ui: %{extra: %{media: media}}}), do: media
   defp media(_field), do: nil
 
   test "every picture field is filled from the media library" do
