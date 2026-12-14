@@ -33,6 +33,7 @@ defmodule MishkaCms.PermissionNamesTest do
 
   # A name the core builds from two pieces: the API name of the runtime type a generic action asks
   # for (`"admin:api:runtime:" <> type`). Every name it can make is one the install creates.
+  # TODO: mishka-group/mishka_cms_core#224 names each one as a literal.
   @assembled [
     {"mishka_cms_core/lib/mishka_cms_core/runtime/resources/__checks/writes_source.ex",
      "admin:api:runtime:"}
