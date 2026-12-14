@@ -1,3 +1,25 @@
+# Changelog for MishkaCms 0.0.4
+
+### Features:
+- Pages read their language through the Localize plugs and `Languages.speak`; a language written in another form is sent to the site's own address, and a language redirect never leaves the site
+- The host's words are MessageFormat 2, with plural forms and bidi isolates
+- The install wizard lists languages in the reader's alphabet
+- The host runs the media queue and sends a picture variant that is not made yet to its original
+- The code box highlights Lua and JSON, completes from a list its field hands it, draws the server's findings as lint marks on their lines, and `goToLine` takes Show it to a finding's line; a light code box reads dark on white
+- A notice stays while the pointer is on it and leaves its full time after the pointer goes
+- The site's catalogue holds the current words of the core, the builder, Blog, Document and MishkaGervaz
+- `ex_money` does not auto-start the exchange rate service
+- The image builds on Erlang/OTP 29.1.3 and Debian trixie-20261123
+
+### Bug fixes:
+- A live navigation asks `MishkaCmsCore.Runtime.LocaleRouting.target/3`, so `/en//evil.com`, `/en/\evil.com`, `/en/%5Cevil.com` and `/en/%2F%2Fevil.com` stay on the site, query kept, on a fresh load and on a live navigation
+- A notice's clock restarts only for new words, so a page that patches often no longer keeps an error up for minutes
+- A prefix written in `{:under, prefix}`, an extension's own area, is read as a prefix in the permission check and not as a name the install must create
+- A stored script tag in a page's head is dropped at render
+- Security: the lock takes `mint` 1.12.1 and the newest releases, clearing the Hex advisories
+- Every requirement names the newest Hex release, with `mishka_cms_core` 0.0.9, `mishka_cms_builder` 0.0.4, `mishka_blog` and `mishka_document` 0.0.6, the four sign-in providers 0.0.6, `guarded_struct` 0.1.12, `mishka_gervaz` 0.0.15, `mishka_installer` 0.1.19, `localize_web` 1.8 and `image` 1.2
+- `phoenix_live_view` stays at 1.2.16, because 1.2.17 breaks the core's authoring tokenizer (mishka-group/mishka_cms_core#223)
+
 # Changelog for MishkaCms 0.0.3
 
 ### Features:
