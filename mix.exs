@@ -97,7 +97,8 @@ defmodule MishkaCms.MixProject do
       # Phoenix Prod Stuff
       {:phoenix, "~> 1.8 and >= 1.8.19"},
       {:phoenix_html, "~> 4.4"},
-      {:phoenix_live_view, "~> 1.2 and >= 1.2.16"},
+      # TODO: 1.2.17 breaks core's authoring tokenizer, mishka-group/mishka_cms_core#223
+      {:phoenix_live_view, "~> 1.2.16 and < 1.2.17"},
       {:phoenix_live_dashboard, "~> 0.9.1"},
 
       # Ash Stuff
@@ -180,19 +181,19 @@ defmodule MishkaCms.MixProject do
       mishka_dep(:guarded_struct, "~> 0.1.12"),
 
       # Extensions
-      mishka_dep(:mishka_cms_core, "~> 0.0.8"),
+      mishka_dep(:mishka_cms_core, "~> 0.0.9"),
       # The visual page builder.
-      mishka_dep(:mishka_cms_builder, "~> 0.0.3"),
-      mishka_dep(:mishka_blog, "~> 0.0.5"),
-      mishka_dep(:mishka_document, "~> 0.0.5"),
+      mishka_dep(:mishka_cms_builder, "~> 0.0.4"),
+      mishka_dep(:mishka_blog, "~> 0.0.6"),
+      mishka_dep(:mishka_document, "~> 0.0.6"),
       mishka_dep(:mishka_gervaz, "~> 0.0.15"),
 
       # Sign-in providers: each registers itself with Mishka CMS through mishka_installer. Leave out
       # the ones the sites do not offer.
-      mishka_dep(:mishka_cms_auth_google, "~> 0.0.5"),
-      mishka_dep(:mishka_cms_auth_github, "~> 0.0.5"),
-      mishka_dep(:mishka_cms_auth_slack, "~> 0.0.5"),
-      mishka_dep(:mishka_cms_auth_discord, "~> 0.0.5")
+      mishka_dep(:mishka_cms_auth_google, "~> 0.0.6"),
+      mishka_dep(:mishka_cms_auth_github, "~> 0.0.6"),
+      mishka_dep(:mishka_cms_auth_slack, "~> 0.0.6"),
+      mishka_dep(:mishka_cms_auth_discord, "~> 0.0.6")
     ]
   end
 
