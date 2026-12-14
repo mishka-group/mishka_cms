@@ -31,6 +31,13 @@ defmodule MishkaCms.PermissionNamesTest do
   # creates its name; only a master holding `*` opens it.
   @opt_in_demos ~w(mishka_cms_builder/lib/mishka_cms_builder/dev/graph_demo.ex)
 
+  # A name the core builds from two pieces: the API name of the runtime type a generic action asks
+  # for (`"admin:api:runtime:" <> type`). Every name it can make is one the install creates.
+  @assembled [
+    {"mishka_cms_core/lib/mishka_cms_core/runtime/resources/__checks/writes_source.ex",
+     "admin:api:runtime:"}
+  ]
+
   @looking ~r/^(admin:[a-z0-9_:*]*|[a-z0-9_:]+:\*|page:code:write)$/
   @grammar ~r/^(\*|admin:\*|admin:(dashboard|api)(:[a-z][a-z0-9_]*)*(:\*)?)$/
   @prefixes ~w(admin:dashboard admin:api)
@@ -41,6 +48,7 @@ defmodule MishkaCms.PermissionNamesTest do
           file not in @copy,
           name <- names(Path.extname(file), File.read!(path)),
           not Regex.match?(@grammar, name),
+          {file, name} not in @assembled,
           uniq: true,
           do: "#{file}: #{inspect(name)}"
 

@@ -6,7 +6,8 @@ defmodule MishkaCmsWeb.AdminDirectionTest do
   @moduledoc """
   The dashboard is written in the direction of the language its admin reads it in
   (`MishkaCmsWeb.RuntimeLive.html_dir/1`): `<html dir="rtl">` for Arabic, as a Arabic page of the
-  site is, and `ltr` for English.
+  site is, and `ltr` for English. An admin reads the dashboard in the site's languages and English
+  (`MishkaCmsCore.Runtime.Languages.admin_choices/2`), so the site offers Arabic here.
   """
   use MishkaCmsWeb.ConnCase, async: false
 
@@ -57,7 +58,10 @@ defmodule MishkaCmsWeb.AdminDirectionTest do
     %{admin: admin, site: site}
   end
 
-  test "reads right to left in Arabic, and left to right in English", %{admin: admin} do
+  test "reads right to left in Arabic, and left to right in English", %{admin: admin, site: site} do
+    {:ok, _} = Settings.put("site.languages", ["en", "ar"], site_id: site.id)
+    on_exit(fn -> SettingsState.delete(site.id, "site.languages") end)
+
     assert dashboard(admin, "ar") =~ ~s(<html lang="ar" dir="rtl")
     assert dashboard(admin, "en") =~ ~s(<html lang="en" dir="ltr")
   end
