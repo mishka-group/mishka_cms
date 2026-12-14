@@ -132,6 +132,7 @@ defmodule MishkaCmsWeb.RuntimeLive do
     HeadCodes,
     Languages,
     Layout,
+    LocaleRouting,
     OriginValidator,
     Page,
     PageEditions,
@@ -141,7 +142,7 @@ defmodule MishkaCmsWeb.RuntimeLive do
     SiteLayout
   }
 
-  alias MishkaCmsCore.Runtime.Plugs.{LanguagePlug, SiteLookupPlug}
+  alias MishkaCmsCore.Runtime.Plugs.SiteLookupPlug
   alias MishkaCmsCore.Runtime.Handlers.ModuleCompilerHandler
   alias MishkaCmsCore.Runtime.PageState
   alias MishkaCmsCoreWeb.ReturnTo
@@ -1030,12 +1031,12 @@ defmodule MishkaCmsWeb.RuntimeLive do
   # before `handle_params/3` is ever called, so a guard in `handle_params/3` alone was reached only
   # on a patch. Without it a link to `/en/blog` on a site that leaves English unprefixed, or to
   # `/blog` on one that prefixes every language, would 404 inside an open socket, where a fresh load
-  # of that same href redirects — see `MishkaCmsCore.Runtime.Plugs.LanguagePlug`. A live navigation
+  # of that same href redirects — see `MishkaCmsCore.Runtime.LocaleRouting.target/3`. A live navigation
   # has no status: the browser's address is replaced either way.
   defp language_target(socket, path, site) do
     remembered = Languages.remembered(socket.assigns[:site_language], site.id)
 
-    case LanguagePlug.target(path, {site.name, site.id}, remembered) do
+    case LocaleRouting.target(path, {site.name, site.id}, remembered) do
       {:redirect, to, _status} -> {:redirect, to}
       {:serve, language} -> {:serve, language}
     end
