@@ -177,7 +177,7 @@ defmodule MishkaCms.MixProject do
        compile: false,
        depth: 1},
       {:html_sanitize_ex, "~> 1.5"},
-      mishka_dep(:guarded_struct, "~> 0.1.11"),
+      mishka_dep(:guarded_struct, "~> 0.1.12"),
 
       # Extensions
       mishka_dep(:mishka_cms_core, "~> 0.0.8"),
