@@ -17,6 +17,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
   @moduletag :slow
 
   import Phoenix.LiveViewTest
+  import MishkaCmsCore.Test.Text, only: [unmarked: 1]
 
   alias MishkaCmsCore.Runtime.Handlers.UiKitHandler
 
@@ -274,7 +275,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       version = to_string(Application.spec(:mishka_cms, :vsn))
 
       assert version =~ ~r/\A\d+\.\d+\.\d+/
-      assert has_element?(view, ".inst-brand-v", "SETUP WIZARD · v#{version}")
+      assert shows?(view, ".inst-brand-v", "SETUP WIZARD · v#{version}")
       refute has_element?(view, ".inst-brand-v", "v1.0")
       refute render(view) =~ "v1.0"
     end
@@ -498,7 +499,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
 
       # Arriving fetched the newest stable release.
       assert has_element?(view, "#uikit-channel-stable.on[aria-checked='true']")
-      assert has_element?(view, "#uikit-channel-note", "The newest stable release, v1.9.")
+      assert shows?(view, "#uikit-channel-note", "The newest stable release, v1.9.")
 
       view |> element("#uikit-channel-prerelease") |> render_click()
       render_async(view, 15_000)
@@ -511,7 +512,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       render_async(view, 15_000)
 
       assert has_element?(view, "#uikit-channel-stable.on")
-      assert has_element?(view, "#uikit-channel-note", "The newest stable release, v1.9.")
+      assert shows?(view, "#uikit-channel-note", "The newest stable release, v1.9.")
     end
 
     # TODAY'S CASE: only pre-releases attach the kits. Stable still installs, lights the channel it
@@ -649,11 +650,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       view |> form("#install-form", install: @valid) |> render_submit()
       render_async(view, 15_000)
 
-      assert has_element?(
-               view,
-               "#uikit-missing",
-               "could not be looked up: GitHub answered HTTP 403"
-             )
+      assert shows?(view, "#uikit-missing", "could not be looked up: GitHub answered HTTP 403")
 
       assert has_element?(view, "#uikit-support")
     end
@@ -772,15 +769,18 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       assert has_element?(view, "#toggle-chelekom-icon[checked][disabled]")
       refute has_element?(view, "#toggle-chelekom-button[checked]")
       refute has_element?(view, "#toggle-chelekom-card[checked]")
-      assert has_element?(view, "#uikit-count", "1 of 136 chosen")
+      assert shows?(view, "#uikit-count", "1 of 136 chosen")
     end
 
     test "select all / clear update the selection", %{conn: conn} do
       view = to_ui_kit(conn)
 
-      assert view |> element("#uikit-select-all") |> render_click() =~ "136 of 136 chosen"
+      assert view |> element("#uikit-select-all") |> render_click() |> unmarked() =~
+               "136 of 136 chosen"
+
       # The icon every site needs stays, and is counted.
-      assert view |> element("#uikit-clear-all") |> render_click() =~ "1 of 136 chosen"
+      assert view |> element("#uikit-clear-all") |> render_click() |> unmarked() =~
+               "1 of 136 chosen"
     end
 
     test "search filters the visible components", %{conn: conn} do
@@ -805,7 +805,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       assert has_element?(view, "#toggle-acme-headless-tree")
       assert render(view) =~ "Acme Headless"
       # …and the card says what is actually installed rather than naming one kit.
-      assert render(view) =~ "Acme Headless + Chelekom building blocks"
+      assert view |> render() |> unmarked() =~ "Acme Headless + Chelekom building blocks"
 
       # Narrowing to one kit hides the other's components without touching the selection.
       view |> element("#kit-acme_headless") |> render_click()
@@ -823,7 +823,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
 
       refute has_element?(view, "#kit-all")
       refute has_element?(view, ".inst-kit-tag")
-      assert render(view) =~ "Chelekom building blocks"
+      assert view |> render() |> unmarked() =~ "Chelekom building blocks"
     end
 
     test "re-entering the picker from config keeps the trimmed selection", %{conn: conn} do
@@ -1265,7 +1265,8 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       for query <- ["arab", "  ARAB  ", "Arabic"] do
         search_languages(view, query)
 
-        assert language_options(view) == ["ar"], inspect(query)
+        assert language_options(view) == matching(query), inspect(query)
+        assert "ar" in language_options(view)
       end
     end
 
@@ -1275,7 +1276,8 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       for query <- ["ar", " AR "] do
         search_languages(view, query)
 
-        assert language_options(view) == ["ar"], inspect(query)
+        assert language_options(view) == matching(query), inspect(query)
+        assert "ar" in language_options(view)
       end
     end
 
@@ -1296,7 +1298,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
     test "a language chosen from the list is added and the search is cleared", %{conn: conn} do
       view = to_settings(conn)
 
-      search_languages(view, "pers")
+      search_languages(view, "arab")
       view |> element("#install-language-option-ar") |> render_click()
 
       assert has_element?(view, "#install-language-list li:first-child#install-language-en")
@@ -1329,9 +1331,10 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       refute has_element?(view, "#install-language-list li:nth-child(2)")
       assert has_element?(view, "#install-language-search[value='an']")
 
-      view |> form("#install-language-search-form", language_query: "pers") |> render_submit()
+      {code, name} = only_match()
+      view |> form("#install-language-search-form", language_query: name) |> render_submit()
 
-      assert has_element?(view, "#install-language-list li:nth-child(2)#install-language-ar")
+      assert has_element?(view, "#install-language-list li:nth-child(2)#install-language-#{code}")
       assert has_element?(view, "#install-language-search[value='']")
       refute has_element?(view, "#install-progress")
       refute Install.installed?()
@@ -1479,6 +1482,40 @@ defmodule MishkaCmsWeb.InstallLiveTest do
     view
     |> form("#install-language-search-form", language_query: query)
     |> render_change()
+  end
+
+  # What the page says in one element, without the bidi isolates the host's words put around each
+  # value they hold (a version, a count), so a sentence reads as it is written.
+  defp shows?(view, selector, text) do
+    view
+    |> render()
+    |> LazyHTML.from_fragment()
+    |> LazyHTML.query(selector)
+    |> LazyHTML.text()
+    |> unmarked()
+    |> String.replace(~r/\s+/, " ")
+    |> String.contains?(text)
+  end
+
+  # The languages the search lists for a needle: a code or a name that holds it, trimmed and in any
+  # case, in the reader's alphabet.
+  defp matching(query) do
+    needle = query |> String.trim() |> String.downcase()
+
+    (Languages.known() -- ["en"])
+    |> Enum.filter(
+      &(String.contains?(&1, needle) or
+          String.contains?(String.downcase(Languages.name(&1)), needle))
+    )
+    |> MishkaCmsCore.Localized.sort_by(&Languages.name/1)
+  end
+
+  # A language the search finds by its name alone, and no other.
+  defp only_match do
+    Enum.find_value(Languages.known() -- ["en"], fn code ->
+      name = String.downcase(Languages.name(code))
+      if matching(name) == [code], do: {code, name}
+    end)
   end
 
   defp language_options(view) do
@@ -1808,9 +1845,9 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       view = to_ui_kit(conn)
       state = "#install-plugin-state-mishka_seed_probe"
 
-      assert has_element?(view, state, "1 of 2 chosen")
+      assert shows?(view, state, "1 of 2 chosen")
       view |> element(~s([data-testid="install-part-mishka_seed_probe-extra"])) |> render_click()
-      assert has_element?(view, state, "2 of 2 chosen")
+      assert shows?(view, state, "2 of 2 chosen")
 
       for part <- ~w(pages extra) do
         view
@@ -1849,13 +1886,13 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       view |> element("#install-dev-seeds") |> render_click()
 
       assert has_element?(view, "#seed-plugin-parts-mishka_seed_probe[hidden]")
-      assert has_element?(view, "#seed-plugin-state-mishka_seed_probe", "2 of 3 chosen")
+      assert shows?(view, "#seed-plugin-state-mishka_seed_probe", "2 of 3 chosen")
 
       view |> element("#seed-plugin-toggle-mishka_seed_probe") |> render_click()
       view |> element(~s([data-testid="seed-part-mishka_seed_probe-extra"])) |> render_click()
 
       refute has_element?(view, "#seed-plugin-parts-mishka_seed_probe[hidden]")
-      assert has_element?(view, "#seed-plugin-state-mishka_seed_probe", "3 of 3 chosen")
+      assert shows?(view, "#seed-plugin-state-mishka_seed_probe", "3 of 3 chosen")
     end
   end
 
@@ -1927,7 +1964,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
 
       refute has_element?(view, "#install-settings-form")
       refute has_element?(view, "#install-plugin-parts-mishka_seed_probe[hidden]")
-      assert has_element?(view, "#install-plugin-state-mishka_seed_probe", "needs an answer")
+      assert shows?(view, "#install-plugin-state-mishka_seed_probe", "needs an answer")
       assert has_element?(view, "#extension-fields-mishka_seed_probe .inst-error", "is required")
 
       view
@@ -1937,7 +1974,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       |> render_change()
 
       refute has_element?(view, "#extension-fields-mishka_seed_probe .inst-error")
-      assert has_element?(view, "#install-plugin-state-mishka_seed_probe", "1 of 2 chosen")
+      assert shows?(view, "#install-plugin-state-mishka_seed_probe", "1 of 2 chosen")
 
       view |> element("#uikit-next") |> render_click()
       assert has_element?(view, "#install-settings-form")

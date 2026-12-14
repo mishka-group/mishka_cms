@@ -649,7 +649,7 @@ defmodule MishkaCmsCore.Dev.SeedsInstallTest do
   # WHAT USED TO BE THE HOME IS A PAGE OF ITS OWN, at `/showcase`: the same demo, on the layout every
   # page of the site shares, and in the languages its site publishes in.
   @showcases %{
-    "localhost" => {"localhost-showcase", "LocalhostConsoleLogger", ["en", "ar"]},
+    "localhost" => {"localhost-showcase", "LocalhostConsoleLogger", ["ar", "en"]},
     "site-a" => {"site-a-showcase", "SiteAConsoleLogger", ["en", "fr"]},
     "site-b" => {"site-b-showcase", "SiteBConsoleLogger", ["en"]}
   }
