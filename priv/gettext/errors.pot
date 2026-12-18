@@ -113,39 +113,34 @@ msgstr ""
 msgid "must be equal to %{number}"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:3346
+#: lib/mishka_cms_web/live/install_live.ex:3350
 #, elixir-autogen, elixir-format
 msgid "does not match"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2158
-#: lib/mishka_cms_web/live/install_live.ex:3291
-#: lib/mishka_cms_web/live/install_live.ex:3292
-#: lib/mishka_cms_web/live/install_live.ex:3331
-#: lib/mishka_cms_web/live/install_live.ex:3337
-#: lib/mishka_cms_web/live/install_live.ex:3348
-#: lib/mishka_cms_web/live/install_live.ex:3354
+#: lib/mishka_cms_web/live/install_live.ex:2160
+#: lib/mishka_cms_web/live/install_live.ex:3295
+#: lib/mishka_cms_web/live/install_live.ex:3296
+#: lib/mishka_cms_web/live/install_live.ex:3335
+#: lib/mishka_cms_web/live/install_live.ex:3341
+#: lib/mishka_cms_web/live/install_live.ex:3352
+#: lib/mishka_cms_web/live/install_live.ex:3358
 #, elixir-autogen, elixir-format
 msgid "is required"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:3352
+#: lib/mishka_cms_web/live/install_live.ex:3356
 #, elixir-autogen, elixir-format
 msgid "must be 3–70 characters"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:3358
-#, elixir-autogen, elixir-format
-msgid "must be a bare domain (no http://)"
-msgstr ""
-
-#: lib/mishka_cms_web/live/install_live.ex:3296
-#: lib/mishka_cms_web/live/install_live.ex:3335
+#: lib/mishka_cms_web/live/install_live.ex:3300
+#: lib/mishka_cms_web/live/install_live.ex:3339
 #, elixir-autogen, elixir-format
 msgid "must be a valid email"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:3341
+#: lib/mishka_cms_web/live/install_live.ex:3345
 #, elixir-autogen, elixir-format
 msgid "must be at least 8 characters"
 msgstr ""

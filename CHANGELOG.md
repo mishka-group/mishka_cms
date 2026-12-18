@@ -1,3 +1,8 @@
+# Changelog for MishkaCms 0.0.5
+
+### Features:
+- The install wizard takes an international domain and email (`bücher.de`) and stores them in ACE form (`xn--bcher-kva.de`), refuses a malformed name with a sentence that says what is wrong, offers the sender in ACE form and shows the finished site's name in Unicode where that is safe
+
 # Changelog for MishkaCms 0.0.4
 
 ### Features:
