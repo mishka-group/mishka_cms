@@ -66,6 +66,10 @@ A real install is your own copy of this repository, built with its `Dockerfile`.
 
 To upgrade, bump the Mishka packages in `mix.exs`, run `mix deps.update` for them and `mix ash.codegen upgrade_<version>`, commit what it wrote and deploy. `mix dev_reset` regenerates every migration, so keep it to throwaway development databases.
 
+### Media storage
+
+Local storage is the default. With a Core release that includes `Media.Delivery`, you can use [a private S3 bucket for new media](https://github.com/mishka-group/mishka_cms_core/blob/master/guides/media-storage.md). Generate and apply the Core migration first. The uploads gate runs before the storage provider. Keep the volume for existing local files and generated assets.
+
 ## 🧩 The Mishka CMS family
 
 - **[Mishka CMS Core, the Elixir CMS engine](https://mishka.tools/cms/docs)**: sites, pages, permissions, the runtime compiler and the JSON:API.

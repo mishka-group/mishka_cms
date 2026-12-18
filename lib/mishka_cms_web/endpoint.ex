@@ -58,6 +58,12 @@ defmodule MishkaCmsWeb.Endpoint do
   # whoever may still see it, is sent `private, no-store`.
   plug MishkaCms.Plugs.UploadsGate, session: @session_options
 
+  # The gate applies to private objects too. Resolve them before any copy on disk can
+  # answer. Hosts on an older core still serve local files through Plug.Static.
+  if Code.ensure_loaded?(MishkaCmsCore.Runtime.Media.Delivery) do
+    plug MishkaCmsCore.Runtime.Media.Delivery
+  end
+
   # From the folder the files are written to, asked on every request: `priv/static` in development,
   # the volume under MISHKA_DATA_DIR in production (`:media_static_dir`, config/runtime.exs). Any
   # cache may keep a file a day, with its ETag to ask again after: a media file can be replaced in
