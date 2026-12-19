@@ -140,7 +140,7 @@ defmodule MishkaCms.MixProject do
       # Runtime Asset Stuff
       {:esbuild, "~> 0.10.1"},
       {:tailwind, "~> 0.5.2"},
-      {:igniter_js, "~> 0.5.2"},
+      {:igniter_js, "~> 0.5.3"},
       {:ex_brotli, "~> 0.6.0"},
       {:picosat_elixir, "~> 0.2.3"},
 
@@ -154,8 +154,7 @@ defmodule MishkaCms.MixProject do
       {:file_system, "~> 1.1", only: [:test, :dev]},
       {:floki, "~> 0.38.5", only: :test},
       {:lazy_html, "~> 0.1.17"},
-      # TODO: drop override after igniter_css/igniter_js release with igniter ~> 0.9
-      {:igniter, "~> 0.9", only: :dev, override: true},
+      {:igniter, "~> 0.9", only: :dev},
       {:usage_rules, "~> 1.3", only: [:dev]},
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false, warn_if_outdated: true},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
