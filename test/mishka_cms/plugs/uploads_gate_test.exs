@@ -149,6 +149,20 @@ defmodule MishkaCms.Plugs.UploadsGateTest do
       assert conn |> get(site.file) |> refused?()
     end
 
+    test "an offline site's file is refused however its site folder is percent-encoded", %{
+      conn: conn
+    } do
+      site = site_with_file(:offline)
+      "/uploads/" <> rest = site.file
+      <<first, id_rest::binary-size(35), file::binary>> = rest
+      one = "%" <> Base.encode16(<<first>>)
+      every = for <<byte <- site.id>>, into: "", do: "%" <> Base.encode16(<<byte>>)
+
+      for folder <- [one <> id_rest, String.downcase(one) <> id_rest, every] do
+        assert conn |> get("/uploads/" <> folder <> file) |> refused?(), "served at #{folder}"
+      end
+    end
+
     test "an offline site's file is refused while web:request:upload_unavailable cannot run", %{
       conn: conn
     } do
