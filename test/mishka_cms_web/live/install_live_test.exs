@@ -978,6 +978,22 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       assert Settings.get("mailer.from") == "noreply@localhost.test"
     end
 
+    # A HOST WHOSE ADDRESS IS REFUSED. A 249-character domain is a valid host, but `noreply@` it is
+    # longer than 254 characters, so both offered addresses fail and the registry's default is shown.
+    test "a host too long for a from address falls back to the default from address", %{
+      conn: conn
+    } do
+      host =
+        Enum.map_join(["a", "b", "c"], ".", &String.duplicate(&1, 63)) <>
+          "." <>
+          String.duplicate("d", 53) <> ".com"
+
+      view = to_settings(conn, %{@valid | "host" => host})
+
+      assert has_element?(view, "#install-settings-form")
+      refute has_element?(view, "#install-set-mailer-from[value^='noreply@']")
+    end
+
     test "a real domain's pre-filled from address is noreply at that domain", %{conn: conn} do
       view = to_settings(conn, %{@valid | "host" => "acme.com"})
 
