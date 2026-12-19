@@ -93,15 +93,12 @@ defmodule MishkaCms.MixProject do
   defp test_paths, do: ["test"]
 
   defp deps do
-    # Core 0.0.9 needs the old tokenizer (#223 in mishka_cms_core). A local checkout
-    # declares its own minimum, including the fix for 1.2.17.
-    live_view = if checkout?(:mishka_cms_core), do: "~> 1.2.16", else: "~> 1.2.16 and < 1.2.17"
-
     [
       # Phoenix Prod Stuff
       {:phoenix, "~> 1.8 and >= 1.8.19"},
       {:phoenix_html, "~> 4.4"},
-      {:phoenix_live_view, live_view},
+      # TODO: 1.2.17 breaks core's authoring tokenizer, mishka-group/mishka_cms_core#223
+      {:phoenix_live_view, "~> 1.2.16 and < 1.2.17"},
       {:phoenix_live_dashboard, "~> 0.9.1"},
 
       # Ash Stuff
@@ -203,16 +200,12 @@ defmodule MishkaCms.MixProject do
   # A package is the checkout under `__extensions/<name>` when there is one (`MISHKA_DEPS=hex` skips
   # them). Otherwise it is its Hex release, at the version the second argument names.
   defp mishka_dep(name, version) do
-    if checkout?(name) do
+    if File.dir?(Path.expand("__extensions/#{name}", __DIR__)) and
+         System.get_env("MISHKA_DEPS") != "hex" do
       {name, path: "__extensions/#{name}", override: true}
     else
       {name, version}
     end
-  end
-
-  defp checkout?(name) do
-    System.get_env("MISHKA_DEPS") != "hex" and
-      File.dir?(Path.expand("__extensions/#{name}", __DIR__))
   end
 
   # `mix usage_rules.sync` writes, between its markers in AGENTS.md, a link to the usage rules of every
