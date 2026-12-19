@@ -5,6 +5,7 @@
 
 ### Bug fixes:
 - Security: `phoenix_live_view` 1.2.18, which the core's authoring tokenizer works with, clearing the LiveView advisories
+- Every requirement names the newest Hex release, with sobelow 0.20; bcrypt_elixir 4.0 waits on ash_authentication, igniter 0.9 on igniter_css, and vix 0.46 on the next mishka_cms_core release
 
 # Changelog for MishkaCms 0.0.4
 
