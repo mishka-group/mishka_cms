@@ -99,32 +99,30 @@ defmodule MishkaCms.Plugs.UploadsGateTest do
       assert conn |> get(file) |> response(200) == "site file"
     end
 
-    if Code.ensure_loaded?(MishkaCmsCore.Runtime.Media.Delivery) do
-      test "an unclaimed object cannot fall through to a stale public copy on disk", %{conn: conn} do
-        site = site_with_file(:open)
-        file = on_disk!(site.id, "media/uncategorized/obj-#{Ecto.UUID.generate()}.png")
-        assert conn |> get(file) |> refused?()
-      end
+    test "an unclaimed object cannot fall through to a stale public copy on disk", %{conn: conn} do
+      site = site_with_file(:open)
+      file = on_disk!(site.id, "media/uncategorized/obj-#{Ecto.UUID.generate()}.png")
+      assert conn |> get(file) |> refused?()
+    end
 
-      test "an offline site refuses an object before the provider can answer" do
-        site = site_with_file(:open)
-        path = on_disk!(site.id, "media/uncategorized/obj-#{Ecto.UUID.generate()}.png")
-        file = %{storage_provider: "unavailable", storage_key: Ecto.UUID.generate()}
+    test "an offline site refuses an object before the provider can answer" do
+      site = site_with_file(:open)
+      path = on_disk!(site.id, "media/uncategorized/obj-#{Ecto.UUID.generate()}.png")
+      file = %{storage_provider: "unavailable", storage_key: Ecto.UUID.generate()}
 
-        MishkaCmsCore.Runtime.Media
-        |> Ash.Changeset.for_create(
-          :create,
-          %{name: "image", type: :images, size: 9, format: "png"},
-          tenant: site.id,
-          authorize?: false,
-          private_arguments: %{stored_path: path, stored_object: file}
-        )
-        |> Ash.create!()
+      MishkaCmsCore.Runtime.Media
+      |> Ash.Changeset.for_create(
+        :create,
+        %{name: "image", type: :images, size: 9, format: "png"},
+        tenant: site.id,
+        authorize?: false,
+        private_arguments: %{stored_path: path, stored_object: file}
+      )
+      |> Ash.create!()
 
-        assert build_conn() |> get(path) |> response(503) == ""
-        {:ok, _} = Settings.put("cms.offline", true, site_id: site.id)
-        assert build_conn() |> get(path) |> refused?()
-      end
+      assert build_conn() |> get(path) |> response(503) == ""
+      {:ok, _} = Settings.put("cms.offline", true, site_id: site.id)
+      assert build_conn() |> get(path) |> refused?()
     end
 
     test "an open site's share card is kept a year by any cache", %{conn: conn} do
