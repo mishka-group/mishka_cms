@@ -68,7 +68,7 @@ To upgrade, bump the Mishka packages in `mix.exs`, run `mix deps.update` for the
 
 ### Media storage
 
-Local storage is the default. With a Core release that includes `Media.Delivery`, you can use [a private S3 bucket for new media](https://github.com/mishka-group/mishka_cms_core/blob/master/guides/media-storage.md). Generate and apply the Core migration first. The uploads gate runs before the storage provider. Keep the volume for existing local files and generated assets.
+Uploads are kept on this server's disk by default. Each site can store new files in its own private S3 bucket instead, under **Settings → Media**. See the [media storage guide](https://github.com/mishka-group/mishka_cms_core/blob/master/guides/media-storage.md).
 
 ## 🧩 The Mishka CMS family
 
