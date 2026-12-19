@@ -154,7 +154,8 @@ defmodule MishkaCms.MixProject do
       {:file_system, "~> 1.1 and >= 1.1.1", only: [:test, :dev]},
       {:floki, "~> 0.38.5", only: :test},
       {:lazy_html, "~> 0.1.17"},
-      {:igniter, "~> 0.8.6", only: :dev},
+      # TODO: drop override after igniter_css/igniter_js release with igniter ~> 0.9
+      {:igniter, "~> 0.9", only: :dev, override: true},
       {:usage_rules, "~> 1.3 and >= 1.3.1", only: [:dev]},
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false, warn_if_outdated: true},
       {:credo, "~> 1.7 and >= 1.7.19", only: [:dev, :test], runtime: false},
@@ -168,7 +169,8 @@ defmodule MishkaCms.MixProject do
       # Extra Stuff
       {:jason, "~> 1.4 and >= 1.4.5"},
       {:gettext, "~> 1.1"},
-      {:bcrypt_elixir, "~> 3.3 and >= 3.3.2"},
+      # TODO: drop override after ash_authentication allows bcrypt_elixir ~> 4.0
+      {:bcrypt_elixir, "~> 4.0", override: true},
       {:heroicons,
        github: "tailwindlabs/heroicons",
        tag: "v2.2.0",
