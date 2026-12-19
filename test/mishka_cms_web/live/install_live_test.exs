@@ -978,6 +978,22 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       assert Settings.get("mailer.from") == "noreply@localhost.test"
     end
 
+    # A HOST WHOSE ADDRESS IS REFUSED. A 249-character domain is a valid host, but `noreply@` it is
+    # longer than 254 characters, so both offered addresses fail and the registry's default is shown.
+    test "a host too long for a from address falls back to the default from address", %{
+      conn: conn
+    } do
+      host =
+        Enum.map_join(["a", "b", "c"], ".", &String.duplicate(&1, 63)) <>
+          "." <>
+          String.duplicate("d", 53) <> ".com"
+
+      view = to_settings(conn, %{@valid | "host" => host})
+
+      assert has_element?(view, "#install-settings-form")
+      refute has_element?(view, "#install-set-mailer-from[value^='noreply@']")
+    end
+
     test "a real domain's pre-filled from address is noreply at that domain", %{conn: conn} do
       view = to_settings(conn, %{@valid | "host" => "acme.com"})
 
@@ -1005,6 +1021,103 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       assert html =~ "must be a valid email"
       assert has_element?(view, "#installer-settings")
       refute Install.installed?()
+    end
+  end
+
+  # THE WIZARD STORES A SITE UNDER ITS ACE NAME. An admin types the name as people read it, and the
+  # site, the master's email and the sender are the `xn--` form a browser sends and a mail server is
+  # given; a name that is not a valid one is refused with what is wrong with it.
+  describe "international domains" do
+    test "a malformed name is refused with a sentence, and nothing installs", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/install")
+
+      html =
+        view
+        |> form("#install-form", install: %{@valid | "host" => "xn--zz.com"})
+        |> render_submit()
+
+      assert html =~ "The part after xn-- is not valid Punycode."
+      assert has_element?(view, "#install-form")
+      refute has_element?(view, "#installer-uikit")
+
+      html =
+        view
+        |> form("#install-form", install: %{@valid | "host" => "ab--cd.com"})
+        |> render_submit()
+
+      assert html =~ "hyphens as its third and fourth characters"
+      refute has_element?(view, "#installer-uikit")
+
+      html =
+        view
+        |> form("#install-form", install: %{@valid | "host" => "https://acme.com"})
+        |> render_submit()
+
+      assert html =~ "Leave out http:// or https://"
+      refute Install.installed?()
+    end
+
+    test "an email whose domain is not a valid name is refused", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/install")
+
+      html =
+        view
+        |> form("#install-form", install: %{@valid | "email" => "owner@xn--zz.com"})
+        |> render_submit()
+
+      assert html =~ "must be a valid email"
+      refute has_element?(view, "#installer-uikit")
+      refute Install.installed?()
+    end
+
+    test "a sender at a malformed domain is refused on the settings step", %{conn: conn} do
+      view = to_settings(conn)
+
+      html =
+        view
+        |> form("#install-settings-form",
+          settings: %{"site.title" => "Acme", "mailer.from" => "info@xn--zz.com"}
+        )
+        |> render_submit()
+
+      assert html =~ "must be a valid email"
+      assert has_element?(view, "#installer-settings")
+      refute Install.installed?()
+    end
+
+    test "a Unicode domain and email are accepted and stored in ACE form", %{conn: conn} do
+      own_media_dir!()
+      config = %{@valid | "host" => "Bücher.de", "email" => "owner@bücher.de"}
+      view = to_settings(conn, config)
+
+      assert has_element?(view, "#install-set-mailer-from[value='noreply@xn--bcher-kva.de']")
+
+      view |> form("#install-settings-form") |> render_submit()
+      render_async(view, 15_000)
+      view |> element("#install-finish") |> render_click()
+
+      assert [site] = Site |> Ash.read!(authorize?: false)
+      assert site.host == "xn--bcher-kva.de"
+
+      assert [user] = User |> Ash.Query.filter(is_nil(site_id)) |> Ash.read!(authorize?: false)
+      assert to_string(user.email) == "owner@xn--bcher-kva.de"
+      assert Settings.get("mailer.from") == "noreply@xn--bcher-kva.de"
+
+      # THE DONE SCREEN READS THE NAME AS PEOPLE DO.
+      assert has_element?(view, "#install-done", "bücher.de")
+    end
+
+    test "a look-alike name is stored and shown in its xn-- form", %{conn: conn} do
+      own_media_dir!()
+      view = to_settings(conn, %{@valid | "host" => "аррӏе.com"})
+
+      view |> form("#install-settings-form") |> render_submit()
+      render_async(view, 15_000)
+      view |> element("#install-finish") |> render_click()
+
+      assert [site] = Site |> Ash.read!(authorize?: false)
+      assert site.host == "xn--80ak6aa92e.com"
+      assert has_element?(view, "#install-done", "xn--80ak6aa92e.com")
     end
   end
 

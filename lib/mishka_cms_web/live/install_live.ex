@@ -80,7 +80,9 @@ defmodule MishkaCmsWeb.InstallLive do
   use MishkaCmsWeb, :live_view
 
   alias MishkaCmsCore.Install.{Bootstrap, Extensions, Seeds, UiKitCatalog}
+  alias MishkaCmsCore.Mail
   alias MishkaCmsCore.Runtime.Handlers.UiKitHandler
+  alias MishkaCmsCore.Runtime.Idna
   alias MishkaCmsCore.Runtime.Languages
   alias MishkaCmsCore.Runtime.Plugs.SiteLookupPlug
   alias MishkaCmsCore.Settings
@@ -571,7 +573,7 @@ defmodule MishkaCmsWeb.InstallLive do
         <p>
           {raw(
             gettext("Your site {$host} is ready — sign in as the master admin to continue.",
-              host: strong(@site.host)
+              host: strong(Idna.display(@site.host))
             )
           )}
         </p>
@@ -2946,10 +2948,10 @@ defmodule MishkaCmsWeb.InstallLive do
 
   defp bootstrap_params(config, selection, settings) do
     %{
-      email: config["email"],
+      email: stored(Mail.address(config["email"]), config["email"]),
       password: config["password"],
       site_name: config["site_name"],
-      host: config["host"],
+      host: stored(Idna.host(config["host"]), config["host"]),
       component_selection: selection,
       settings: settings
     }
@@ -3259,14 +3261,16 @@ defmodule MishkaCmsWeb.InstallLive do
   # OFFERED THROUGH THE SAME CHECK IT IS SUBMITTED THROUGH, or the step refuses its own default: a
   # dotless host such as `localhost` makes `noreply@localhost`, which has no dot to pass. Such a
   # host gets `.test`, as the dev seeds' accounts do; a host that still fails gets the registry's.
+  # The offered address has its domain in ACE form, as the mailer is given it.
   defp install_default(%{key: "mailer.from"} = definition, config) do
     host = trimmed(config["host"])
 
-    Enum.find(
-      ["noreply@#{host}", "noreply@#{host}.test"],
-      definition.default,
-      &valid_email?/1
-    )
+    Enum.find_value(["noreply@#{host}", "noreply@#{host}.test"], definition.default, fn address ->
+      case Mail.address(address) do
+        {:ok, ace} -> ace
+        {:error, _sentence} -> nil
+      end
+    end)
   end
 
   defp install_default(definition, _config), do: definition.default
@@ -3352,12 +3356,22 @@ defmodule MishkaCmsWeb.InstallLive do
       dgettext_noop("errors", "must be 3–70 characters")
     )
     |> error_if(is_nil(host), :host, dgettext_noop("errors", "is required"))
-    |> error_if(
-      host && !valid_host?(host),
-      :host,
-      dgettext_noop("errors", "must be a bare domain (no http://)")
-    )
+    |> host_error(host)
   end
+
+  # A domain the site is stored under, in ACE form: Unicode is accepted, and a malformed name is
+  # refused with the sentence that says what is wrong with it.
+  defp host_error(errors, nil), do: errors
+
+  defp host_error(errors, host) do
+    case Idna.host(host) do
+      {:ok, _ace} -> errors
+      {:error, reason} -> errors ++ [{:host, {Idna.message(reason), []}}]
+    end
+  end
+
+  defp stored({:ok, ace}, _typed), do: ace
+  defp stored(_refused, typed), do: typed
 
   defp error_if(errors, true, field, msg), do: errors ++ [{field, {msg, []}}]
   defp error_if(errors, _condition, _field, _msg), do: errors
@@ -3371,9 +3385,7 @@ defmodule MishkaCmsWeb.InstallLive do
     end
   end
 
-  defp valid_email?(email), do: String.match?(email, ~r/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
-
-  defp valid_host?(host), do: String.match?(host, ~r/^[a-zA-Z0-9.-]+$/)
+  defp valid_email?(email), do: match?({:ok, _ace}, Mail.address(email))
 
   defp error_message(error) when is_exception(error), do: Exception.message(error)
   defp error_message(error), do: inspect(error)

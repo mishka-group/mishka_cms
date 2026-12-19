@@ -37,17 +37,17 @@ msgstr ""
 msgid "close"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2827
+#: lib/mishka_cms_web/live/install_live.ex:2829
 #, elixir-autogen, elixir-format
 msgid ".input {$count :number}\n.match $count\none {{{$count} UI-kit package}}\n* {{{$count} UI-kit packages}}"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:936
+#: lib/mishka_cms_web/live/install_live.ex:938
 #, elixir-autogen, elixir-format
 msgid "{$count} package(s) could not be fetched."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2775
+#: lib/mishka_cms_web/live/install_live.ex:2777
 #, elixir-autogen, elixir-format
 msgid "{$kits} building blocks"
 msgstr ""
@@ -57,52 +57,52 @@ msgstr ""
 msgid "{$name} · preview"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1053
+#: lib/mishka_cms_web/live/install_live.ex:1055
 #, elixir-autogen, elixir-format
 msgid "{$selected} of {$total} chosen · plain style, extras optional"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1249
+#: lib/mishka_cms_web/live/install_live.ex:1251
 #, elixir-autogen, elixir-format
 msgid "{$value} · default"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1024
+#: lib/mishka_cms_web/live/install_live.ex:1026
 #, elixir-autogen, elixir-format
 msgid "A {$schema} JSON. It is checked and cached beside the official packages before anything is installed."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:667
+#: lib/mishka_cms_web/live/install_live.ex:669
 #, elixir-autogen, elixir-format
 msgid "A couple of basics to finish setup — you can change them any time later."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1988
+#: lib/mishka_cms_web/live/install_live.ex:1990
 #, elixir-autogen, elixir-format
 msgid "A modular, multi-tenant content platform built with Elixir, Phoenix & Ash."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2344
+#: lib/mishka_cms_web/live/install_live.ex:2346
 #, elixir-autogen, elixir-format
 msgid "A visitor whose address names no language is answered in the primary one. Every page this install writes answers each language here; the settings page changes the list later."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2291
+#: lib/mishka_cms_web/live/install_live.ex:2293
 #, elixir-autogen, elixir-format
 msgid "Add a language"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:982
+#: lib/mishka_cms_web/live/install_live.ex:984
 #, elixir-autogen, elixir-format
 msgid "Add a package by URL"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:721
+#: lib/mishka_cms_web/live/install_live.ex:723
 #, elixir-autogen, elixir-format
 msgid "Add a starter home page"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:587
+#: lib/mishka_cms_web/live/install_live.ex:589
 #, elixir-autogen, elixir-format
 msgid "Admin dashboard:"
 msgstr ""
@@ -112,35 +112,35 @@ msgstr ""
 msgid "Administrators of this site can {$link} to continue."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1147
+#: lib/mishka_cms_web/live/install_live.ex:1149
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1121
+#: lib/mishka_cms_web/live/install_live.ex:1123
 #, elixir-autogen, elixir-format
 msgid "All kits"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:701
-#: lib/mishka_cms_web/live/install_live.ex:1412
+#: lib/mishka_cms_web/live/install_live.ex:703
+#: lib/mishka_cms_web/live/install_live.ex:1414
 #, elixir-autogen, elixir-format
 msgid "At least 8 characters"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:740
-#: lib/mishka_cms_web/live/install_live.ex:1298
-#: lib/mishka_cms_web/live/install_live.ex:1369
+#: lib/mishka_cms_web/live/install_live.ex:742
+#: lib/mishka_cms_web/live/install_live.ex:1300
+#: lib/mishka_cms_web/live/install_live.ex:1371
 #, elixir-autogen, elixir-format
 msgid "Back"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:641
+#: lib/mishka_cms_web/live/install_live.ex:643
 #, elixir-autogen, elixir-format
 msgid "Back to sample data"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:642
+#: lib/mishka_cms_web/live/install_live.ex:644
 #, elixir-autogen, elixir-format
 msgid "Back to settings"
 msgstr ""
@@ -155,50 +155,50 @@ msgstr ""
 msgid "Bad Request"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:676
+#: lib/mishka_cms_web/live/install_live.ex:678
 #, elixir-autogen, elixir-format
 msgid "Basics"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1449
-#: lib/mishka_cms_web/live/install_live.ex:2907
+#: lib/mishka_cms_web/live/install_live.ex:1451
+#: lib/mishka_cms_web/live/install_live.ex:2909
 #, elixir-autogen, elixir-format
 msgid "Checking…"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:3165
+#: lib/mishka_cms_web/live/install_live.ex:3167
 #, elixir-autogen, elixir-format
 msgid "Choose a language from the list."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:776
+#: lib/mishka_cms_web/live/install_live.ex:778
 #, elixir-autogen, elixir-format
 msgid "Choose what to install"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1105
+#: lib/mishka_cms_web/live/install_live.ex:1107
 #, elixir-autogen, elixir-format
 msgid "Clear"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:536
+#: lib/mishka_cms_web/live/install_live.ex:538
 #, elixir-autogen, elixir-format
 msgid "Components"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:535
-#: lib/mishka_cms_web/live/install_live.ex:1396
+#: lib/mishka_cms_web/live/install_live.ex:537
+#: lib/mishka_cms_web/live/install_live.ex:1398
 #, elixir-autogen, elixir-format
 msgid "Configuration"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1198
+#: lib/mishka_cms_web/live/install_live.ex:1200
 #, elixir-autogen, elixir-format
 msgid "Configure options"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:710
-#: lib/mishka_cms_web/live/install_live.ex:1422
+#: lib/mishka_cms_web/live/install_live.ex:712
+#: lib/mishka_cms_web/live/install_live.ex:1424
 #, elixir-autogen, elixir-format
 msgid "Confirm password"
 msgstr ""
@@ -208,22 +208,22 @@ msgstr ""
 msgid "Conflict"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:653
+#: lib/mishka_cms_web/live/install_live.ex:655
 #, elixir-autogen, elixir-format
 msgid "Continue"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:964
+#: lib/mishka_cms_web/live/install_live.ex:966
 #, elixir-autogen, elixir-format
 msgid "Copy the URL for {$label}"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1074
+#: lib/mishka_cms_web/live/install_live.ex:1076
 #, elixir-autogen, elixir-format
 msgid "Customize"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1436
+#: lib/mishka_cms_web/live/install_live.ex:1438
 #, elixir-autogen, elixir-format
 msgid "Domain"
 msgstr ""
@@ -238,57 +238,57 @@ msgstr ""
 msgid "Draft preview"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1403
+#: lib/mishka_cms_web/live/install_live.ex:1405
 #, elixir-autogen, elixir-format
 msgid "Email"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:666
+#: lib/mishka_cms_web/live/install_live.ex:668
 #, elixir-autogen, elixir-format
 msgid "Essential settings"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2340
+#: lib/mishka_cms_web/live/install_live.ex:2342
 #, elixir-autogen, elixir-format
 msgid "Every language this install offers is on the list."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:648
+#: lib/mishka_cms_web/live/install_live.ex:650
 #, elixir-autogen, elixir-format
 msgid "Every step finished. Continue to sign in as the master admin."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:974
+#: lib/mishka_cms_web/live/install_live.ex:976
 #, elixir-autogen, elixir-format
 msgid "Everything below is what did load — install the rest later from the admin."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2419
+#: lib/mishka_cms_web/live/install_live.ex:2421
 #, elixir-autogen, elixir-format
 msgid "Fair"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1018
+#: lib/mishka_cms_web/live/install_live.ex:1020
 #, elixir-autogen, elixir-format
 msgid "Fetch"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:823
+#: lib/mishka_cms_web/live/install_live.ex:825
 #, elixir-autogen, elixir-format
 msgid "Fetching {$kits}…"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1016
+#: lib/mishka_cms_web/live/install_live.ex:1018
 #, elixir-autogen, elixir-format
 msgid "Fetching…"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1331
+#: lib/mishka_cms_web/live/install_live.ex:1333
 #, elixir-autogen, elixir-format
 msgid "For local development only — sample master, sites, users and content."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1440
+#: lib/mishka_cms_web/live/install_live.ex:1442
 #, elixir-autogen, elixir-format
 msgid "For local development you can use {$host}."
 msgstr ""
@@ -303,7 +303,7 @@ msgstr ""
 msgid "Gateway Timeout"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:594
+#: lib/mishka_cms_web/live/install_live.ex:596
 #, elixir-autogen, elixir-format
 msgid "Go to login"
 msgstr ""
@@ -313,44 +313,44 @@ msgstr ""
 msgid "Gone"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2420
+#: lib/mishka_cms_web/live/install_live.ex:2422
 #, elixir-autogen, elixir-format
 msgid "Good"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1074
+#: lib/mishka_cms_web/live/install_live.ex:1076
 #, elixir-autogen, elixir-format
 msgid "Hide"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:538
-#: lib/mishka_cms_web/live/install_live.ex:757
+#: lib/mishka_cms_web/live/install_live.ex:540
+#: lib/mishka_cms_web/live/install_live.ex:759
 #, elixir-autogen, elixir-format
 msgid "Install"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:106
+#: lib/mishka_cms_web/live/install_live.ex:108
 #, elixir-autogen, elixir-format
 msgid "Install — Mishka CMS"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:610
+#: lib/mishka_cms_web/live/install_live.ex:612
 #, elixir-autogen, elixir-format
 msgid "Installation"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:551
-#: lib/mishka_cms_web/live/install_live.ex:647
+#: lib/mishka_cms_web/live/install_live.ex:553
+#: lib/mishka_cms_web/live/install_live.ex:649
 #, elixir-autogen, elixir-format
 msgid "Installation complete"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:633
+#: lib/mishka_cms_web/live/install_live.ex:635
 #, elixir-autogen, elixir-format
 msgid "Installation failed"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:753
+#: lib/mishka_cms_web/live/install_live.ex:755
 #, elixir-autogen, elixir-format
 msgid "Installing…"
 msgstr ""
@@ -365,12 +365,12 @@ msgstr ""
 msgid "Invalid setup token"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2246
+#: lib/mishka_cms_web/live/install_live.ex:2248
 #, elixir-autogen, elixir-format
 msgid "Languages"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2315
+#: lib/mishka_cms_web/live/install_live.ex:2317
 #, elixir-autogen, elixir-format
 msgid "Languages to add"
 msgstr ""
@@ -380,33 +380,33 @@ msgstr ""
 msgid "Links to other pages open the published site in a new tab."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1330
-#: lib/mishka_cms_web/live/install_live.ex:1379
+#: lib/mishka_cms_web/live/install_live.ex:1332
+#: lib/mishka_cms_web/live/install_live.ex:1381
 #, elixir-autogen, elixir-format
 msgid "Load sample data"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:609
+#: lib/mishka_cms_web/live/install_live.ex:611
 #, elixir-autogen, elixir-format
 msgid "Loading sample data"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2266
+#: lib/mishka_cms_web/live/install_live.ex:2268
 #, elixir-autogen, elixir-format
 msgid "Make {$language} the primary language"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2270
+#: lib/mishka_cms_web/live/install_live.ex:2272
 #, elixir-autogen, elixir-format
 msgid "Make primary"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1400
+#: lib/mishka_cms_web/live/install_live.ex:1402
 #, elixir-autogen, elixir-format
 msgid "Master Admin"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1353
+#: lib/mishka_cms_web/live/install_live.ex:1355
 #, elixir-autogen, elixir-format
 msgid "Master login will be {$email} / {$password}"
 msgstr ""
@@ -421,47 +421,47 @@ msgstr ""
 msgid "Method Not Allowed"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:991
+#: lib/mishka_cms_web/live/install_live.ex:993
 #, elixir-autogen, elixir-format
 msgid "Mishka takes no responsibility for them: their components run inside your admin and render on your visitors' pages. Install only from a source you trust."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1434
+#: lib/mishka_cms_web/live/install_live.ex:1436
 #, elixir-autogen, elixir-format
 msgid "My CMS"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2011
+#: lib/mishka_cms_web/live/install_live.ex:2013
 #, elixir-autogen, elixir-format
 msgid "Need help?"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1452
+#: lib/mishka_cms_web/live/install_live.ex:1454
 #, elixir-autogen, elixir-format
 msgid "Next: choose components"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1312
+#: lib/mishka_cms_web/live/install_live.ex:1314
 #, elixir-autogen, elixir-format
 msgid "Next: settings"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:848
+#: lib/mishka_cms_web/live/install_live.ex:850
 #, elixir-autogen, elixir-format
 msgid "No UI-kit bundle could be loaded."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1260
+#: lib/mishka_cms_web/live/install_live.ex:1262
 #, elixir-autogen, elixir-format
 msgid "No components match “{$query}”."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2337
+#: lib/mishka_cms_web/live/install_live.ex:2339
 #, elixir-autogen, elixir-format
 msgid "No language matches “{$query}”."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1154
+#: lib/mishka_cms_web/live/install_live.ex:1156
 #, elixir-autogen, elixir-format
 msgid "None"
 msgstr ""
@@ -481,35 +481,35 @@ msgstr ""
 msgid "Not Implemented"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:989
+#: lib/mishka_cms_web/live/install_live.ex:991
 #, elixir-autogen, elixir-format
 msgid "Packages from outside the official channels are not ours."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1037
-#: lib/mishka_cms_web/live/install_live.ex:2766
+#: lib/mishka_cms_web/live/install_live.ex:1039
+#: lib/mishka_cms_web/live/install_live.ex:2768
 #, elixir-autogen, elixir-format
 msgid "Page building blocks"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:699
-#: lib/mishka_cms_web/live/install_live.ex:1410
+#: lib/mishka_cms_web/live/install_live.ex:701
+#: lib/mishka_cms_web/live/install_live.ex:1412
 #, elixir-autogen, elixir-format
 msgid "Password"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2400
+#: lib/mishka_cms_web/live/install_live.ex:2402
 #, elixir-autogen, elixir-format
 msgid "Password strength: {$strength}"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:712
-#: lib/mishka_cms_web/live/install_live.ex:1424
+#: lib/mishka_cms_web/live/install_live.ex:714
+#: lib/mishka_cms_web/live/install_live.ex:1426
 #, elixir-autogen, elixir-format
 msgid "Re-enter password"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2278
+#: lib/mishka_cms_web/live/install_live.ex:2280
 #, elixir-autogen, elixir-format
 msgid "Remove {$language}"
 msgstr ""
@@ -524,63 +524,63 @@ msgstr ""
 msgid "Request Timeout"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1180
+#: lib/mishka_cms_web/live/install_live.ex:1182
 #, elixir-autogen, elixir-format
 msgid "Required by {$names}"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1222
+#: lib/mishka_cms_web/live/install_live.ex:1224
 #, elixir-autogen, elixir-format
 msgid "Reset defaults"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:946
+#: lib/mishka_cms_web/live/install_live.ex:948
 #, elixir-autogen, elixir-format
 msgid "Retry"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:870
-#: lib/mishka_cms_web/live/install_live.ex:895
+#: lib/mishka_cms_web/live/install_live.ex:872
+#: lib/mishka_cms_web/live/install_live.ex:897
 #, elixir-autogen, elixir-format
 msgid "Retry download"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:859
+#: lib/mishka_cms_web/live/install_live.ex:861
 #, elixir-autogen, elixir-format
 msgid "Retry, or drop a bundle into {$path} and reload."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1976
+#: lib/mishka_cms_web/live/install_live.ex:1978
 #, elixir-autogen, elixir-format
 msgid "SETUP WIZARD · v{$version}"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1981
+#: lib/mishka_cms_web/live/install_live.ex:1983
 #, elixir-autogen, elixir-format
 msgid "STEP {$step} / 4"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:580
+#: lib/mishka_cms_web/live/install_live.ex:582
 #, elixir-autogen, elixir-format
 msgid "Sample data loaded — master login {$email} / {$password}"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2299
+#: lib/mishka_cms_web/live/install_live.ex:2301
 #, elixir-autogen, elixir-format
 msgid "Search by name or code…"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1087
+#: lib/mishka_cms_web/live/install_live.ex:1089
 #, elixir-autogen, elixir-format
 msgid "Search components…"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1376
+#: lib/mishka_cms_web/live/install_live.ex:1378
 #, elixir-autogen, elixir-format
 msgid "Seeding…"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1097
+#: lib/mishka_cms_web/live/install_live.ex:1099
 #, elixir-autogen, elixir-format
 msgid "Select all"
 msgstr ""
@@ -590,17 +590,17 @@ msgstr ""
 msgid "Service Unavailable"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1397
+#: lib/mishka_cms_web/live/install_live.ex:1399
 #, elixir-autogen, elixir-format
 msgid "Set up your master admin and your first site."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:612
+#: lib/mishka_cms_web/live/install_live.ex:614
 #, elixir-autogen, elixir-format
 msgid "Setting up everything your CMS needs — sit tight."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:537
+#: lib/mishka_cms_web/live/install_live.ex:539
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr ""
@@ -610,12 +610,12 @@ msgstr ""
 msgid "Setup token not configured. Set MISHKA_SETUP_TOKEN and open /install?token=<value>."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1433
+#: lib/mishka_cms_web/live/install_live.ex:1435
 #, elixir-autogen, elixir-format
 msgid "Site name"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2421
+#: lib/mishka_cms_web/live/install_live.ex:2423
 #, elixir-autogen, elixir-format
 msgid "Strong"
 msgstr ""
@@ -645,43 +645,43 @@ msgstr ""
 msgid "We are currently undergoing maintenance. Please check back soon."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2418
+#: lib/mishka_cms_web/live/install_live.ex:2420
 #, elixir-autogen, elixir-format
 msgid "Weak"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1430
+#: lib/mishka_cms_web/live/install_live.ex:1432
 #, elixir-autogen, elixir-format
 msgid "Website"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:573
+#: lib/mishka_cms_web/live/install_live.ex:575
 #, elixir-autogen, elixir-format
 msgid "Your site {$host} is ready — sign in as the master admin to continue."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:723
+#: lib/mishka_cms_web/live/install_live.ex:725
 #, elixir-autogen, elixir-format
 msgid "always added, with the header and footer every page is drawn in"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1349
+#: lib/mishka_cms_web/live/install_live.ex:1351
 #, elixir-autogen, elixir-format
 msgid "always included"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2258
+#: lib/mishka_cms_web/live/install_live.ex:2260
 #, elixir-autogen, elixir-format
 msgid "primary"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1190
+#: lib/mishka_cms_web/live/install_live.ex:1192
 #, elixir-autogen, elixir-format
 msgid "required"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2256
-#: lib/mishka_cms_web/live/install_live.ex:2331
+#: lib/mishka_cms_web/live/install_live.ex:2258
+#: lib/mishka_cms_web/live/install_live.ex:2333
 #, elixir-autogen, elixir-format
 msgid "right to left"
 msgstr ""
@@ -691,17 +691,17 @@ msgstr ""
 msgid "sign in"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2821
+#: lib/mishka_cms_web/live/install_live.ex:2823
 #, elixir-autogen, elixir-format
 msgid "the UI-kit bundles on disk"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2786
+#: lib/mishka_cms_web/live/install_live.ex:2788
 #, elixir-autogen, elixir-format
 msgid "unversioned"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1463
+#: lib/mishka_cms_web/live/install_live.ex:1465
 #, elixir-autogen, elixir-format
 msgid "⚡ Or load sample data for development"
 msgstr ""
@@ -711,22 +711,22 @@ msgstr ""
 msgid "The original was changed after this draft was made."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2351
+#: lib/mishka_cms_web/live/install_live.ex:2353
 #, elixir-autogen, elixir-format
 msgid "Language in addresses"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2373
+#: lib/mishka_cms_web/live/install_live.ex:2375
 #, elixir-autogen, elixir-format
 msgid "Pages keep their paths either way; the settings page changes this later."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:3205
+#: lib/mishka_cms_web/live/install_live.ex:3207
 #, elixir-autogen, elixir-format
 msgid "No prefix for the primary language"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:3207
+#: lib/mishka_cms_web/live/install_live.ex:3209
 #, elixir-autogen, elixir-format
 msgid "A prefix for every language"
 msgstr ""
@@ -736,12 +736,12 @@ msgstr ""
 msgid "Building preview…"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2898
+#: lib/mishka_cms_web/live/install_live.ex:2900
 #, elixir-autogen, elixir-format
 msgid "Chelekom's releases could not be looked up: {$reason}."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:892
+#: lib/mishka_cms_web/live/install_live.ex:894
 #, elixir-autogen, elixir-format
 msgid "Contact Mishka CMS support"
 msgstr ""
@@ -751,67 +751,67 @@ msgstr ""
 msgid "Draft preview — its CSS is built from this draft, its own styles included, each time it is opened."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:790
+#: lib/mishka_cms_web/live/install_live.ex:792
 #, elixir-autogen, elixir-format
 msgid "Kit version"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2871
+#: lib/mishka_cms_web/live/install_live.ex:2873
 #, elixir-autogen, elixir-format
 msgid "Master"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:902
+#: lib/mishka_cms_web/live/install_live.ex:904
 #, elixir-autogen, elixir-format
 msgid "No release has the UI kits yet."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2901
+#: lib/mishka_cms_web/live/install_live.ex:2903
 #, elixir-autogen, elixir-format
 msgid "No release of Chelekom has them, and its master branch does not either."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:909
+#: lib/mishka_cms_web/live/install_live.ex:911
 #, elixir-autogen, elixir-format
 msgid "No stable release has the UI kits yet."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:880
+#: lib/mishka_cms_web/live/install_live.ex:882
 #, elixir-autogen, elixir-format
 msgid "Please contact Mishka CMS support. You can retry, or carry on and add the components later from the admin."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2870
+#: lib/mishka_cms_web/live/install_live.ex:2872
 #, elixir-autogen, elixir-format
 msgid "Pre-release"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:778
+#: lib/mishka_cms_web/live/install_live.ex:780
 #, elixir-autogen, elixir-format
 msgid "Ready-made pieces for building your pages, and the features your site runs on. What every site needs is selected already — carry straight on, or open a section to add more."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2869
+#: lib/mishka_cms_web/live/install_live.ex:2871
 #, elixir-autogen, elixir-format
 msgid "Stable"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:877
+#: lib/mishka_cms_web/live/install_live.ex:879
 #, elixir-autogen, elixir-format
 msgid "The UI-kit packages could not be found."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2892
+#: lib/mishka_cms_web/live/install_live.ex:2894
 #, elixir-autogen, elixir-format
 msgid "The kits already on this server. Pick a version to fetch one."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2885
+#: lib/mishka_cms_web/live/install_live.ex:2887
 #, elixir-autogen, elixir-format
 msgid "The newest release, pre-releases included: {$tag}."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2882
+#: lib/mishka_cms_web/live/install_live.ex:2884
 #, elixir-autogen, elixir-format
 msgid "The newest stable release, {$tag}."
 msgstr ""
@@ -821,78 +821,78 @@ msgstr ""
 msgid "The preview's styles could not be built. Reload the page to try again."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1038
+#: lib/mishka_cms_web/live/install_live.ex:1040
 #, elixir-autogen, elixir-format
 msgid "They appear here once the UI kits are downloaded."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2889
+#: lib/mishka_cms_web/live/install_live.ex:2891
 #, elixir-autogen, elixir-format
 msgid "Unreleased: the files on Chelekom's master branch, which may change at any time."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:911
+#: lib/mishka_cms_web/live/install_live.ex:913
 #, elixir-autogen, elixir-format
 msgid "Using pre-release {$tag}, the newest release that has them."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:904
+#: lib/mishka_cms_web/live/install_live.ex:906
 #, elixir-autogen, elixir-format
 msgid "Using the files on Chelekom's master branch, which may change at any time."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2189
+#: lib/mishka_cms_web/live/install_live.ex:2191
 #, elixir-autogen, elixir-format
 msgid "{$chosen} of {$total} chosen"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2180
+#: lib/mishka_cms_web/live/install_live.ex:2182
 #, elixir-autogen, elixir-format
 msgid ".input {$count :number}\n.match $count\none {{1 part · required}}\n* {{{$count} parts · all required}}"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1347
+#: lib/mishka_cms_web/live/install_live.ex:1349
 #, elixir-autogen, elixir-format
 msgid "Core data (sites, users, permissions) is {$included}."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:752
-#: lib/mishka_cms_web/live/install_live.ex:1309
+#: lib/mishka_cms_web/live/install_live.ex:754
+#: lib/mishka_cms_web/live/install_live.ex:1311
 #, elixir-autogen, elixir-format
 msgid "Loading components…"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1275
+#: lib/mishka_cms_web/live/install_live.ex:1277
 #, elixir-autogen, elixir-format
 msgid "Open a row to see and change what it installs. Required parts are always installed; an extension can also be set up later, from its own menu."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2134
+#: lib/mishka_cms_web/live/install_live.ex:2136
 #, elixir-autogen, elixir-format
 msgid "Required"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:1273
+#: lib/mishka_cms_web/live/install_live.ex:1275
 #, elixir-autogen, elixir-format
 msgid "What gets installed"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2172
+#: lib/mishka_cms_web/live/install_live.ex:2174
 #, elixir-autogen, elixir-format
 msgid "needs an answer"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2186
+#: lib/mishka_cms_web/live/install_live.ex:2188
 #, elixir-autogen, elixir-format
 msgid "not chosen"
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:2385
+#: lib/mishka_cms_web/live/install_live.ex:2387
 #, elixir-autogen, elixir-format
 msgid "A reload keeps every answer except the password. Please enter it again."
 msgstr ""
 
-#: lib/mishka_cms_web/live/install_live.ex:693
+#: lib/mishka_cms_web/live/install_live.ex:695
 #, elixir-autogen, elixir-format
 msgid "Master Admin password"
 msgstr ""
