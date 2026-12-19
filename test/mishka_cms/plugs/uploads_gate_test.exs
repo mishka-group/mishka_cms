@@ -74,9 +74,10 @@ defmodule MishkaCms.Plugs.UploadsGateTest do
   end
 
   describe "through the endpoint, as a visitor" do
-    test "an open site's file is kept five minutes by any cache with its ETag, and no cookie", %{
-      conn: conn
-    } do
+    test "an open site's file is kept the site's time by any cache with its ETag, and no cookie",
+         %{
+           conn: conn
+         } do
       site = site_with_file(:open)
 
       served = get(conn, site.file)
@@ -91,10 +92,27 @@ defmodule MishkaCms.Plugs.UploadsGateTest do
 
       unchanged = build_conn() |> put_req_header("if-none-match", etag) |> get(site.file)
       assert unchanged.status == 304
+      assert get_resp_header(unchanged, "cache-control") == ["public, max-age=300"]
 
       variant = build_conn() |> get(on_disk!(site.id, "variants/note/thumb.txt"))
       assert variant.status == 200
       assert get_resp_header(variant, "cache-control") == ["public, max-age=300"]
+
+      key = MishkaCmsCore.Runtime.Media.CacheControl.setting_key()
+      {:ok, _} = Settings.put(key, 3600)
+
+      assert build_conn() |> get(site.file) |> get_resp_header("cache-control") == [
+               "public, max-age=3600"
+             ]
+
+      {:ok, _} = Settings.put(key, 0, site_id: site.id)
+
+      assert build_conn() |> get(site.file) |> get_resp_header("cache-control") == [
+               "public, no-cache"
+             ]
+
+      card = build_conn() |> get(on_disk!(site.id, "share/card.jpg"))
+      assert get_resp_header(card, "cache-control") == ["public, max-age=31536000, immutable"]
     end
 
     test "a local file with an obj- prefix keeps its address", %{conn: conn} do

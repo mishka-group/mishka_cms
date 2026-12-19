@@ -61,19 +61,23 @@ defmodule MishkaCmsWeb.Endpoint do
   # The gate applies to private objects too. Resolve them before any copy on disk can answer.
   plug MishkaCmsCore.Runtime.Media.Delivery
 
+  # How long any cache may keep an open site's file before it asks again with the ETag: the site's
+  # time on Settings → Media (`MishkaCmsCore.Runtime.Media.CacheControl`, 300 seconds by default),
+  # set when the file is sent, since `Plug.Static`'s own header is fixed at compile time. A media
+  # file can be replaced or archived at the same address, so the change shows within that time, as
+  # for a stored object (`MishkaCmsCore.Runtime.Media.Delivery`).
+  plug MishkaCmsCore.Runtime.Media.CacheControl
+
   # From the folder the files are written to, asked on every request: `priv/static` in development,
-  # the volume under MISHKA_DATA_DIR in production (`:media_static_dir`, config/runtime.exs). Any
-  # cache may keep a file five minutes, then asks again with its ETag: a media file can be replaced
-  # or archived at the same address, so the change shows within five minutes, as for a stored
-  # object (`MishkaCmsCore.Runtime.Media.Delivery`). A share card or icon is named by what it shows,
-  # so it is kept a year (`MishkaCmsCore.Runtime.ShareCard.static_headers/1`).
+  # the volume under MISHKA_DATA_DIR in production (`:media_static_dir`, config/runtime.exs). A
+  # `?vsn=` request is answered like any other, with its ETag. A share card or icon is named by
+  # what it shows, so it is kept a year (`MishkaCmsCore.Runtime.ShareCard.static_headers/1`).
   plug Plug.Static,
     at: "/",
     from: {MishkaCmsCore.Runtime.Media, :static_dir, []},
     gzip: !code_reloading?,
     only: ~w(uploads),
-    cache_control_for_etags: "public, max-age=300",
-    cache_control_for_vsn_requests: "public, max-age=300",
+    cache_control_for_vsn_requests: nil,
     headers: {MishkaCmsCore.Runtime.ShareCard, :static_headers, []}
 
   # A picture variant not made yet is sent to its original, once, until the media job writes it.
