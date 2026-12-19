@@ -3,6 +3,9 @@
 ### Features:
 - The install wizard takes an international domain and email (`bücher.de`) and stores them in ACE form (`xn--bcher-kva.de`), refuses a malformed name with a sentence that says what is wrong, offers the sender in ACE form and shows the finished site's name in Unicode where that is safe
 
+### Bug fixes:
+- Security: `phoenix_live_view` 1.2.18, which the core's authoring tokenizer works with, clearing the LiveView advisories
+
 # Changelog for MishkaCms 0.0.4
 
 ### Features:

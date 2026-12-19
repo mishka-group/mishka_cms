@@ -97,8 +97,7 @@ defmodule MishkaCms.MixProject do
       # Phoenix Prod Stuff
       {:phoenix, "~> 1.8 and >= 1.8.19"},
       {:phoenix_html, "~> 4.4"},
-      # TODO: 1.2.17 breaks core's authoring tokenizer, mishka-group/mishka_cms_core#223
-      {:phoenix_live_view, "~> 1.2.16 and < 1.2.17"},
+      {:phoenix_live_view, "~> 1.2 and >= 1.2.18"},
       {:phoenix_live_dashboard, "~> 0.9.1"},
 
       # Ash Stuff
