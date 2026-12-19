@@ -121,7 +121,7 @@ defmodule MishkaCms.MixProject do
 
       # Global deps
       {:absinthe_phoenix, "~> 2.1"},
-      {:sourceror, "~> 1.13", only: [:dev, :test]},
+      {:sourceror, "~> 1.13"},
       {:open_api_spex, "~> 3.22"},
       {:mishka_installer, "~> 0.1.19"},
 
