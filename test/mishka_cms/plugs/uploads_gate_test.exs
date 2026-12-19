@@ -74,23 +74,77 @@ defmodule MishkaCms.Plugs.UploadsGateTest do
   end
 
   describe "through the endpoint, as a visitor" do
-    test "an open site's file is served, kept a day by any cache with its ETag, and no cookie", %{
-      conn: conn
-    } do
+    test "an open site's file is kept the site's time by any cache with its ETag, and no cookie",
+         %{
+           conn: conn
+         } do
       site = site_with_file(:open)
 
       served = get(conn, site.file)
       assert served.status == 200
       assert served.resp_body == "site file"
-      assert get_resp_header(served, "cache-control") == ["public, max-age=86400"]
+      assert get_resp_header(served, "cache-control") == ["public, max-age=300"]
       assert [etag] = get_resp_header(served, "etag")
       assert get_resp_header(served, "set-cookie") == []
 
       versioned = get(build_conn(), site.file <> "?vsn=1")
-      assert get_resp_header(versioned, "cache-control") == ["public, max-age=86400"]
+      assert get_resp_header(versioned, "cache-control") == ["public, max-age=300"]
 
       unchanged = build_conn() |> put_req_header("if-none-match", etag) |> get(site.file)
       assert unchanged.status == 304
+      assert get_resp_header(unchanged, "cache-control") == ["public, max-age=300"]
+
+      variant = build_conn() |> get(on_disk!(site.id, "variants/note/thumb.txt"))
+      assert variant.status == 200
+      assert get_resp_header(variant, "cache-control") == ["public, max-age=300"]
+
+      key = MishkaCmsCore.Runtime.Media.CacheControl.setting_key()
+      {:ok, _} = Settings.put(key, 3600)
+
+      assert build_conn() |> get(site.file) |> get_resp_header("cache-control") == [
+               "public, max-age=3600"
+             ]
+
+      {:ok, _} = Settings.put(key, 0, site_id: site.id)
+
+      assert build_conn() |> get(site.file) |> get_resp_header("cache-control") == [
+               "public, no-cache"
+             ]
+
+      card = build_conn() |> get(on_disk!(site.id, "share/card.jpg"))
+      assert get_resp_header(card, "cache-control") == ["public, max-age=31536000, immutable"]
+    end
+
+    test "a local file with an obj- prefix keeps its address", %{conn: conn} do
+      site = site_with_file(:open)
+      file = on_disk!(site.id, "media/uncategorized/obj-logo.png")
+      assert conn |> get(file) |> response(200) == "site file"
+    end
+
+    test "an unclaimed object cannot fall through to a stale public copy on disk", %{conn: conn} do
+      site = site_with_file(:open)
+      file = on_disk!(site.id, "media/uncategorized/obj-#{Ecto.UUID.generate()}.png")
+      assert conn |> get(file) |> refused?()
+    end
+
+    test "an offline site refuses an object before the provider can answer" do
+      site = site_with_file(:open)
+      path = on_disk!(site.id, "media/uncategorized/obj-#{Ecto.UUID.generate()}.png")
+      file = %{storage_provider: "unavailable", storage_key: Ecto.UUID.generate()}
+
+      MishkaCmsCore.Runtime.Media
+      |> Ash.Changeset.for_create(
+        :create,
+        %{name: "image", type: :images, size: 9, format: "png"},
+        tenant: site.id,
+        authorize?: false,
+        private_arguments: %{stored_path: path, stored_object: file}
+      )
+      |> Ash.create!()
+
+      assert build_conn() |> get(path) |> response(503) == ""
+      {:ok, _} = Settings.put("cms.offline", true, site_id: site.id)
+      assert build_conn() |> get(path) |> refused?()
     end
 
     test "an open site's share card is kept a year by any cache", %{conn: conn} do
@@ -115,6 +169,20 @@ defmodule MishkaCms.Plugs.UploadsGateTest do
       site = site_with_file(:offline)
 
       assert conn |> get(site.file) |> refused?()
+    end
+
+    test "an offline site's file is refused however its site folder is percent-encoded", %{
+      conn: conn
+    } do
+      site = site_with_file(:offline)
+      "/uploads/" <> rest = site.file
+      <<first, id_rest::binary-size(35), file::binary>> = rest
+      one = "%" <> Base.encode16(<<first>>)
+      every = for <<byte <- site.id>>, into: "", do: "%" <> Base.encode16(<<byte>>)
+
+      for folder <- [one <> id_rest, String.downcase(one) <> id_rest, every] do
+        assert conn |> get("/uploads/" <> folder <> file) |> refused?(), "served at #{folder}"
+      end
     end
 
     test "an offline site's file is refused while web:request:upload_unavailable cannot run", %{

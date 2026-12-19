@@ -28,7 +28,9 @@ defmodule MishkaCms.Plugs.UploadsGate do
   with `%{state: :inactive | :offline, site_id: site_id}` as its meta, and may answer instead by
   halting the conn.
 
-  A path whose first segment is not a site id is passed on untouched.
+  The first segment is read the way `Plug.Static` reads it, percent-decoded, so the folder the file
+  is served from is the site that is checked. A path whose first segment is not a site id is passed
+  on untouched.
 
       plug MishkaCms.Plugs.UploadsGate, session: @session_options
   """
@@ -40,15 +42,17 @@ defmodule MishkaCms.Plugs.UploadsGate do
 
   def init(opts), do: Plug.Session.init(Keyword.fetch!(opts, :session))
 
-  def call(%Plug.Conn{path_info: ["uploads", segment | _file]} = conn, session)
-      when byte_size(segment) == 36 do
-    case Ecto.UUID.cast(segment) do
+  def call(%Plug.Conn{path_info: ["uploads", segment | _file]} = conn, session) do
+    case segment |> URI.decode() |> site_id() do
       {:ok, site_id} -> gate(conn, site_id, SiteAvailability.state(site_id), session)
       :error -> conn
     end
   end
 
   def call(conn, _session), do: conn
+
+  defp site_id(segment) when byte_size(segment) == 36, do: Ecto.UUID.cast(segment)
+  defp site_id(_segment), do: :error
 
   defp gate(conn, _site_id, :open, _session), do: conn
 

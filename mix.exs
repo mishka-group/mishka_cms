@@ -97,8 +97,7 @@ defmodule MishkaCms.MixProject do
       # Phoenix Prod Stuff
       {:phoenix, "~> 1.8 and >= 1.8.19"},
       {:phoenix_html, "~> 4.4"},
-      # TODO: 1.2.17 breaks core's authoring tokenizer, mishka-group/mishka_cms_core#223
-      {:phoenix_live_view, "~> 1.2.16 and < 1.2.17"},
+      {:phoenix_live_view, "~> 1.2 and >= 1.2.18"},
       {:phoenix_live_dashboard, "~> 0.9.1"},
 
       # Ash Stuff
@@ -111,18 +110,18 @@ defmodule MishkaCms.MixProject do
       {:ash_postgres, "~> 2.16"},
       {:ash_json_api, "~> 1.8"},
       {:ash_graphql, "~> 1.13 and >= 1.13.2"},
-      {:ash_phoenix, "~> 2.3 and >= 2.3.26"},
-      {:ash, "~> 3.42"},
+      {:ash_phoenix, "~> 2.3 and >= 2.3.27"},
+      {:ash, "~> 3.42 and >= 3.42.1"},
       {:ash_paper_trail, "~> 0.8.1"},
       {:ash_oban, "~> 0.10.3"},
 
       # Queue Stuff
       {:oban, "~> 2.24 and >= 2.24.3"},
-      {:oban_web, "~> 2.13 and >= 2.13.3"},
+      {:oban_web, "~> 2.13 and >= 2.13.4"},
 
       # Global deps
       {:absinthe_phoenix, "~> 2.1 and >= 2.1.1"},
-      {:sourceror, "~> 1.13", only: [:dev, :test]},
+      {:sourceror, "~> 1.13 and >= 1.13.1", only: [:dev, :test]},
       {:open_api_spex, "~> 3.22 and >= 3.22.4"},
       {:mishka_installer, "~> 0.1.19"},
 
@@ -130,7 +129,7 @@ defmodule MishkaCms.MixProject do
       {:phoenix_ecto, "~> 4.7 and >= 4.7.1"},
       {:ecto_sql, "~> 3.15"},
       {:decimal, "~> 3.2 and >= 3.2.1"},
-      {:postgrex, "~> 0.23.0"},
+      {:postgrex, "~> 0.23.1"},
 
       # Req/Res Stuff
       {:bandit, "~> 1.16"},
@@ -154,12 +153,12 @@ defmodule MishkaCms.MixProject do
       {:phoenix_live_reload, "~> 1.7", only: :dev},
       {:file_system, "~> 1.1 and >= 1.1.1", only: [:test, :dev]},
       {:floki, "~> 0.38.5", only: :test},
-      {:lazy_html, "~> 0.1.16"},
+      {:lazy_html, "~> 0.1.17"},
       {:igniter, "~> 0.8.6", only: :dev},
       {:usage_rules, "~> 1.3 and >= 1.3.1", only: [:dev]},
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false, warn_if_outdated: true},
       {:credo, "~> 1.7 and >= 1.7.19", only: [:dev, :test], runtime: false},
-      {:sobelow, "~> 0.19.0", only: [:dev, :test], runtime: false},
+      {:sobelow, "~> 0.20.0", only: [:dev, :test], runtime: false},
       {:mix_audit, "~> 2.1 and >= 2.1.5", only: [:dev, :test], runtime: false},
       {:jump_credo_checks, "~> 0.7.1", only: [:dev, :test], runtime: false},
       {:ex_slop, "~> 0.4.5", only: [:dev, :test], runtime: false},
