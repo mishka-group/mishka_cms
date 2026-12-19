@@ -74,7 +74,7 @@ defmodule MishkaCms.Plugs.UploadsGateTest do
   end
 
   describe "through the endpoint, as a visitor" do
-    test "an open site's file is served, kept a day by any cache with its ETag, and no cookie", %{
+    test "an open site's file is kept five minutes by any cache with its ETag, and no cookie", %{
       conn: conn
     } do
       site = site_with_file(:open)
@@ -82,15 +82,19 @@ defmodule MishkaCms.Plugs.UploadsGateTest do
       served = get(conn, site.file)
       assert served.status == 200
       assert served.resp_body == "site file"
-      assert get_resp_header(served, "cache-control") == ["public, max-age=86400"]
+      assert get_resp_header(served, "cache-control") == ["public, max-age=300"]
       assert [etag] = get_resp_header(served, "etag")
       assert get_resp_header(served, "set-cookie") == []
 
       versioned = get(build_conn(), site.file <> "?vsn=1")
-      assert get_resp_header(versioned, "cache-control") == ["public, max-age=86400"]
+      assert get_resp_header(versioned, "cache-control") == ["public, max-age=300"]
 
       unchanged = build_conn() |> put_req_header("if-none-match", etag) |> get(site.file)
       assert unchanged.status == 304
+
+      variant = build_conn() |> get(on_disk!(site.id, "variants/note/thumb.txt"))
+      assert variant.status == 200
+      assert get_resp_header(variant, "cache-control") == ["public, max-age=300"]
     end
 
     test "a local file with an obj- prefix keeps its address", %{conn: conn} do

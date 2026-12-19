@@ -63,16 +63,17 @@ defmodule MishkaCmsWeb.Endpoint do
 
   # From the folder the files are written to, asked on every request: `priv/static` in development,
   # the volume under MISHKA_DATA_DIR in production (`:media_static_dir`, config/runtime.exs). Any
-  # cache may keep a file a day, with its ETag to ask again after: a media file can be replaced in
-  # place. A share card is named by what it shows, so it is kept a year
-  # (`MishkaCmsCore.Runtime.ShareCard.static_headers/1`).
+  # cache may keep a file five minutes, then asks again with its ETag: a media file can be replaced
+  # or archived at the same address, so the change shows within five minutes, as for a stored
+  # object (`MishkaCmsCore.Runtime.Media.Delivery`). A share card or icon is named by what it shows,
+  # so it is kept a year (`MishkaCmsCore.Runtime.ShareCard.static_headers/1`).
   plug Plug.Static,
     at: "/",
     from: {MishkaCmsCore.Runtime.Media, :static_dir, []},
     gzip: !code_reloading?,
     only: ~w(uploads),
-    cache_control_for_etags: "public, max-age=86400",
-    cache_control_for_vsn_requests: "public, max-age=86400",
+    cache_control_for_etags: "public, max-age=300",
+    cache_control_for_vsn_requests: "public, max-age=300",
     headers: {MishkaCmsCore.Runtime.ShareCard, :static_headers, []}
 
   # A picture variant not made yet is sent to its original, once, until the media job writes it.
