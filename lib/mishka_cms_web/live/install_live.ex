@@ -3268,7 +3268,7 @@ defmodule MishkaCmsWeb.InstallLive do
     Enum.find_value(["noreply@#{host}", "noreply@#{host}.test"], definition.default, fn address ->
       case Mail.address(address) do
         {:ok, ace} -> ace
-        :error -> nil
+        {:error, _sentence} -> nil
       end
     end)
   end
