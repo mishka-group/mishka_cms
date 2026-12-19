@@ -6,11 +6,13 @@ defmodule MishkaCms.Repo do
   use AshPostgres.Repo,
     otp_app: :mishka_cms
 
+  alias MishkaCmsCore.Runtime.Handlers.BootHandler
+
+  # The migration generator installs these: the host's own, then every Postgres extension an
+  # installed extension declares in its application env (`postgres_extensions`), so a package's
+  # tables get what they need (Mishka Automation's Knowledge, pgvector) without its name here.
   @impl true
-  def installed_extensions do
-    # Add extensions here, and the migration generator will install them.
-    ["ash-functions", "citext"]
-  end
+  def installed_extensions, do: BootHandler.postgres_extensions(["ash-functions", "citext"])
 
   # Don't open unnecessary transactions
   # will default to `false` in 4.0
