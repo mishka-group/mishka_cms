@@ -95,80 +95,81 @@ defmodule MishkaCms.MixProject do
   defp deps do
     [
       # Phoenix Prod Stuff
-      {:phoenix, "~> 1.8 and >= 1.8.19"},
+      {:phoenix, "~> 1.8"},
       {:phoenix_html, "~> 4.4"},
-      {:phoenix_live_view, "~> 1.2 and >= 1.2.18"},
+      {:phoenix_live_view, "~> 1.2"},
       {:phoenix_live_dashboard, "~> 0.9.1"},
 
       # Ash Stuff
-      {:ash_archival, "~> 2.0 and >= 2.0.5"},
+      {:ash_archival, "~> 2.0"},
       {:ash_events, "~> 0.8.2"},
       {:ash_state_machine, "~> 0.3.1"},
       {:ash_authentication_phoenix, "~> 3.0.0-rc.12"},
       {:ash_authentication, "~> 5.0.0-rc.22"},
-      {:jose, "~> 1.11 and >= 1.11.13"},
+      {:jose, "~> 1.11"},
       {:ash_postgres, "~> 2.16"},
       {:ash_json_api, "~> 1.8"},
-      {:ash_graphql, "~> 1.13 and >= 1.13.2"},
-      {:ash_phoenix, "~> 2.3 and >= 2.3.27"},
-      {:ash, "~> 3.42 and >= 3.42.1"},
+      {:ash_graphql, "~> 1.13"},
+      {:ash_phoenix, "~> 2.3"},
+      {:ash, "~> 3.42"},
       {:ash_paper_trail, "~> 0.8.1"},
       {:ash_oban, "~> 0.10.3"},
 
       # Queue Stuff
-      {:oban, "~> 2.24 and >= 2.24.3"},
-      {:oban_web, "~> 2.13 and >= 2.13.4"},
+      {:oban, "~> 2.24"},
+      {:oban_web, "~> 2.13"},
 
       # Global deps
-      {:absinthe_phoenix, "~> 2.1 and >= 2.1.1"},
-      {:sourceror, "~> 1.13 and >= 1.13.1", only: [:dev, :test]},
-      {:open_api_spex, "~> 3.22 and >= 3.22.4"},
+      {:absinthe_phoenix, "~> 2.1"},
+      {:sourceror, "~> 1.13"},
+      {:open_api_spex, "~> 3.22"},
       {:mishka_installer, "~> 0.1.19"},
 
       # DataBase Stuff
-      {:phoenix_ecto, "~> 4.7 and >= 4.7.1"},
+      {:phoenix_ecto, "~> 4.7"},
       {:ecto_sql, "~> 3.15"},
-      {:decimal, "~> 3.2 and >= 3.2.1"},
+      {:decimal, "~> 3.2"},
       {:postgrex, "~> 0.23.1"},
 
       # Req/Res Stuff
       {:bandit, "~> 1.16"},
-      {:swoosh, "~> 1.31 and >= 1.31.1"},
+      {:swoosh, "~> 1.31"},
       {:req, "~> 0.7.5"},
       {:dns_cluster, "~> 0.3.1"},
 
       # Runtime Asset Stuff
       {:esbuild, "~> 0.10.1"},
       {:tailwind, "~> 0.5.2"},
-      {:igniter_js, "~> 0.5.2"},
+      {:igniter_js, "~> 0.5.3"},
       {:ex_brotli, "~> 0.6.0"},
       {:picosat_elixir, "~> 0.2.3"},
 
       # Logger/Metrics Prod Stuff
-      {:telemetry, "~> 1.4 and >= 1.4.3"},
+      {:telemetry, "~> 1.4"},
       {:telemetry_metrics, "~> 1.2"},
       {:telemetry_poller, "~> 1.3"},
 
       # Dev/Test Stuff
       {:phoenix_live_reload, "~> 1.7", only: :dev},
-      {:file_system, "~> 1.1 and >= 1.1.1", only: [:test, :dev]},
+      {:file_system, "~> 1.1", only: [:test, :dev]},
       {:floki, "~> 0.38.5", only: :test},
       {:lazy_html, "~> 0.1.17"},
-      {:igniter, "~> 0.8.6", only: :dev},
-      {:usage_rules, "~> 1.3 and >= 1.3.1", only: [:dev]},
+      {:igniter, "~> 0.9", only: :dev},
+      {:usage_rules, "~> 1.3", only: [:dev]},
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false, warn_if_outdated: true},
-      {:credo, "~> 1.7 and >= 1.7.19", only: [:dev, :test], runtime: false},
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:sobelow, "~> 0.20.0", only: [:dev, :test], runtime: false},
-      {:mix_audit, "~> 2.1 and >= 2.1.5", only: [:dev, :test], runtime: false},
+      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:jump_credo_checks, "~> 0.7.1", only: [:dev, :test], runtime: false},
       {:ex_slop, "~> 0.4.5", only: [:dev, :test], runtime: false},
       {:ex_dna, "~> 1.6", only: [:dev, :test], runtime: false},
-      {:dialyxir, "~> 1.4 and >= 1.4.9", only: [:dev, :test], runtime: false},
+      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
 
       # Extra Stuff
-      {:jason, "~> 1.4 and >= 1.4.5"},
+      {:jason, "~> 1.4"},
       {:gettext, "~> 1.1"},
-      {:bcrypt_elixir, "~> 3.3 and >= 3.3.2"},
+      # TODO: drop override after ash_authentication allows bcrypt_elixir ~> 4.0
+      {:bcrypt_elixir, "~> 4.0", override: true},
       {:heroicons,
        github: "tailwindlabs/heroicons",
        tag: "v2.2.0",
@@ -176,7 +177,7 @@ defmodule MishkaCms.MixProject do
        app: false,
        compile: false,
        depth: 1},
-      {:html_sanitize_ex, "~> 1.5 and >= 1.5.6"},
+      {:html_sanitize_ex, "~> 1.5"},
       mishka_dep(:guarded_struct, "~> 0.1.12"),
 
       # Extensions
