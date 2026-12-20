@@ -149,7 +149,7 @@ FROM ${RUNNER_IMAGE} AS final
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
-       libstdc++6 openssl libncurses6 libsctp1 locales ca-certificates wget \
+       libstdc++6 openssl libncurses6 libsctp1 locales ca-certificates wget poppler-utils \
     && rm -rf /var/lib/apt/lists/*
 
 RUN sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen \
