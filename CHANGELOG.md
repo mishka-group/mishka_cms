@@ -1,15 +1,3 @@
-# Changelog for MishkaCms 0.0.5
-
-### Features:
-- The install wizard takes an international domain and email (`bücher.de`) and stores them in ACE form (`xn--bcher-kva.de`), refuses a malformed name with a sentence that says what is wrong, offers the sender in ACE form and shows the finished site's name in Unicode where that is safe
-- The repo installs the Postgres extensions every installed extension declares, so Knowledge gets pgvector with none named here; needs mishka_cms_core 0.0.10
-- The runtime Docker image has `poppler-utils`, so Knowledge can read PDF files
-
-### Bug fixes:
-- An uploaded file is cached for the site's time on Settings → Media (`MishkaCmsCore.Runtime.Media.CacheControl` before the uploads `Plug.Static`, 300 seconds by default), with its ETag; share cards and icons stay immutable
-- Security: `phoenix_live_view` 1.2.18, which the core's authoring tokenizer works with, clearing the LiveView advisories
-- Every requirement names the newest minor, with sobelow 0.20; earmark_parser 1.4.49 is in `mix.lock` and the unused comeonin is out of it; bcrypt_elixir 4.0 waits on ash_authentication, igniter 0.9 on igniter_css, and vix 0.46 on the next mishka_cms_core release
-
 # Changelog for MishkaCms 0.0.4
 
 ### Features:
@@ -22,6 +10,9 @@
 - The site's catalogue holds the current words of the core, the builder, Blog, Document and MishkaGervaz
 - `ex_money` does not auto-start the exchange rate service
 - The image builds on Erlang/OTP 29.1.3 and Debian trixie-20261123
+- The install wizard takes an international domain and email (`bücher.de`) and stores them in ACE form (`xn--bcher-kva.de`), refuses a malformed name with a sentence that says what is wrong, offers the sender in ACE form and shows the finished site's name in Unicode where that is safe
+- The repo installs the Postgres extensions every installed extension declares, so Knowledge gets pgvector with none named here; needs mishka_cms_core 0.0.10
+- The runtime Docker image has `poppler-utils`, so Knowledge can read PDF files
 
 ### Bug fixes:
 - A live navigation asks `MishkaCmsCore.Runtime.LocaleRouting.target/3`, so `/en//evil.com`, `/en/\evil.com`, `/en/%5Cevil.com` and `/en/%2F%2Fevil.com` stay on the site, query kept, on a fresh load and on a live navigation
@@ -29,8 +20,9 @@
 - A prefix written in `{:under, prefix}`, an extension's own area, is read as a prefix in the permission check and not as a name the install must create
 - A stored script tag in a page's head is dropped at render
 - Security: the lock takes `mint` 1.12.1 and the newest releases, clearing the Hex advisories
-- Every requirement names the newest Hex release, with `mishka_cms_core` 0.0.9, `mishka_cms_builder` 0.0.4, `mishka_blog` and `mishka_document` 0.0.6, the four sign-in providers 0.0.6, `guarded_struct` 0.1.12, `mishka_gervaz` 0.0.15, `mishka_installer` 0.1.19, `localize_web` 1.8 and `image` 1.2
-- `phoenix_live_view` stays at 1.2.16, because 1.2.17 breaks the core's authoring tokenizer (mishka-group/mishka_cms_core#223)
+- An uploaded file is cached for the site's time on Settings → Media (`MishkaCmsCore.Runtime.Media.CacheControl` before the uploads `Plug.Static`, 300 seconds by default), with its ETag; share cards and icons stay immutable
+- Security: `phoenix_live_view` 1.2.18, which the core's authoring tokenizer works with, clearing the LiveView advisories
+- Every requirement names the newest minor, with sobelow 0.20; earmark_parser 1.4.49 is in `mix.lock` and the unused comeonin is out of it; bcrypt_elixir 4.0 waits on ash_authentication, igniter 0.9 on igniter_css, and vix 0.46 on the next mishka_cms_core release
 
 # Changelog for MishkaCms 0.0.3
 
