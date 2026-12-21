@@ -98,12 +98,12 @@ defmodule MishkaCms.MixProject do
       {:phoenix, "~> 1.8"},
       {:phoenix_html, "~> 4.4"},
       {:phoenix_live_view, "~> 1.2"},
-      {:phoenix_live_dashboard, "~> 0.9.1"},
+      {:phoenix_live_dashboard, "~> 0.9"},
 
       # Ash Stuff
       {:ash_archival, "~> 2.0"},
-      {:ash_events, "~> 0.8.2"},
-      {:ash_state_machine, "~> 0.3.1"},
+      {:ash_events, "~> 0.8"},
+      {:ash_state_machine, "~> 0.3"},
       {:ash_authentication_phoenix, "~> 3.0.0-rc.12"},
       {:ash_authentication, "~> 5.0.0-rc.22"},
       {:jose, "~> 1.11"},
@@ -112,8 +112,8 @@ defmodule MishkaCms.MixProject do
       {:ash_graphql, "~> 1.13"},
       {:ash_phoenix, "~> 2.3"},
       {:ash, "~> 3.42"},
-      {:ash_paper_trail, "~> 0.8.1"},
-      {:ash_oban, "~> 0.10.3"},
+      {:ash_paper_trail, "~> 0.8"},
+      {:ash_oban, "~> 0.10"},
 
       # Queue Stuff
       {:oban, "~> 2.24"},
@@ -129,20 +129,20 @@ defmodule MishkaCms.MixProject do
       {:phoenix_ecto, "~> 4.7"},
       {:ecto_sql, "~> 3.15"},
       {:decimal, "~> 3.2"},
-      {:postgrex, "~> 0.23.1"},
+      {:postgrex, "~> 0.23"},
 
       # Req/Res Stuff
       {:bandit, "~> 1.16"},
       {:swoosh, "~> 1.31"},
-      {:req, "~> 0.7.5"},
-      {:dns_cluster, "~> 0.3.1"},
+      {:req, "~> 0.7"},
+      {:dns_cluster, "~> 0.3"},
 
       # Runtime Asset Stuff
-      {:esbuild, "~> 0.10.1"},
-      {:tailwind, "~> 0.5.2"},
-      {:igniter_js, "~> 0.5.3"},
-      {:ex_brotli, "~> 0.6.0"},
-      {:picosat_elixir, "~> 0.2.3"},
+      {:esbuild, "~> 0.10"},
+      {:tailwind, "~> 0.5"},
+      {:igniter_js, "~> 0.5"},
+      {:ex_brotli, "~> 0.6"},
+      {:picosat_elixir, "~> 0.2"},
 
       # Logger/Metrics Prod Stuff
       {:telemetry, "~> 1.4"},
@@ -152,16 +152,16 @@ defmodule MishkaCms.MixProject do
       # Dev/Test Stuff
       {:phoenix_live_reload, "~> 1.7", only: :dev},
       {:file_system, "~> 1.1", only: [:test, :dev]},
-      {:floki, "~> 0.38.5", only: :test},
-      {:lazy_html, "~> 0.1.17"},
+      {:floki, "~> 0.38", only: :test},
+      {:lazy_html, "~> 0.1"},
       {:igniter, "~> 0.9", only: :dev},
       {:usage_rules, "~> 1.3", only: [:dev]},
-      {:ex_doc, "~> 0.40.5", only: :dev, runtime: false, warn_if_outdated: true},
+      {:ex_doc, "~> 0.40", only: :dev, runtime: false, warn_if_outdated: true},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
-      {:sobelow, "~> 0.20.0", only: [:dev, :test], runtime: false},
+      {:sobelow, "~> 0.20", only: [:dev, :test], runtime: false},
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
-      {:jump_credo_checks, "~> 0.7.1", only: [:dev, :test], runtime: false},
-      {:ex_slop, "~> 0.4.5", only: [:dev, :test], runtime: false},
+      {:jump_credo_checks, "~> 0.7", only: [:dev, :test], runtime: false},
+      {:ex_slop, "~> 0.4", only: [:dev, :test], runtime: false},
       {:ex_dna, "~> 1.6", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
 
@@ -181,19 +181,19 @@ defmodule MishkaCms.MixProject do
       mishka_dep(:guarded_struct, "~> 0.1.12"),
 
       # Extensions
-      mishka_dep(:mishka_cms_core, "~> 0.0.9"),
+      mishka_dep(:mishka_cms_core, "~> 0.0.10"),
       # The visual page builder.
-      mishka_dep(:mishka_cms_builder, "~> 0.0.4"),
-      mishka_dep(:mishka_blog, "~> 0.0.6"),
-      mishka_dep(:mishka_document, "~> 0.0.6"),
-      mishka_dep(:mishka_gervaz, "~> 0.0.15"),
+      mishka_dep(:mishka_cms_builder, "~> 0.0.5"),
+      mishka_dep(:mishka_blog, "~> 0.0.7"),
+      mishka_dep(:mishka_document, "~> 0.0.7"),
+      mishka_dep(:mishka_gervaz, "~> 0.0.16"),
 
       # Sign-in providers: each registers itself with Mishka CMS through mishka_installer. Leave out
       # the ones the sites do not offer.
-      mishka_dep(:mishka_cms_auth_google, "~> 0.0.6"),
-      mishka_dep(:mishka_cms_auth_github, "~> 0.0.6"),
-      mishka_dep(:mishka_cms_auth_slack, "~> 0.0.6"),
-      mishka_dep(:mishka_cms_auth_discord, "~> 0.0.6")
+      mishka_dep(:mishka_cms_auth_google, "~> 0.0.7"),
+      mishka_dep(:mishka_cms_auth_github, "~> 0.0.7"),
+      mishka_dep(:mishka_cms_auth_slack, "~> 0.0.7"),
+      mishka_dep(:mishka_cms_auth_discord, "~> 0.0.7")
     ]
   end
 
