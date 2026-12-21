@@ -181,7 +181,7 @@ defmodule MishkaCms.MixProject do
       mishka_dep(:guarded_struct, "~> 0.1.12"),
 
       # Extensions
-      mishka_dep(:mishka_cms_core, "~> 0.0.9"),
+      mishka_dep(:mishka_cms_core, "~> 0.0.10"),
       # The visual page builder.
       mishka_dep(:mishka_cms_builder, "~> 0.0.4"),
       mishka_dep(:mishka_blog, "~> 0.0.6"),
