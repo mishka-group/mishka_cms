@@ -2,11 +2,13 @@
 
 ### Features:
 - The install wizard takes an international domain and email (`bücher.de`) and stores them in ACE form (`xn--bcher-kva.de`), refuses a malformed name with a sentence that says what is wrong, offers the sender in ACE form and shows the finished site's name in Unicode where that is safe
+- The repo installs the Postgres extensions every installed extension declares, so Knowledge gets pgvector with none named here; needs mishka_cms_core 0.0.10
+- The runtime Docker image has `poppler-utils`, so Knowledge can read PDF files
 
 ### Bug fixes:
 - An uploaded file is cached for the site's time on Settings → Media (`MishkaCmsCore.Runtime.Media.CacheControl` before the uploads `Plug.Static`, 300 seconds by default), with its ETag; share cards and icons stay immutable
 - Security: `phoenix_live_view` 1.2.18, which the core's authoring tokenizer works with, clearing the LiveView advisories
-- Every requirement names the newest Hex release, with sobelow 0.20; bcrypt_elixir 4.0 waits on ash_authentication, igniter 0.9 on igniter_css, and vix 0.46 on the next mishka_cms_core release
+- Every requirement names the newest minor, with sobelow 0.20; earmark_parser 1.4.49 is in `mix.lock` and the unused comeonin is out of it; bcrypt_elixir 4.0 waits on ash_authentication, igniter 0.9 on igniter_css, and vix 0.46 on the next mishka_cms_core release
 
 # Changelog for MishkaCms 0.0.4
 
