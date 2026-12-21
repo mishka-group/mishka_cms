@@ -172,6 +172,10 @@ config :mishka_cms_core,
 # dependency in `:prod`, so in development and test here they compiled to nothing.
 config :mishka_cms_core, builder_strict: config_env() != :prod
 
+# pgvector's `vector` type, which an extension's tables may use (`MishkaCms.PostgrexTypes`); a
+# server without pgvector simply has no such type.
+config :mishka_cms, MishkaCms.Repo, types: MishkaCms.PostgrexTypes
+
 config :mishka_cms,
   ecto_repos: [MishkaCms.Repo],
   generators: [timestamp_type: :utc_datetime],
