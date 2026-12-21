@@ -22,7 +22,7 @@
 - Security: the lock takes `mint` 1.12.1 and the newest releases, clearing the Hex advisories
 - An uploaded file is cached for the site's time on Settings → Media (`MishkaCmsCore.Runtime.Media.CacheControl` before the uploads `Plug.Static`, 300 seconds by default), with its ETag; share cards and icons stay immutable
 - Security: `phoenix_live_view` 1.2.18, which the core's authoring tokenizer works with, clearing the LiveView advisories
-- Every requirement names the newest minor, with sobelow 0.20; earmark_parser 1.4.49 is in `mix.lock` and the unused comeonin is out of it; bcrypt_elixir 4.0 waits on ash_authentication, igniter 0.9 on igniter_css, and vix 0.46 on the next mishka_cms_core release
+- Every requirement names the newest minor: `mishka_cms_core` 0.0.10, `mishka_gervaz` 0.0.16, `mishka_cms_builder` 0.0.5, `mishka_blog` and `mishka_document` 0.0.7, the four sign-in providers 0.0.7, sobelow 0.20 and vix 0.46; earmark_parser 1.4.49 is in `mix.lock` and the unused comeonin is out of it; bcrypt_elixir 4.0 and igniter 0.9 are overrides here until ash_authentication and igniter_css allow them
 
 # Changelog for MishkaCms 0.0.3
 
