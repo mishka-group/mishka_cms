@@ -31,6 +31,7 @@ defmodule MishkaCmsWeb.CssAudienceTest do
   use MishkaCmsWeb.ConnCase, async: false
 
   import MishkaCms.Test.Factory
+  import Phoenix.LiveViewTest
 
   alias MishkaCmsCore.Accounts.Permission
   alias MishkaCmsCore.Runtime.States.{AssetsState, SiteState}
@@ -173,6 +174,63 @@ defmodule MishkaCmsWeb.CssAudienceTest do
       refute head =~ @admin_sheet
       refute head =~ @public_sheet
       refute head =~ "tailwind"
+    end
+  end
+
+  # Right after a start: the page is drawn before the site's stylesheet is built.
+  describe "a page drawn before its site's stylesheet" do
+    setup %{site: site} do
+      seed_auth_pages!(site)
+      AssetsState.delete_by_site(site.name)
+      on_exit(fn -> AssetsState.delete_by_site(site.name) end)
+
+      conn =
+        Phoenix.ConnTest.build_conn()
+        |> Map.put(:host, "localhost")
+        |> Map.update!(:req_headers, &[{"host", "localhost"} | List.keydelete(&1, "host", 0)])
+        |> get("/auth")
+
+      refute conn |> html_response(200) |> head() =~ ~s|id="mishka-runtime-css"|
+      %{drawn: conn}
+    end
+
+    # As `TailwindCompiler.compile_and_store/1` stores and announces it.
+    defp built(site, hash) do
+      :ok =
+        AssetsState.save(%{
+          id: site.name,
+          type: "css",
+          value: "p{}",
+          hash: hash,
+          updated_at: DateTime.utc_now()
+        })
+
+      Phoenix.PubSub.broadcast(
+        MishkaCmsCore.PubSub,
+        "site:#{site.name}:assets",
+        {:css_updated, hash}
+      )
+    end
+
+    test "gets it when its socket connects after the build was announced", ctx do
+      hash = String.duplicate("a1", 16)
+      built(ctx.site, hash)
+
+      {:ok, view, _html} = live(ctx.drawn)
+
+      href = "/assets/css/localhost/#{hash}.css"
+      assert_push_event(view, "mishka:css-updated", %{href: ^href})
+    end
+
+    test "is handed none while there is none, and then hears of the build", ctx do
+      {:ok, view, _html} = live(ctx.drawn)
+      refute_push_event(view, "mishka:css-updated", %{}, 0)
+
+      hash = String.duplicate("b2", 16)
+      built(ctx.site, hash)
+
+      href = "/assets/css/localhost/#{hash}.css"
+      assert_push_event(view, "mishka:css-updated", %{href: ^href})
     end
   end
 

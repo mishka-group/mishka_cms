@@ -1,6 +1,7 @@
 # Changelog for MishkaCms 0.0.4
 
 ### Features:
+- A page drawn before its site's stylesheet was built gets it when its socket connects, too: the build is announced once, and a page that connected just after it stayed without styles until a reload
 - Pages read their language through the Localize plugs and `Languages.speak`; a language written in another form is sent to the site's own address, and a language redirect never leaves the site
 - The host's words are MessageFormat 2, with plural forms and bidi isolates
 - The install wizard lists languages in the reader's alphabet

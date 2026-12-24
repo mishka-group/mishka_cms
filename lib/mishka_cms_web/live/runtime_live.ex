@@ -125,7 +125,7 @@ defmodule MishkaCmsWeb.RuntimeLive do
   alias MishkaCmsCore.Accounts.AuthRateLimit
   alias MishkaCmsCore.Accounts.Checks.AccessPermissions
   alias MishkaCmsCore.Runtime.States.WebRunTimeMetaDataState
-  alias MishkaCmsCore.Runtime.Compilers.{CssClosure, Helpers}
+  alias MishkaCmsCore.Runtime.Compilers.{CssClosure, Helpers, Shared}
 
   alias MishkaCmsCore.Runtime.{
     Component,
@@ -300,7 +300,21 @@ defmodule MishkaCmsWeb.RuntimeLive do
             "oban_activity:res:#{inspect(resource)}"
           )
 
-    Phoenix.LiveView.put_private(socket, @page_topic, page_topic)
+    socket
+    |> Phoenix.LiveView.put_private(@page_topic, page_topic)
+    |> hand_stylesheet(site)
+  end
+
+  # THE STYLESHEET MAY HAVE BEEN BUILT BETWEEN THE PAGE AND ITS SOCKET. Right after a start a page is
+  # drawn without a link, and `{:css_updated, _}` is said once: a socket that joined a moment later
+  # never heard it, and its page stayed without styles until a reload. Read after the subscription, so
+  # a build in between is heard one way or the other. The browser ignores the address it has already
+  # (`css_swap.js`), and the read is one lookup in memory.
+  defp hand_stylesheet(socket, site) do
+    case Shared.site_css_href(site.name) do
+      nil -> socket
+      href -> push_event(socket, "mishka:css-updated", %{href: href})
+    end
   end
 
   defp mounted({{:ok, _result}, socket}, page_module, ctx) do
