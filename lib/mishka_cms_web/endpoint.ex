@@ -119,7 +119,10 @@ defmodule MishkaCmsWeb.Endpoint do
     cookie_key: "request_logger"
 
   plug Plug.RequestId
-  plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
+
+  plug Plug.Telemetry,
+    event_prefix: [:phoenix, :endpoint],
+    log: {MishkaCmsWeb.RequestLog, :level, []}
 
   # `RawBody` keeps the bytes a request under `/webhooks/` was sent, so an extension's webhook
   # checks its signature over the body exactly as it came.
