@@ -4,16 +4,22 @@
 
 defmodule MishkaCmsWeb.AshJsonApiRouter do
   @moduledoc """
-  JSON:API for the Runtime, Accounts, Blog and Document domains, which the router forwards
-  `/api/json` to. `modify_open_api_spec/3` titles the OpenAPI spec and adds the `X-No-Tenant` header
-  to every operation; the router serves that spec itself, behind `:api_docs`.
+  JSON:API for every installed domain that declares one, which the router forwards `/api/json` to:
+  the core's Runtime and Accounts, and each extension's, such as Blog and Document.
+
+  The list is `config :mishka_cms, :ash_domains`, where an extension's domain is named when it is
+  installed, so its routes and their part of the OpenAPI spec are there with nothing named here. A
+  domain declares a JSON:API by using the `AshJsonApi.Domain` extension; one without it has none
+  (`MishkaCmsWeb.JsonApiDomains.declared/1`). Every call is still authorized by the policies of its
+  resource.
+
+  `modify_open_api_spec/3` titles the OpenAPI spec and adds the `X-No-Tenant` header to every
+  operation; the router serves that spec itself, behind `:api_docs`.
   """
-  @domains [
-    MishkaCmsCore.Runtime,
-    MishkaCmsCore.Accounts,
-    MishkaBlog,
-    MishkaDocument
-  ]
+
+  @domains :mishka_cms
+           |> Application.compile_env!(:ash_domains)
+           |> MishkaCmsWeb.JsonApiDomains.declared()
 
   # `use AshJsonApi.Router` generates `domains/0` from this list. The host router reads it when it
   # mounts `/api/json/open_api` behind the `:api_docs` permission — the spec names every route,
