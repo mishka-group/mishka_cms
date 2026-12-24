@@ -13,6 +13,7 @@
 - The install wizard takes an international domain and email (`bücher.de`) and stores them in ACE form (`xn--bcher-kva.de`), refuses a malformed name with a sentence that says what is wrong, offers the sender in ACE form and shows the finished site's name in Unicode where that is safe
 - The repo installs the Postgres extensions every installed extension declares, so Knowledge gets pgvector with none named here; needs mishka_cms_core 0.0.10
 - The runtime Docker image has `poppler-utils`, so Knowledge can read PDF files
+- The JSON:API and its OpenAPI spec hold every installed extension that declares one, so an extension's routes answer once it is installed, with nothing named in the host
 
 ### Bug fixes:
 - A live navigation asks `MishkaCmsCore.Runtime.LocaleRouting.target/3`, so `/en//evil.com`, `/en/\evil.com`, `/en/%5Cevil.com` and `/en/%2F%2Fevil.com` stay on the site, query kept, on a fresh load and on a live navigation
