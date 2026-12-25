@@ -25,6 +25,7 @@ exception: Hex does not let a workload identity create a package.
 | `postgres` | `false` | start a Postgres service; tests see `POSTGRES_HOST=localhost` |
 | `postgres-image` | `postgres:18` | |
 | `partitions` | `1` | test machines; each has its own Postgres and `MIX_TEST_PARTITION` |
+| `partitions-per-machine` | `1` | partitions run side by side on each test machine, for a suite of mostly sync tests, which uses one or two of its four cores. The files are shared among `partitions` x this many, and `MIX_TEST_PARTITION` counts through them all, so the database, the Mnesia folder and any folder or port of the suite must carry it. Read it in `config/runtime.exs`: a value of `config/test.exs` that changes compiles the project again |
 | `pre-test` | | shell run before `mix test` with `MIX_ENV=test`, e.g. `mix ash.codegen ci` |
 | `test-args` | | extra `mix test` arguments |
 | `mix-audit` | `true` | `mix deps.audit` (needs `mix_audit`) |

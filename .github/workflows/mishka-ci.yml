@@ -52,6 +52,10 @@ on:
         description: Test machines; each gets its own Postgres and MIX_TEST_PARTITION
         type: number
         default: 1
+      partitions-per-machine:
+        description: Partitions run side by side on each test machine, each with its own database (see CI.md)
+        type: number
+        default: 1
       pre-test:
         description: Shell run before mix test, e.g. "mix ash.codegen ci"
         type: string
@@ -329,6 +333,10 @@ jobs:
           key: ${{ runner.os }}-mix-${{ hashFiles('mix.lock', '.tool-versions') }}-${{ github.sha }}
           fail-on-cache-miss: true
 
+      # The checkout made mix.exs newer than the restored build, which is of this same commit: Mix
+      # would compile every module that reads the project again.
+      - run: touch -d 2000-01-01 mix.exs
+
       - if: inputs.credo
         run: MIX_ENV=test mix credo --strict
 
@@ -436,6 +444,10 @@ jobs:
           key: ${{ runner.os }}-mix-${{ hashFiles('mix.lock', '.tool-versions') }}-${{ github.sha }}
           fail-on-cache-miss: true
 
+      # The checkout made mix.exs newer than the restored build, which is of this same commit: Mix
+      # would compile every module that reads the project again.
+      - run: touch -d 2000-01-01 mix.exs
+
       # The binaries the tailwind, esbuild and bun packages download into _build; the build job
       # never downloads them, so they are kept apart from its cache, keyed on the config that
       # names their versions. Restored after _build, which only adds files.
@@ -456,10 +468,43 @@ jobs:
         run: bash -eo pipefail -c "$PRE_TEST"
 
       # `mix test`, not `MIX_ENV=test mix test`: an exported MIX_ENV outranks a dep's project_env.
+      # With more partitions on one machine each writes to a file of its own, shown when all are done.
       - env:
           N: ${{ inputs.partitions }}
+          PER: ${{ inputs.partitions-per-machine }}
+          MACHINE: ${{ matrix.partition }}
           ARGS: ${{ inputs.test-args }}
-        run: mix test $WAE --partitions "$N" $ARGS
+        run: |
+          if [ "$PER" -le 1 ]; then
+            exec mix test $WAE --partitions "$N" $ARGS
+          fi
+
+          last=$((MACHINE * PER))
+          parts=$(seq $((last - PER + 1)) "$last")
+          logs=$(mktemp -d)
+          declare -A pids
+
+          for part in $parts; do
+            MIX_TEST_PARTITION=$part mix test $WAE --partitions $((N * PER)) $ARGS \
+              > "$logs/$part" 2>&1 < /dev/null &
+            pids[$part]=$!
+          done
+
+          failed=""
+          for part in $parts; do
+            wait "${pids[$part]}" || failed="$failed $part"
+          done
+
+          for part in $parts; do
+            echo "::group::Partition $part of $((N * PER))"
+            cat "$logs/$part"
+            echo "::endgroup::"
+          done
+
+          if [ -n "$failed" ]; then
+            echo "::error::These partitions failed:$failed"
+            exit 1
+          fi
 
   assets:
     if: inputs.assets
