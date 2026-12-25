@@ -183,12 +183,19 @@ USER nobody
 
 EXPOSE 4000
 
-# fonts/fonts.css is served by Plug.Static ahead of the router, so this answers before the CMS is
-# installed and without a Host the tenant lookup knows; favicon.ico and robots.txt are each site's
-# own, and the lookup refuses them on localhost. `localhost` is excluded from the force_ssl redirect
-# (Plug.SSL default), so plain http works here.
-HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3 \
-  CMD wget -q -O /dev/null "http://localhost:${PORT:-4000}/fonts/fonts.css" || exit 1
+# READY ONCE, THEN ALIVE. A new container is healthy when `/_health` first answers 200: its sites are
+# loaded and their stylesheets and scripts built, so a proxy that waits for it sends no visitor to a
+# page without them. A CMS that is not installed has no site to build and answers 200 after its boot.
+# From then on it is asked for a static file only. `/_health` is 503 again while a new site builds its
+# first bundles, or while the database does not answer, and one site must not take the others off the
+# proxy. The mark is in /dev/shm, which starts empty each time the container does.
+#
+# Both answer on `localhost`, over plain http and for no site. A probe that fails in the start period is
+# not counted, and the first one that passes ends it, so its length only leaves a slow first build time.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=300s --retries=3 \
+  CMD url="http://localhost:${PORT:-4000}"; \
+    if [ -e /dev/shm/mishka_ready ]; then wget -q -O /dev/null "$url/fonts/fonts.css" || exit 1; \
+    else wget -q -O /dev/null "$url/_health" || exit 1; touch /dev/shm/mishka_ready || true; fi
 
 # Migrations are NOT run here on purpose (ROADMAP_DISTRIBUTED_CMS.md, phase 1): run
 # `/app/bin/migrate` as the deploy's pre-start command, then start.

@@ -53,6 +53,19 @@ SPDX-License-Identifier: Apache-2.0
          second one inside the editor's iframe would fight the canvas LiveView for the same DOM. --%>
     <script :if={js_src && !assigns[:suppress_site_js]} defer src={js_src}>
     </script>
+    <%!-- A PAGE DRAWN BEFORE ITS SITE HAS A SCRIPT: right after a first start, or in a new container.
+         Nothing else on it runs, so it asks for the script at an address that answers once it is built
+         (`AssetsController.js/2` in core). The script opens the socket, which brings the stylesheet.
+         `async`, so the page is not kept from being ready while it waits. --%>
+    <script
+      :if={
+        assigns[:current_site] && !js_src && !assigns[:suppress_site_js] &&
+          !assigns[:standalone_assets]
+      }
+      async
+      src={"/assets/js/#{assigns[:current_site][:name]}/current.js"}
+    >
+    </script>
     <script nonce={assigns[:csp_nonce]}>
       (() => {
         const setTheme = (theme) => {

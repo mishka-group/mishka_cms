@@ -75,7 +75,7 @@ expect_status() {
 
 step "Image $image ($(docker image inspect -f '{{.Os}}/{{.Architecture}}' "$image"))"
 docker image inspect -f '{{if .Config.Healthcheck}}{{.Config.Healthcheck.Test}}{{else}}none{{end}}' "$image" \
-  | grep -q 'fonts.css' || fail "the image has no HEALTHCHECK on /fonts/fonts.css"
+  | grep -q '/_health' || fail "the image has no HEALTHCHECK on /_health"
 
 step "Start PostgreSQL"
 docker network create "$network" > /dev/null
@@ -128,6 +128,7 @@ while :; do
   sleep 5
 done
 echo "healthy after $((SECONDS - started))s"
+docker exec "$app" test -e /dev/shm/mishka_ready || fail "the HEALTHCHECK did not mark the container as ready"
 
 step "What the server answers before the CMS is installed"
 # Nothing is installed yet, so InstallGate sends every page to /install. Production (require_setup_token)
@@ -139,6 +140,7 @@ case "$(request "/")" in
 esac
 expect_status "/install" 403
 expect_status "/install?token=${MISHKA_SETUP_TOKEN}" 200
+expect_status "/_health" 200
 expect_status "/fonts/fonts.css" 200
 
 step "Smoke test passed"

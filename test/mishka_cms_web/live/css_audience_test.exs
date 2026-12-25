@@ -282,14 +282,30 @@ defmodule MishkaCmsWeb.CssAudienceTest do
     # A PAGE ASKED FOR WHILE THE SITE'S FIRST COMPILE IS STILL RUNNING. The hash is not there yet,
     # and the link used to be written anyway — `/assets/css/localhost/.css`, a 404 the browser
     # refused as a stylesheet. Now there is no link until there is a sheet; the socket delivers it.
-    test "before the site's first compile a database page takes no stylesheet and no script" do
+    # Its script is asked for at the address that answers once it is built, or nothing on the page would
+    # run and the socket would never open.
+    test "before the site's first compile a database page takes no stylesheet and waits for its script" do
       AssetsState.delete_by_site("localhost")
 
       html = layout(%{runtime_page: true})
 
       refute html =~ ~s|id="mishka-runtime-css"|
       refute html =~ "/assets/css/localhost/"
-      refute html =~ "/assets/js/localhost/"
+      assert [[script]] = Regex.scan(~r|<script[^>]*src="/assets/js/localhost/[^>]*>|, html)
+      assert script =~ ~s|src="/assets/js/localhost/current.js"|
+      assert script =~ "async", "the page would not be ready until the script is built"
+    end
+
+    test "a page with a stylesheet and no script yet waits for its script too" do
+      html = layout(%{runtime_page: true})
+
+      assert html =~ ~s|href="/assets/css/localhost/deadbeef.css"|
+      assert html =~ ~s|src="/assets/js/localhost/current.js"|
+    end
+
+    test "a page that runs the admin's script waits for no site script" do
+      refute layout(%{suppress_site_js: true, standalone_assets: true}) =~ "current.js"
+      refute layout(%{standalone_assets: true}) =~ "current.js"
     end
 
     test "once both bundles exist the page takes each by its hash" do
@@ -299,6 +315,7 @@ defmodule MishkaCmsWeb.CssAudienceTest do
 
       assert html =~ ~s|href="/assets/css/localhost/deadbeef.css"|
       assert html =~ ~s|src="/assets/js/localhost/cafe.js"|
+      refute html =~ "current.js"
     end
 
     # The canvas takes the site's own link off and links ONE bundle of its own above the generator,
