@@ -5,6 +5,9 @@ same steps as separate jobs (`.github/workflows/ci.yml`). Once per clone: `mix h
 
 | Step | Tool | Catches |
 |---|---|---|
+| Dangerous git | `.claude/hooks/block-dangerous-git.sh` | push, hard reset, clean, forced branch delete by an agent. It matches text: the rule is what holds |
+| Not to be undone | `permissions` in `.claude/settings.json` | a forced push, a lost stash, a Hex release, an edit of a generated migration, a read of a `.env` file; a PR merge asks |
+| Push hook | `.githooks/pre-push` | says how far the branch is behind `master`, and that code changed with no test; it never stops a push |
 | Commit hook | `.githooks/pre-commit`: `mix format --check-formatted` and `mix credo --strict` on the staged files | style and smells before they are committed |
 | Audit | `mix hex.audit`, `mix deps.audit`, `mix deps.unlock --check-unused` | retired or vulnerable packages, unused locks |
 | Compile | `mix compile --warnings-as-errors` | every warning |
@@ -15,6 +18,7 @@ same steps as separate jobs (`.github/workflows/ci.yml`). Once per clone: `mix h
 | Copies | `mix ex_dna --max-clones 0` | copied code |
 | Tests | `mix test` | behaviour |
 | JS | `bun run test` in `assets/` (vitest) | the editor's hooks |
+| Licenses | `reuse lint`, by hand before a push; `.github/workflows/reuse.yml` runs only when somebody starts it | a file with no SPDX header or entry |
 
 ## Project checks
 
@@ -29,6 +33,14 @@ becomes one of these.
 | `record_labels_gettext_test.exs` | every record label is in the gettext templates |
 | `permission_names_test.exs` | permission names stay what the admin shows |
 | `content_editor_engine_test.exs` | every TipTap package resolves to one version |
+| `application_test.exs` | the order the host starts its children in |
+| `plugin_events_test.exs` | every plugin the installed extensions ship is started and listens on an event that is fired |
+| `form_group_spans_test.exs`, `form_picture_fields_test.exs`, `language_field_hint_test.exs` | the forms of the core and the extensions: columns, pictures from the media library, a hint beside each language field |
+| `gettext_literal_braces_test.exs` | a word with a brace reads as it is written, in every language |
+| `agent_files_test.exs` | also: the hard rules keep their number and name, every page under `docs/` is in the index, every ADR in its list, a page of `docs/principles/` at most 600 words |
+
+A command that is refused goes to the owner, never to another spelling. The two rows for an agent match the text of a command: they
+stop a slip, and branch protection on GitHub is what holds.
 
 ## Seeing the real state
 

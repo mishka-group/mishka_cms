@@ -20,6 +20,7 @@ path = [
   ".github/workflows/ci.yml",
   ".dockerignore",
   ".gitignore",
+  ".cursorrules",
   ".tool-versions",
   "Dockerfile",
   "LICENSE",
@@ -70,3 +71,11 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Matt Pocock"
 SPDX-License-Identifier = "MIT"
+
+# The Elixir skill of Agent Jido (github.com/agentjido/skills), kept as its authors wrote it; the
+# license is beside it (LICENSE-AGENTJIDO-SKILLS).
+[[annotations]]
+path = [".claude/skills/elixir/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Jidoka Labs"
+SPDX-License-Identifier = "Apache-2.0"

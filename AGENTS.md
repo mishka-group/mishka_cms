@@ -13,6 +13,46 @@ in `__extensions/` (`mishka_dep` in `mix.exs` takes the folder when it is there)
 - UI kit components come from Mishka Chelekom: read its usage rules
   (https://github.com/mishka-group/mishka_chelekom/blob/master/usage-rules.md) before touching a kit.
 
+**When the skill and this file disagree, follow the skill** and write the two lines in `FRICTION.md`, so one of them is put
+right. A decision here that names the owner and a date stands over the skill.
+
+| Before you | Read |
+|---|---|
+| write Elixir: a function, a process, an error, a test, a dependency | the one page of `docs/principles/README.md` that fits |
+| add a file, a folder or a dependency, or look for which repo has something | `docs/STRUCTURE.md` |
+| start a clone, a server or a browser check; look for code to copy; write a TODO or a limit; end a task | `docs/agents/working.md` |
+| write a word a person reads | `docs/agents/words.md` |
+| format a number or a date; touch languages or translations | `.claude/skills/mishka-localize-image/SKILL.md` |
+| add a dependency, a mix task, a macro or a DSL | `docs/agents/generators.md` |
+| touch the repo, the migrations, the queues or the config of Ash | `docs/agents/ash.md` |
+| touch the router, the endpoint, the boot order, or how an extension is loaded | `docs/agents/extension-wiring.md` |
+| change what a visitor is served: a page, an error page, a preview, a file | `docs/agents/visitor-pages.md` |
+| fire, add or change an event | `docs/agents/events-and-plugins.md` |
+| write a test | `docs/agents/testing.md` |
+| change something other code or another repo leans on | `.claude/skills/blast-radius/SKILL.md` |
+| see a change working as a person would | `.claude/skills/verify/SKILL.md` |
+| commit, open an issue or a PR, hand over | `docs/contracts.md` |
+| review a change | `docs/REVIEW.md` |
+| read, make or label an issue | `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md` |
+| look for a word or a decision | `GLOSSARY.md`, `docs/adr/README.md` (`docs/agents/domain.md` says how) |
+| watch a running node; meet a page that hangs, a job that stalls or a message that never comes; memory or CPU that grows | `docs/agents/insider.md` to record it, `docs/agents/recon.md` to ask one question or see the calls of a function; `docs/agents/debugging-tools.md` for a page that breaks on a click, and to look for deadlocks and races |
+
+## Where a change goes
+
+Every change is a commit on a branch with a pull request to `master`; **the owner merges**. The git hook refuses `git push` from an
+agent's shell: leave the branch committed and say so. Never try another spelling.
+
+Put each fix in the repo that owns the behaviour; when it needs another package's new release, that one is released first:
+
+| The fix is in | Repo |
+|---|---|
+| the endpoint, the router, the boot order, the runtime's LiveView, the install wizard, the error page, the gates in front of a site, the browser code of the admin and the sites, the shared CI | this repo |
+| tenants, accounts, settings, mail, media, compiling and serving a site's rows, the admin's pages | `mishka_cms_core` |
+| the visual editor | `mishka_cms_builder` |
+| posts, documentation, a sign-in provider, any other feature | its extension, never here |
+| events, hooks, plugin registration and order | `mishka_installer` |
+| a gervaz table or form that cannot do the job | `mishka_gervaz` |
+
 ## Layout
 
 | Path | Holds |
@@ -30,6 +70,9 @@ in `__extensions/` (`mishka_dep` in `mix.exs` takes the folder when it is there)
 - The gate: `MISHKA_DEPS=hex mix ci`. Every step but `test` passes before a push; CI's lint stops at
   its first failure.
 - Once per clone: `mix hooks` (format and credo on staged files before each commit).
+- A fresh clone or worktree has no migrations: `MIX_ENV=test .github/scripts/generate_migrations.sh setup`, then `mix test`.
+- The owner's checkouts, port 4040 and the `mishka_cms_dev` database are only read. Work in your own clone or worktree, with its own
+  `MIX_TEST_PARTITION`, `DB_NAME` and `PORT` (`docs/agents/working.md`).
 - The state of a record, as text: `mix cms.state <resource> <id> [--site <site_id>]`.
 - Local extensions: link them in `__extensions/`. Local config, `mishka_data/` and local `mix.exs`
   lines are never committed.
@@ -87,6 +130,48 @@ without it should add `{:usage_rules, "~> <newest>", only: [:dev]}` and a `usage
    DSL, run `mix spark.formatter`, `mix spark.cheat_sheets` and `mix spark.replace_doc_links`, then
    `mix format`.
 
+The rules below hold in every Mishka CMS project. Their numbers are this file's own: another repo numbers them otherwise, so name a
+rule by its words when you write to one. A rule is a duty for new code.
+
+**Migrations and resource snapshots are made and changed only by `mix ash.codegen <name>`, never by hand**, because the next codegen
+writes a wrong one from what drifted (`docs/agents/ash.md`).
+
+10. **Ash for everything**: data, rules and work live in Ash resources and actions. No Ecto query, no context module and no
+    business logic in a LiveView when Ash can say it. A resource belongs to the core or an extension; this repo has none.
+11. **Plugin-based everywhere**: what another package may want to extend fires a Mishka Installer event
+    (`docs/agents/events-and-plugins.md`). The code of the host names no extension: `mix.exs`, `config/` and the tests do.
+12. **mishka_gervaz for every table and every form**: an admin page is the core's or an extension's, and gervaz draws it. The install
+    wizard is the one form drawn by hand here, since it runs before there is a site.
+13. **No secrets** in files, issues, commits or chat, and nothing of a person in a log, telemetry or job when code fails
+    (`docs/principles/errors.md`). The host's keys come from the environment (`config/runtime.exs`); a site's keys are core `:secret`
+    settings.
+14. **guarded_struct for every shape**: a new struct or a map with known keys is one nested shape made through `builder/1`, never
+    `defstruct`.
+15. **Read the newest docs first**, of the version in `mix.lock`. Never write an API from memory (`docs/principles/libraries.md`).
+<!-- REUSE-IgnoreStart -->
+16. **Apache-2.0 and REUSE**: every new source file starts with the SPDX header `mix.exs` has, and `reuse lint` passes before a
+    push (`docs/contracts.md`).
+<!-- REUSE-IgnoreEnd -->
+17. **Every word a person reads goes through gettext, the CMS's way**, never a literal, `inspect/1` or an exception's text
+    (`docs/agents/words.md`).
+18. **The code style is the `mishka-code-design` skill, always**, with `docs/principles/`, even for a small fix.
+19. **Telemetry wherever it helps, the mishka_installer way**: a step worth watching emits `[:mishka_cms, :<area>, …]`, with a test
+    that attaches to it (`docs/principles/telemetry.md`).
+20. **The Ash ecosystem first, checked deeply in the newest docs**: what Ash or its extensions offer is used before anything is written.
+21. **Read the library's source before writing a helper for it**, and name in the commit what you checked
+    (`docs/principles/libraries.md`).
+22. **One copy of each helper, in the closest folder of its callers** (`docs/principles/simplicity.md`). One that every project needs is
+    added to `mishka_cms_core`.
+23. **Every site is isolated by `site_id`**: whoever acts, a plugin, a job or an API call included, has the site and the permissions of
+    the acting user, never more. The site of a request is the one of its host, never one a browser sent.
+    **What a visitor is not shown, no answer tells**: a filter, a sort or a count gives it away too.
+24. **Event names follow one rule**: a new event is `<area>:<thing>:<what>`; a `before_` point that may refuse says no when its plugins
+    fail. The older names, such as `RuntimeLive.OnMount.BeforeMount`, stay as they are: plugins listen to them.
+25. **Use what the CMS has** and do not build a second one: Activity, `MishkaCmsCore.Notify`, `MishkaCmsCore.Mail`, its people and
+    permissions. A public page is kit components on a CMS page, never a LiveView of its own (`docs/agents/visitor-pages.md`).
+26. **The same answer for everybody**: nothing a visitor can reach says whether something hidden exists. A page they may not
+    open and an address that does not exist answer the same.
+
 ## Planning
 
 The plan is issues in the repository the work changes: a plan issue with sub-issues, research as
@@ -102,6 +187,10 @@ comments. Read the open issues before starting, and name them in commits and PRs
 3. Every guess or missing tool is a row in `FRICTION.md`.
 4. A stage ends with no `open` row in `FRICTION.md`: each one closed as a check, a rule, a helper or
    a decision.
+5. Do what was asked. Other useful work you see is listed at the end of your report and left alone.
+6. When a result surprises you, re-check your own steps first; suspect the tool or the browser last. Say how far you proved it: a unit
+   test, a browser, another repo, or the released package. Name what you could not reach and why, never pass over it in silence.
+7. Check what another agent reports, in the code or by running it, before you act on it.
 
 ## Testing
 
@@ -109,6 +198,11 @@ No sleeps, retries or longer timeouts: wait on messages and telemetry. Run only 
 touches while working; the full suite runs on CI. Browser tests act like a real user (bad input,
 reload, two tabs, phone size), sign in once per role, read the server log and the console, and every
 control has a `data-testid`.
+
+- **"e2e" means the owner's Chrome, not Playwright**: `docs/agents/working.md`, "A browser check".
+- A test that passed runs again only when something under it changed. For a migration, a permission or site isolation, check as much
+  as it needs.
+- **The truth test**: a stage that talks to an outside service is done only after its flow ran once against that service's test side.
 
 ## Commits and pull requests
 
@@ -126,12 +220,17 @@ The exact shapes are in `docs/contracts.md`.
     what it does.
   - One checks line, and `Fixes #N` (or `Part of #N`) for the issue it closes.
   - No cause essays, file lists or anything the tester does not need.
+- Never amend, force-push or rebase what is pushed: others build on it.
+- Only the owner merges, releases or deploys.
+- **A shared file for agents that changes or is added here goes to [my-ai-project-setup](https://github.com/shahryarjb/my-ai-project-setup) too, as a PR**: a skill, a
+  hook, a check, a principle, a guide or a rule that holds in every project. The steps: `docs/contracts.md`, "A shared file changed".
+- The commit that leaves a gap adds its `TODO.md` line; the one that fixes it removes the line.
 
 ## Task end
 
 Commits, the check results, the guesses (rows in `FRICTION.md`), what is left, and a handoff
 `docs/handoffs/YYYY-MM-DD-<task-slug>.md` written with the `writing-for-agents` skill. There is no
-root handoff file: the newest file in `docs/handoffs/` is the handoff.
+root handoff file: the newest file in `docs/handoffs/` is the handoff. Before it, the list of `docs/contracts.md`, "Landing", is done.
 
 <!-- usage-rules-start -->
 <!-- usage_rules-start -->
