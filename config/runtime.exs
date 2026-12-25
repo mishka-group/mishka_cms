@@ -88,15 +88,7 @@ if config_env() == :prod do
     ],
     secret_key_base: secret_key_base,
     # Dynamic origin checking using ETS-based site lookup
-    check_origin: {MishkaCmsCore.Runtime.OriginValidator, :verify_origin?, []},
-    # Session configuration for multi-tenant
-    session_options: [
-      key: "_mishka_cms_key",
-      signing_salt: System.get_env("SESSION_SIGNING_SALT") || "default_salt",
-      secure: true,
-      http_only: true,
-      same_site: "Lax"
-    ]
+    check_origin: {MishkaCmsCore.Runtime.OriginValidator, :verify_origin?, []}
 
   config :mishka_cms_core,
     token_signing_secret:
