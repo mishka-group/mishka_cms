@@ -10,6 +10,11 @@ is made to be loaded: `mishka_cms_core/docs/agents/extension-wiring.md`.
 2. Its web module in `config :mishka_cms_core, extensions: [...]`. `extension_routes/1` in the router mounts its `Routes`.
 3. Its domain in `config :mishka_cms, ash_domains: [...]`, when it has resources; then the migrations ([ash.md](ash.md)).
 4. Its hooks, when it has browser code, in `assets/js/app.js`.
+5. Its plugin on `"agent:actions"`, when it has resources: it declares each action for agents or skips it with a reason.
+   `test/mishka_cms/agent_actions_test.exs` names a domain or an action that is left out, so an extension joins with that test green.
+
+Two pages of the host have no action to give an agent: the install wizard runs once, before anybody has an account, and Oban Web is a
+library's page, open to a master alone.
 
 Everything else it brings itself, by its own application: menu entries, settings, widgets, install, events. An extension that ships
 with the CMS is in all these places. One linked for development is there only in the local copy: those lines are never committed.
