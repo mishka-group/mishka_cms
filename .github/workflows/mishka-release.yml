@@ -100,6 +100,9 @@ on:
       partitions:
         type: number
         default: 1
+      partitions-per-machine:
+        type: number
+        default: 1
       pre-test:
         type: string
         default: ""
@@ -373,6 +376,7 @@ jobs:
       postgres: ${{ inputs.postgres }}
       postgres-image: ${{ inputs.postgres-image }}
       partitions: ${{ inputs.partitions }}
+      partitions-per-machine: ${{ inputs.partitions-per-machine }}
       pre-test: ${{ inputs.pre-test }}
       test-args: ${{ inputs.test-args }}
       mix-audit: ${{ inputs.mix-audit }}
