@@ -61,7 +61,7 @@ docker pull ghcr.io/mishka-group/mishka_cms-demo:0.0.4
 A real install is your own copy of this repository, built with its `Dockerfile`.
 
 1. Generate the migrations for the extensions you load and commit them: run `mix oban.install --yes` and `mix ash.codegen first_install`, then commit `priv/repo/migrations` and `priv/resource_snapshots`. The build fails without them.
-2. Run the image with `DATABASE_URL`, `SECRET_KEY_BASE`, `TOKEN_SIGNING_SECRET` and `SESSION_SIGNING_SALT`, and with `MISHKA_SETUP_TOKEN` for the first run.
+2. Run the image with `DATABASE_URL`, `SECRET_KEY_BASE` and `TOKEN_SIGNING_SECRET`, and with `MISHKA_SETUP_TOKEN` for the first run.
 3. Mount a volume at `MISHKA_DATA_DIR` (`/app/mishka_data`), and run `/app/bin/migrate` before `/app/bin/server`.
 
 To upgrade, bump the Mishka packages in `mix.exs`, run `mix deps.update` for them and `mix ash.codegen upgrade_<version>`, commit what it wrote and deploy. `mix dev_reset` regenerates every migration, so keep it to throwaway development databases.

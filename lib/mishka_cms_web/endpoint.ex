@@ -6,12 +6,12 @@ defmodule MishkaCmsWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :mishka_cms
   use Absinthe.Phoenix.Endpoint
 
-  # The session will be stored in the cookie and signed,
-  # this means its contents can be read but not tampered with.
-  # Set :encryption_salt if you would also like to encrypt it.
+  # Kept in a signed cookie: it can be read but not changed. Two sites on two ports of one host share
+  # the browser's cookies, so opening one signs a person out of the other: give one its own name,
+  # `config :mishka_cms, session_cookie: "_my_site_key"`, read at compile time.
   @session_options [
     store: :cookie,
-    key: "_mishka_cms_key",
+    key: Application.compile_env(:mishka_cms, :session_cookie, "_mishka_cms_key"),
     signing_salt: "7SVW7Y9A",
     same_site: "Lax"
   ]

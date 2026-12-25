@@ -4,6 +4,7 @@
 - A page drawn before its site's stylesheet was built gets it when its socket connects, too: the build is announced once, and a page that connected just after it stayed without styles until a reload
 - A page drawn before its site had a script, on a first start or in a new container, asks for it at an address that answers once it is built, so its socket opens and brings the stylesheet without a reload. Nothing on such a page ran before. It needs the core after 0.0.10
 - The image is healthy once `/_health` has answered 200, so a proxy that waits for it sends nobody to a new container whose sites are still being built; from then on a static file is enough, so one new site or a database that is away takes no other site offline. Its start period is five minutes
+- The name of the session's cookie is an option, `config :mishka_cms, session_cookie:`, `_mishka_cms_key` unless set: two sites on two ports of one host share the browser's cookies, and opening one signed a person out of the other. `SESSION_SIGNING_SALT` and `session_options` in `config/runtime.exs` are gone: nothing read them
 - Pages read their language through the Localize plugs and `Languages.speak`; a language written in another form is sent to the site's own address, and a language redirect never leaves the site
 - The host's words are MessageFormat 2, with plural forms and bidi isolates
 - The install wizard lists languages in the reader's alphabet

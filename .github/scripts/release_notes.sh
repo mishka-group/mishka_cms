@@ -40,7 +40,6 @@ Mishka CMS is your own copy of this repository. Its database migrations follow t
    - `DATABASE_URL`, for example `ecto://USER:PASS@HOST/DATABASE`
    - `SECRET_KEY_BASE` and `TOKEN_SIGNING_SECRET`, each from `mix phx.gen.secret`
    - `MISHKA_SETUP_TOKEN`, any secret value: `/install` asks for it (`/install?token=...`) and refuses everyone without it
-   - `SESSION_SIGNING_SALT`, any secret value, to replace the default salt of the session cookie
 6. Mount a volume at `MISHKA_DATA_DIR` (`/app/mishka_data` in the image) for Mnesia, uploaded files and caches. The server runs as `nobody` (uid 65534) and must be able to write to it.
 
 ## Upgrade
