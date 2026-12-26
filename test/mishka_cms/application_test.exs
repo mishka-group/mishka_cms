@@ -8,7 +8,8 @@ defmodule MishkaCms.ApplicationTest do
 
   The endpoint answers requests the moment it starts, so the caches that say whether a site is up or
   offline have to be loaded before it: started the other way round, an offline site is open to anyone
-  for the first moments after a boot.
+  for the first moments after a boot. Oban's jobs read those caches too, as the server starts and as
+  it stops.
 
   The core's runtime processes come from `MishkaCmsCore.Supervision`, in its phases; what the core's
   and the builder's own applications start (`MishkaCmsCore.PubSub`, the editor's processes) is not
@@ -47,6 +48,13 @@ defmodule MishkaCms.ApplicationTest do
     for engine <- Supervision.children(:engine) do
       assert started_after?(id_of(engine), MishkaCmsWeb.Endpoint),
              "#{inspect(id_of(engine))} starts before the endpoint"
+    end
+  end
+
+  # Started first is stopped last: a job reads settings, also one that ends as the server stops.
+  test "Oban starts after the repo and the core's caches" do
+    for child <- [MishkaCms.Repo | Enum.map(Supervision.children(:caches), &id_of/1)] do
+      assert started_after?(Oban, child), "#{inspect(child)} starts after Oban"
     end
   end
 

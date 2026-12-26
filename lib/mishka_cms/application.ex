@@ -29,7 +29,14 @@ defmodule MishkaCms.Application do
         [
           MishkaCmsWeb.Telemetry,
           MishkaCms.Repo,
-          {DNSCluster, query: Application.get_env(:mishka_cms, :dns_cluster_query) || :ignore},
+          {DNSCluster, query: Application.get_env(:mishka_cms, :dns_cluster_query) || :ignore}
+        ],
+        # The ETS caches a request and a job read first (sites, settings, translations, redirects,
+        # signed-in viewers, sign-in rate limits), loaded from the repo above. Before Oban, for both
+        # ends of its life: no job starts before the settings are there, and children stop in the
+        # reverse order, so a job Oban lets end at a stop still has them.
+        Supervision.children(:caches),
+        [
           # Every extension's declared queues join the host's (BootHandler.extension_queues/2),
           # so an extension's AshOban triggers have their queue without being named here.
           {Oban,
@@ -40,9 +47,6 @@ defmodule MishkaCms.Application do
              )
            )}
         ],
-        # The ETS caches a request reads first (sites, settings, translations, redirects, signed-in
-        # viewers, sign-in rate limits), loaded from the repo above.
-        Supervision.children(:caches),
         # Serves only once the caches that say whether a site is up or offline are loaded, so an
         # offline site is never open at boot. A site still loading is not found yet, which refuses
         # rather than opens.

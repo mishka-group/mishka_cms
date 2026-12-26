@@ -20,6 +20,7 @@
 - The JSON:API and its OpenAPI spec hold every installed extension that declares one, so an extension's routes answer once it is installed, with nothing named in the host
 
 ### Bug fixes:
+- The core's caches start before Oban, so no job starts before the settings are loaded, and a job that ends while the server stops, as at each deploy, still has them: it failed at its first setting, after its work was done
 - A live navigation asks `MishkaCmsCore.Runtime.LocaleRouting.target/3`, so `/en//evil.com`, `/en/\evil.com`, `/en/%5Cevil.com` and `/en/%2F%2Fevil.com` stay on the site, query kept, on a fresh load and on a live navigation
 - A notice's clock restarts only for new words, so a page that patches often no longer keeps an error up for minutes
 - A prefix written in `{:under, prefix}`, an extension's own area, is read as a prefix in the permission check and not as a name the install must create
