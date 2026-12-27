@@ -108,10 +108,10 @@ defmodule MishkaCms.MixProject do
       {:ash_authentication, "~> 5.0.0-rc.22"},
       {:jose, "~> 1.11"},
       {:ash_postgres, "~> 2.16"},
-      {:ash_json_api, "~> 1.8"},
+      {:ash_json_api, "~> 1.9"},
       {:ash_graphql, "~> 1.13"},
       {:ash_phoenix, "~> 2.3"},
-      {:ash, "~> 3.42"},
+      {:ash, "~> 3.43"},
       {:ash_paper_trail, "~> 0.8"},
       {:ash_oban, "~> 0.10"},
 
