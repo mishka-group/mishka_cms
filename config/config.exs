@@ -189,6 +189,10 @@ config :mishka_cms,
     MishkaCmsCore.Mail
   ]
 
+# The `Plug.Parsers` parsers of installed extensions that read the bodies of their own addresses
+# themselves, asked before the host's JSON parser (`MishkaCmsWeb.Endpoint`): [MyExtensionWeb.BodyParser].
+config :mishka_cms, body_parsers: []
+
 # Extensions - each must have a .Routes submodule implementing ExtensionRouter behaviour.
 # Read by `MishkaCmsCore`, so it lives under that app's name rather than the host's.
 config :mishka_cms_core,

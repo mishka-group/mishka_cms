@@ -10,7 +10,9 @@ is made to be loaded: `mishka_cms_core/docs/agents/extension-wiring.md`.
 2. Its web module in `config :mishka_cms_core, extensions: [...]`. `extension_routes/1` in the router mounts its `Routes`.
 3. Its domain in `config :mishka_cms, ash_domains: [...]`, when it has resources; then the migrations ([ash.md](ash.md)).
 4. Its hooks, when it has browser code, in `assets/js/app.js`.
-5. Its plugin on `"agent:actions"`, when it has resources: it declares each action for agents or skips it with a reason.
+5. Its body parser in `config :mishka_cms, body_parsers: [...]`, when it reads the bodies of its own addresses itself: the endpoint asks it
+   before the JSON parser, which reads up to 8 MB and answers a body that is not JSON with a plain 400.
+6. Its plugin on `"agent:actions"`, when it has resources: it declares each action for agents or skips it with a reason.
    `test/mishka_cms/agent_actions_test.exs` names a domain or an action that is left out, so an extension joins with that test green.
 
 Two pages of the host have no action to give an agent: the install wizard runs once, before anybody has an account, and Oban Web is a
