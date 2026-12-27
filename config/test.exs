@@ -58,6 +58,10 @@ config :mishka_cms_core, :env_test?, true
 # their own through the settings.
 config :mishka_cms_core, MishkaCmsCore.Accounts.AuthRateLimit, limit: 1_000_000
 
+# A code of the authenticator app from the 30-second period before is taken in tests too, so a test whose
+# code is made as its period ends does not fail on arrival. A site takes the code of now only.
+config :mishka_cms_core, :totp_grace_period, 1
+
 # A captcha provider's verify request never leaves the machine: a test answers it with
 # `Req.Test.stub(MishkaCmsCore.Captcha, ...)` — see `MishkaCmsCore.Captcha.Provider.siteverify/2`.
 config :mishka_cms_core, MishkaCmsCore.Captcha.Provider,
