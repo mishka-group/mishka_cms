@@ -18,6 +18,7 @@
 - The repo installs the Postgres extensions every installed extension declares, so Knowledge gets pgvector with none named here; needs mishka_cms_core 0.0.10
 - The runtime Docker image has `poppler-utils`, so Knowledge can read PDF files
 - The JSON:API and its OpenAPI spec hold every installed extension that declares one, so an extension's routes answer once it is installed, with nothing named in the host
+- An extension can read the bodies of its own addresses before the host's JSON parser: `config :mishka_cms, body_parsers: [MyExtensionWeb.BodyParser]`, so a body that is not JSON, or too big, gets the extension's answer and not a plain 400
 
 ### Bug fixes:
 - The core's caches start before Oban, so no job starts before the settings are loaded, and a job that ends while the server stops, as at each deploy, still has them: it failed at its first setting, after its work was done

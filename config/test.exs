@@ -29,6 +29,9 @@ config :mishka_cms, MishkaCmsWeb.Endpoint,
   secret_key_base: "qs9cQou7AVmLGmR6xwAdBj66SuM1pYvIKfYeTZ47aKibHEjJYLId1GlX8B+uqoUz",
   server: false
 
+# The parser of an extension, as a site lists one (`MishkaCmsWeb.BodyParsersTest`).
+config :mishka_cms, body_parsers: [MishkaCms.Test.AnExtensionParser]
+
 # In test we don't send emails
 config :mishka_cms_core, MishkaCmsCore.Mailer, adapter: Swoosh.Adapters.Test
 

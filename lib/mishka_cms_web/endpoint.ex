@@ -124,10 +124,17 @@ defmodule MishkaCmsWeb.Endpoint do
     event_prefix: [:phoenix, :endpoint],
     log: {MishkaCmsWeb.RequestLog, :level, []}
 
+  # The parsers extensions bring for the bodies of their own addresses, `config :mishka_cms,
+  # body_parsers: [MyExtensionWeb.BodyParser]`, read at compile time. They stand before `:json`, which
+  # reads up to 8 MB and answers a body that is not JSON with a plain 400.
+  @body_parsers Application.compile_env(:mishka_cms, :body_parsers, [])
+
   # `RawBody` keeps the bytes a request under `/webhooks/` was sent, so an extension's webhook
   # checks its signature over the body exactly as it came.
   plug Plug.Parsers,
-    parsers: [:urlencoded, :multipart, :json, Absinthe.Plug.Parser, AshJsonApi.Plug.Parser],
+    parsers:
+      [:urlencoded, :multipart] ++
+        @body_parsers ++ [:json, Absinthe.Plug.Parser, AshJsonApi.Plug.Parser],
     pass: ["*/*"],
     body_reader: {MishkaCmsCore.Runtime.Plugs.RawBody, :read_body, []},
     json_decoder: Phoenix.json_library()
