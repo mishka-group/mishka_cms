@@ -139,7 +139,7 @@ defmodule MishkaCms.MixProject do
 
       # Runtime Asset Stuff
       {:esbuild, "~> 0.10"},
-      {:tailwind, "~> 0.5"},
+      {:tailwind, "~> 0.5.3"},
       {:igniter_js, "~> 0.5"},
       {:ex_brotli, "~> 0.6"},
       {:picosat_elixir, "~> 0.2"},
