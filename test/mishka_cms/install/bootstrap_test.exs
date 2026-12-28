@@ -18,6 +18,7 @@ defmodule MishkaCmsCore.Install.BootstrapTest do
   alias MishkaCmsCore.Install
   alias MishkaCmsCore.Install.Bootstrap
   alias MishkaCmsCore.Install.StarterContent
+  alias MishkaCmsCore.Mail
   alias MishkaCmsCore.Runtime.{Component, ErrorPage, Layout, Media, Page, Stylesheet}
   alias MishkaCmsCore.Runtime.Workers.SiteRuntimeWorker
   alias MishkaCmsCore.Accounts.{Permission, User, UserPermission}
@@ -167,7 +168,9 @@ defmodule MishkaCmsCore.Install.BootstrapTest do
       refute Install.installed?()
     end
 
-    test "writes the supplied essential settings through the settings store" do
+    # THE SENDER IS THE NEW SITE'S OWN: Global holds none, and the masters' email goes out with the
+    # master site's, which the first site is.
+    test "writes the title in Global and the sender on the new site, for its emails and the masters'" do
       Settings.load_definitions()
 
       snapshot = SettingsState.snapshot()
@@ -177,7 +180,7 @@ defmodule MishkaCmsCore.Install.BootstrapTest do
         SettingsState.restore(snapshot)
       end)
 
-      assert {:ok, _} =
+      assert {:ok, %{site: site}} =
                Bootstrap.run(
                  Map.put(@params, :settings, %{
                    "site.title" => "Acme",
@@ -186,14 +189,22 @@ defmodule MishkaCmsCore.Install.BootstrapTest do
                )
 
       assert Settings.get("site.title") == "Acme"
-      assert Settings.get("mailer.from") == "hi@acme.test"
+      assert Settings.get_own("mailer.from", nil, site.id) == "hi@acme.test"
+      assert Settings.get("mailer.from") == nil
 
-      # The setting landed under its registered category (notifications), not the put-default "general".
-      from =
-        MishkaCmsCore.Runtime.Setting
-        |> Ash.Query.filter(key == "mailer.from")
-        |> Ash.read_one!(authorize?: false)
+      # `nil` is a master's own email, such as their sign-in link.
+      for site_id <- [site.id, nil] do
+        email = Mail.email(site_id, to: "ada@example.com", subject: "Hello", html: "<p>Hello</p>")
+        assert {_name, "hi@acme.test"} = email.from
+      end
 
+      # One row, the site's, under its registered category (email), not the put-default "general".
+      assert [from] =
+               MishkaCmsCore.Runtime.Setting
+               |> Ash.Query.filter(key == "mailer.from")
+               |> Ash.read!(authorize?: false, tenant: site.id)
+
+      assert from.site_id == site.id
       assert from.category == "email"
     end
   end
