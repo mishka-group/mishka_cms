@@ -7,8 +7,8 @@ defmodule MishkaCmsWeb.TwoStepSignInTest do
   The sign-in page and AshAuthentication's routes for an account with an authenticator app
   (`MishkaCmsCore.Accounts.SecondFactor`), through the router as a browser meets them: the password,
   then the code as a second step on the same card — or one of its recovery codes in its place —
-  then the session; a sign-in link refused. An account without one signs in with its password
-  alone, as before.
+  then the session; a sign-in link goes on to the same code step. An account without one signs in
+  with its password alone, as before.
   """
   use MishkaCmsWeb.ConnCase, async: false
 
@@ -115,9 +115,9 @@ defmodule MishkaCmsWeb.TwoStepSignInTest do
     assert has_element?(again, "#auth-second-factor-invalid")
   end
 
-  test "a sign-in link is refused to an account with one, and says why", %{site: site} do
+  test "a sign-in link of an account with one asks for its code, then signs it in", %{site: site} do
     user = user!(site)
-    enable!(user)
+    secret = enable!(user)
     strategy = AshAuthentication.Info.strategy!(User, :magic_link)
     {:ok, token} = AshAuthentication.Strategy.MagicLink.request_token_for(strategy, user)
 
@@ -127,7 +127,27 @@ defmodule MishkaCmsWeb.TwoStepSignInTest do
       |> post("/api/auth/user/magic_link", %{"user" => %{"token" => token}})
 
     refute get_session(conn, "user_token")
-    assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "Sign in with your password"
+
+    {:ok, view, _html} = site |> on_site() |> live(redirected_to(conn))
+    assert has_element?(view, "#auth-second-factor-form")
+    refute has_element?(view, "#auth-sign-in-form")
+
+    view |> form("#auth-second-factor-form", user: %{totp_code: "000000"}) |> render_submit()
+    assert has_element?(view, "#auth-second-factor-invalid")
+
+    later!(user)
+
+    assert {:error, {:redirect, %{to: to}}} =
+             view
+             |> form("#auth-second-factor-form", user: %{totp_code: code(secret)})
+             |> render_submit()
+
+    conn = site |> on_site() |> get(to)
+
+    assert {:ok, %{"sub" => subject}} =
+             AshAuthentication.Jwt.peek(get_session(conn, "user_token"))
+
+    assert subject == AshAuthentication.user_to_subject(user)
   end
 
   test "a password reset of an account with one opens no session, and asks for the code", %{
