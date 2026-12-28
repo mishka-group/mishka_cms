@@ -246,6 +246,13 @@ defmodule MishkaCmsWeb.InstallLiveTest do
     view
   end
 
+  # The address the emails of the site the wizard made come from: that site's own, never Global's.
+  defp sender do
+    assert [site] = Ash.read!(Site, authorize?: false)
+    assert Settings.get("mailer.from") == nil
+    Settings.get_own("mailer.from", nil, site.id)
+  end
+
   defp to_settings(conn, config \\ @valid) do
     view = to_ui_kit(conn, config)
 
@@ -975,7 +982,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       render_async(view, 15_000)
 
       assert has_element?(view, "#install-complete")
-      assert Settings.get("mailer.from") == "noreply@localhost.test"
+      assert sender() == "noreply@localhost.test"
     end
 
     # A HOST WHOSE ADDRESS IS REFUSED. A 249-character domain is a valid host, but `noreply@` it is
@@ -1005,7 +1012,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
       render_async(view, 15_000)
 
       assert has_element?(view, "#install-complete")
-      assert Settings.get("mailer.from") == "noreply@acme.com"
+      assert sender() == "noreply@acme.com"
     end
 
     test "an invalid email is rejected and does NOT install", %{conn: conn} do
@@ -1101,7 +1108,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
 
       assert [user] = User |> Ash.Query.filter(is_nil(site_id)) |> Ash.read!(authorize?: false)
       assert to_string(user.email) == "owner@xn--bcher-kva.de"
-      assert Settings.get("mailer.from") == "noreply@xn--bcher-kva.de"
+      assert sender() == "noreply@xn--bcher-kva.de"
 
       # THE DONE SCREEN READS THE NAME AS PEOPLE DO.
       assert has_element?(view, "#install-done", "bücher.de")
@@ -1681,7 +1688,7 @@ defmodule MishkaCmsWeb.InstallLiveTest do
 
       # The essential settings landed in the store via Bootstrap.
       assert Settings.get("site.title") == "Acme Docs"
-      assert Settings.get("mailer.from") == "hello@acme.test"
+      assert sender() == "hello@acme.test"
 
       # AND THE NEW SITE ANSWERS SOMETHING. The starter is not a choice, so every install gets a
       # site with a home page on it, beside the sign-in pages every site gets.
