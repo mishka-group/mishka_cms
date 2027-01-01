@@ -227,6 +227,7 @@ defmodule MishkaCms.MixProject do
         "deps.get",
         "ash.setup",
         "assets.setup",
+        "copy_js_assets",
         "assets.build",
         "mishka_cms_core.gettext.collect",
         "run priv/repo/seeds.exs"

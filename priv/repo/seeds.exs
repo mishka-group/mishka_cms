@@ -7,7 +7,7 @@
 # For Stress Testing: `mix run priv/repo/stress_test_seeds.exs`
 # It pushes many records and settings to your database and your priv/static/temp
 #
-# For Development: `mix run priv/repo/entry_dev_test_seeds.exs`
+# For Development: `mix run priv/repo/dev_seeds.exs`
 # It pushes a few records and settings to your database and your priv/static/temp
 #
 #
