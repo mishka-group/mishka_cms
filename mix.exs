@@ -181,12 +181,12 @@ defmodule MishkaCms.MixProject do
       mishka_dep(:guarded_struct, "~> 0.1.12"),
 
       # Extensions
-      mishka_dep(:mishka_cms_core, "~> 0.0.11-alpha.3"),
+      mishka_dep(:mishka_cms_core, "~> 0.0.11-alpha.5"),
       # The visual page builder.
-      mishka_dep(:mishka_cms_builder, "~> 0.0.6-alpha.3"),
+      mishka_dep(:mishka_cms_builder, "~> 0.0.6-alpha.4"),
       mishka_dep(:mishka_blog, "~> 0.0.7"),
       mishka_dep(:mishka_document, "~> 0.0.7"),
-      mishka_dep(:mishka_gervaz, "~> 0.0.17"),
+      mishka_dep(:mishka_gervaz, "~> 0.0.18-alpha.1"),
 
       # Sign-in providers: each registers itself with Mishka CMS through mishka_installer. Leave out
       # the ones the sites do not offer.
@@ -227,6 +227,7 @@ defmodule MishkaCms.MixProject do
         "deps.get",
         "ash.setup",
         "assets.setup",
+        "copy_js_assets",
         "assets.build",
         "mishka_cms_core.gettext.collect",
         "run priv/repo/seeds.exs"

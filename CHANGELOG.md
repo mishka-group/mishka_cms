@@ -21,6 +21,7 @@
 - An extension can read the bodies of its own addresses before the host's JSON parser: `config :mishka_cms, body_parsers: [MyExtensionWeb.BodyParser]`, so a body that is not JSON, or too big, gets the extension's answer and not a plain 400
 
 ### Bug fixes:
+- `mix setup` and the README's "Get started" run `mix copy_js_assets` before they build the assets: on a new machine the admin had no icons, and the sample data logged `Could not resolve "./boot"`
 - The core's caches start before Oban, so no job starts before the settings are loaded, and a job that ends while the server stops, as at each deploy, still has them: it failed at its first setting, after its work was done
 - A live navigation asks `MishkaCmsCore.Runtime.LocaleRouting.target/3`, so `/en//evil.com`, `/en/\evil.com`, `/en/%5Cevil.com` and `/en/%2F%2Fevil.com` stay on the site, query kept, on a fresh load and on a live navigation
 - A notice's clock restarts only for new words, so a page that patches often no longer keeps an error up for minutes

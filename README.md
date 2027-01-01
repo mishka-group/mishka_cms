@@ -43,7 +43,8 @@ git clone https://github.com/mishka-group/mishka_cms.git && cd mishka_cms
 mix deps.get && mix assets.setup
 mix ecto.create && mix oban.install --yes
 mix ash.codegen cms_with_extensions && mix ash.migrate
-mix assets.build && mix phx.server
+mix copy_js_assets && mix assets.build
+mix phx.server
 ```
 
 Open <http://localhost:4000>, and the install wizard creates the master admin and the first site. `mix run priv/repo/dev_seeds.exs` fills a development database with sample sites and content. Without a local Elixir or PostgreSQL, use the development container in [`examples/docker`](examples/docker/dev-docker-compose.yml).
