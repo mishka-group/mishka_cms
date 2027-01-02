@@ -10,6 +10,7 @@
 - The install wizard lists languages in the reader's alphabet
 - The host runs the media queue and sends a picture variant that is not made yet to its original
 - The code box highlights Lua and JSON, completes from a list its field hands it, draws the server's findings as lint marks on their lines, and `goToLine` takes Show it to a finding's line; a light code box reads dark on white
+- The code box has a `template` mode for texts with `{{...}}` values: a value stands out, the field's values are offered only after `{{`, a picked one closes its braces once, and the words around them are not treated as code. A JSON box marks the line where its text is broken, as it is typed
 - A notice stays while the pointer is on it and leaves its full time after the pointer goes
 - The site's catalogue holds the current words of the core, the builder, Blog, Document and MishkaGervaz
 - `ex_money` does not auto-start the exchange rate service

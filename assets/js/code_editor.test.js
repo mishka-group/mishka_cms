@@ -5,13 +5,18 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
-import { CompletionContext } from "@codemirror/autocomplete";
+import {
+  acceptCompletion,
+  CompletionContext,
+  currentCompletions,
+  startCompletion,
+} from "@codemirror/autocomplete";
 import { EditorState } from "@codemirror/state";
 import { cssCompletionSource } from "@codemirror/lang-css";
 import { ensureSyntaxTree, syntaxTree } from "@codemirror/language";
-import { forEachDiagnostic } from "@codemirror/lint";
+import { forEachDiagnostic, forceLinting } from "@codemirror/lint";
 
 import { EditorView } from "@codemirror/view";
 
@@ -324,5 +329,251 @@ describe("Show it", () => {
 
     expect(goToLine(host, 1)).toBe(false);
     expect(goToLine(null, 1)).toBe(false);
+  });
+});
+
+// The editor does its completing and linting on its own clocks; fake timers run them to the end.
+async function settled() {
+  await vi.advanceTimersByTimeAsync(2000);
+}
+
+// A box mounted as the hook mounts it, with the cursor where `|` stands in `written`.
+async function box(written, language, options = {}) {
+  vi.useFakeTimers();
+  await import("./code_editor.js");
+
+  const parent = document.createElement("div");
+  document.body.appendChild(parent);
+
+  const at = written.indexOf("|");
+  const doc = written.replace("|", "");
+  const view = window.PbCodeMirror.create(parent, doc, language, () => {}, options);
+  if (at >= 0) view.dispatch({ selection: { anchor: at } });
+  view.focus();
+
+  return {
+    view,
+    parent,
+    text: () => {
+      const text = view.state.doc.toString();
+      const head = view.state.selection.main.head;
+
+      return `${text.slice(0, head)}|${text.slice(head)}`;
+    },
+    offered: async () => {
+      startCompletion(view);
+      await settled();
+      return currentCompletions(view.state).map((option) => option.label);
+    },
+    marks: async () => {
+      forceLinting(view);
+      await settled();
+
+      const found = [];
+      forEachDiagnostic(view.state, (diagnostic, from) =>
+        found.push([view.state.doc.lineAt(from).number, diagnostic.message]),
+      );
+      return found;
+    },
+    close: () => {
+      view.destroy();
+      parent.remove();
+      vi.useRealTimers();
+    },
+  };
+}
+
+const values = [
+  { label: "input.name", type: "variable", detail: "text" },
+  { label: "steps.find.output", type: "variable", detail: "any value" },
+];
+
+describe("a template box", () => {
+  test.each([
+    ["Hello |"],
+    ["Hello {|"],
+    ["Hello input|"],
+    ["Hello {{input.name}} inp|"],
+    ["Hello {{ no way|"],
+  ])("offers no value at %s", async (written) => {
+    const editor = await box(written, "template", { completions: values });
+
+    expect(await editor.offered()).toEqual([]);
+    editor.close();
+  });
+
+  test.each([["Hello {{|"], ["Hello {{ |"], ["a {{{inp|"], ["Dear {{na|}}, hello"]])(
+    "offers the values at %s",
+    async (written) => {
+      const editor = await box(written, "template", { completions: values });
+
+      expect(await editor.offered()).toContain("input.name");
+      editor.close();
+    },
+  );
+
+  test.each([
+    ["Hi {{na|", "Hi {{input.name}}|"],
+    ["Hi {{ na|", "Hi {{ input.name }}|"],
+    ["Hi {{na|}} there", "Hi {{input.name}}| there"],
+    ["Hi {{ na| }} there", "Hi {{ input.name }}| there"],
+    ["Hi {{na|} there", "Hi {{input.name}}| there"],
+    ["Hi {{in|put.nam}} there", "Hi {{input.name}}| there"],
+    ["Hi {{|world", "Hi {{input.name}}|world"],
+  ])("a value picked at %s closes its braces once", async (written, expected) => {
+    const editor = await box(written, "template", { completions: values.slice(0, 1) });
+
+    await editor.offered();
+    expect(acceptCompletion(editor.view)).toBe(true);
+    expect(editor.text()).toBe(expected);
+    editor.close();
+  });
+
+  test("typing the braces opens the list by itself", async () => {
+    const editor = await box("Hi |", "template", { completions: values });
+
+    for (const key of ["{", "{"]) {
+      editor.view.dispatch(editor.view.state.replaceSelection(key), { userEvent: "input.type" });
+    }
+    await settled();
+
+    expect(currentCompletions(editor.view.state).map((option) => option.label)).toContain(
+      "input.name",
+    );
+    editor.close();
+  });
+
+  test("a whole placeholder stands out and the words around it do not", async () => {
+    const editor = await box("Order {{ input.id }} (it's {ready}) {{ no way }}", "template");
+    const marked = [...editor.parent.querySelectorAll(".cm-line span")];
+
+    expect(marked.map((span) => span.textContent)).toEqual(["{{ input.id }}"]);
+    editor.close();
+  });
+
+  test("has no line numbers, closes no bracket or quote, and checks spelling", async () => {
+    const editor = await box("|", "template");
+    const typed = (key) =>
+      editor.view.state
+        .facet(EditorView.inputHandler)
+        .some((handle) => handle(editor.view, 0, 0, key, () => editor.view.state.update({})));
+
+    expect(editor.parent.querySelector(".cm-lineNumbers")).toBeNull();
+    expect(typed("(")).toBe(false);
+    expect(typed('"')).toBe(false);
+    expect(editor.view.contentDOM.getAttribute("spellcheck")).toBe("true");
+    editor.close();
+  });
+
+  test("a code box keeps its line numbers and no spell check", async () => {
+    const editor = await box("|", "lua");
+
+    expect(editor.parent.querySelector(".cm-lineNumbers")).not.toBeNull();
+    expect(editor.view.contentDOM.getAttribute("spellcheck")).toBe("false");
+    editor.close();
+  });
+
+  test("a value's colour reads against its tint, dark and light", () => {
+    const source = readFileSync(resolve(process.cwd(), "js/code_editor.js"), "utf8");
+    const tinted = [
+      ...source.matchAll(/tag: valueTag, color: "(#\w{6})", backgroundColor: "(#\w{6})"/g),
+    ];
+    const luminance = (hex) => {
+      const [r, g, b] = [1, 3, 5]
+        .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+
+    expect(tinted).toHaveLength(2);
+
+    for (const [, colour, tint] of tinted) {
+      const [x, y] = [luminance(colour), luminance(tint)];
+      expect((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
+describe("a broken JSON text", () => {
+  test.each([
+    ['{\n  "a": 1,\n}', 3],
+    ['{\n  "a": 1\n  "b": 2\n}', 3],
+    ['{\n  "a": tru\n}', 2],
+    ['{\n  "a": 1\n', 2],
+    ["[1, 2]]", 1],
+  ])("%j has one mark, on line %i", async (written, line) => {
+    const editor = await box(written, "json");
+
+    expect(await editor.marks()).toEqual([[line, expect.stringMatching(/^This is not valid JSON\./)]]);
+    expect(editor.parent.querySelector(".cm-gutter-lint")).not.toBeNull();
+    editor.close();
+  });
+
+  test.each([[""], ["  \n\n"], ['{"a": 1}'], ["12"]])("%j has none", async (written) => {
+    const editor = await box(written, "json");
+
+    expect(await editor.marks()).toEqual([]);
+    editor.close();
+  });
+
+  test("the mark goes once the text is whole again", async () => {
+    const editor = await box("{", "json");
+
+    expect(await editor.marks()).toHaveLength(1);
+    editor.view.dispatch({ changes: { from: 1, insert: "}" } });
+    expect(await editor.marks()).toEqual([]);
+    editor.close();
+  });
+
+  test("the server's marks stay beside it while the text is typed", async () => {
+    const editor = await box('{\n  "a": 1\n}', "json", {
+      marks: [{ line: 2, message: "Group has no way in." }],
+    });
+
+    editor.view.dispatch({ changes: { from: 0, insert: "\n" } });
+    expect(await editor.marks()).toEqual([[3, "Group has no way in."]]);
+
+    window.PbCodeMirror.setMarks(editor.view, []);
+    expect(await editor.marks()).toEqual([]);
+    editor.close();
+  });
+
+  test("a box of another language has no JSON marks", async () => {
+    const editor = await box("{", "lua");
+
+    expect(await editor.marks()).toEqual([]);
+    expect(editor.parent.querySelector(".cm-gutter-lint")).toBeNull();
+    editor.close();
+  });
+});
+
+describe("completions with a section", () => {
+  const completions = [
+    {
+      label: "ok",
+      detail: "number",
+      info: "Ways that worked.",
+      section: { name: "Words you can use", rank: 1000 },
+    },
+    {
+      label: "input.name",
+      detail: "text",
+      info: "What Find gives.",
+      section: { name: "Find the order", rank: 1 },
+    },
+  ];
+
+  test("stand under their headings, lowest rank first, with their detail and info", async () => {
+    const editor = await box("|", "json", { completions });
+
+    await editor.offered();
+
+    const list = document.querySelector(".cm-tooltip-autocomplete");
+    const rows = [...list.querySelectorAll("ul > *")].map((row) => row.textContent);
+
+    expect(rows).toEqual(["Find the order", "input.nametext", "Words you can use", "oknumber"]);
+    expect(document.querySelector(".cm-completionInfo").textContent).toBe("What Find gives.");
+    editor.close();
   });
 });
