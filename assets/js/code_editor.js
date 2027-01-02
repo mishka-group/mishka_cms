@@ -469,6 +469,25 @@ function fieldCompletions(completions, language) {
   return [EditorState.languageData.of(() => [{ autocomplete: source }])];
 }
 
+// A box shown as a popover (full screen) is closed by the browser itself on Escape, but the key
+// would go on to the window around the box and close something there too. So it stops here and is
+// not prevented. A browser without popovers cannot read the selector, and has none to close.
+const popoverEscape = Prec.high(
+  EditorView.domEventHandlers({
+    keydown(event, view) {
+      if (
+        event.key === "Escape" &&
+        "popover" in HTMLElement.prototype &&
+        view.dom.closest(":popover-open")
+      ) {
+        event.stopPropagation();
+      }
+
+      return false;
+    },
+  }),
+);
+
 // What a screen reader says the box is, from the field's own label and note.
 function nameOf({ label, describedBy }) {
   return {
@@ -515,6 +534,7 @@ export function extensionsFor(name, onChange, options = {}) {
         },
       },
     ]),
+    popoverEscape,
     history(),
     autocompletion(),
     ...(name === "template" ? proseRules() : codeRules()),

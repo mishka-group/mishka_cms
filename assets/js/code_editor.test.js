@@ -673,3 +673,71 @@ describe("the box's name for a screen reader", () => {
     expect(content.hasAttribute("aria-describedby")).toBe(false);
   });
 });
+
+// jsdom has no popovers, so the box is told it stands in an open one.
+describe("Escape in a box shown as a popover", () => {
+  async function pressed(editor) {
+    const reached = vi.fn();
+    const press = new KeyboardEvent("keydown", {
+      key: "Escape",
+      keyCode: 27,
+      bubbles: true,
+      cancelable: true,
+    });
+
+    window.addEventListener("keydown", reached);
+    editor.view.contentDOM.dispatchEvent(press);
+    window.removeEventListener("keydown", reached);
+
+    return { reached: reached.mock.calls.length, prevented: press.defaultPrevented };
+  }
+
+  async function popoverBox(written, options) {
+    Object.defineProperty(HTMLElement.prototype, "popover", { configurable: true, value: null });
+    const editor = await box(written, "lua", options);
+    vi.spyOn(editor.view.dom, "closest").mockImplementation((selector) =>
+      selector === ":popover-open" ? editor.parent : null,
+    );
+
+    return {
+      ...editor,
+      close: () => {
+        delete HTMLElement.prototype.popover;
+        editor.close();
+      },
+    };
+  }
+
+  test("goes no further and is left for the browser to close it with", async () => {
+    const editor = await popoverBox("x|");
+
+    expect(await pressed(editor)).toEqual({ reached: 0, prevented: false });
+    editor.close();
+  });
+
+  test("closes an open list first", async () => {
+    const editor = await popoverBox("inp|", { completions: [{ label: "input" }] });
+
+    await editor.offered();
+    expect(await pressed(editor)).toEqual({ reached: 0, prevented: true });
+    expect(currentCompletions(editor.view.state)).toEqual([]);
+    expect(await pressed(editor)).toEqual({ reached: 0, prevented: false });
+    editor.close();
+  });
+
+  test("outside a popover passes on", async () => {
+    const editor = await box("x|", "lua");
+
+    expect(await pressed(editor)).toEqual({ reached: 1, prevented: false });
+    editor.close();
+  });
+
+  test("asks no browser without popovers about them", async () => {
+    const editor = await box("x|", "lua");
+    const closest = vi.spyOn(editor.view.dom, "closest");
+
+    expect(await pressed(editor)).toEqual({ reached: 1, prevented: false });
+    expect(closest).not.toHaveBeenCalledWith(":popover-open");
+    editor.close();
+  });
+});
