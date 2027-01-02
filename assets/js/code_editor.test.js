@@ -16,7 +16,7 @@ import {
 import { EditorState } from "@codemirror/state";
 import { cssCompletionSource } from "@codemirror/lang-css";
 import { ensureSyntaxTree, syntaxTree } from "@codemirror/language";
-import { forEachDiagnostic, forceLinting } from "@codemirror/lint";
+import { forEachDiagnostic, forceLinting, openLintPanel } from "@codemirror/lint";
 
 import { EditorView } from "@codemirror/view";
 
@@ -575,5 +575,101 @@ describe("completions with a section", () => {
     expect(rows).toEqual(["Find the order", "input.nametext", "Words you can use", "oknumber"]);
     expect(document.querySelector(".cm-completionInfo").textContent).toBe("What Find gives.");
     editor.close();
+  });
+});
+
+describe("the server's marks", () => {
+  const doc = EditorState.create({ doc: "one two\nrond < 3" }).doc;
+  const marked = (mark) => {
+    const [found] = diagnosticsOf(doc, [{ message: "Did you mean `round`?", ...mark }]);
+
+    return [doc.sliceString(found.from, found.to), found.severity];
+  };
+
+  test.each([
+    [{ line: 2, column: 1, end_column: 5 }, ["rond", "error"]],
+    [{ line: 2, column: 1, end_column: 5, severity: "warning" }, ["rond", "warning"]],
+    [{ line: 2, severity: "loud" }, ["rond < 3", "error"]],
+    [{ line: 2, column: 6, end_column: 99 }, ["< 3", "error"]],
+    [{ line: 2, column: 40, end_column: 50 }, ["rond < 3", "error"]],
+    [{ line: 2, column: 5, end_column: 5 }, ["rond < 3", "error"]],
+    [{ line: 2, column: 3 }, ["rond < 3", "error"]],
+    [{ line: 2, column: "x", end_column: 1.5 }, ["rond < 3", "error"]],
+    [{ line: 9, column: 1, end_column: 4 }, ["ron", "error"]],
+  ])("%j marks its range", (mark, expected) => {
+    expect(marked(mark)).toEqual(expected);
+  });
+
+  test("a message with markup in it is drawn as text", async () => {
+    const editor = await box("rond < 3", "lua", {
+      marks: [{ line: 1, column: 1, end_column: 5, severity: "warning", message: "<b>no</b>" }],
+    });
+
+    openLintPanel(editor.view);
+    const panel = editor.parent.querySelector(".cm-panel-lint");
+
+    expect(panel.textContent).toContain("<b>no</b>");
+    expect(panel.querySelector("b")).toBeNull();
+    expect(editor.parent.querySelector(".cm-lintRange-warning").textContent).toBe("rond");
+    editor.close();
+  });
+});
+
+describe("Escape", () => {
+  const completions = [{ label: "input.name" }];
+
+  async function escaped(editor) {
+    const reached = vi.fn();
+    window.addEventListener("keydown", reached);
+    editor.view.contentDOM.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", keyCode: 27, bubbles: true }),
+    );
+    window.removeEventListener("keydown", reached);
+
+    return reached.mock.calls.length;
+  }
+
+  test.each(["template", "lua"])(
+    "that closes the list of a %s box goes no further, the next one does",
+    async (language) => {
+      const editor = await box(language === "template" ? "{{|" : "inp|", language, {
+        completions,
+      });
+
+      expect(await editor.offered()).toContain("input.name");
+      expect(await escaped(editor)).toBe(0);
+      expect(currentCompletions(editor.view.state)).toEqual([]);
+      expect(await escaped(editor)).toBe(1);
+      editor.close();
+    },
+  );
+});
+
+describe("the box's name for a screen reader", () => {
+  async function contentIn(attributes) {
+    await import("./code_editor.js");
+
+    const element = document.createElement("div");
+    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+    const parent = element.appendChild(document.createElement("div"));
+    const view = window.PbCodeMirror.create(parent, "", "lua", () => {});
+    const content = view.contentDOM;
+    view.destroy();
+
+    return content;
+  }
+
+  test("is the label and the note the hook's element carries", async () => {
+    const content = await contentIn({ "data-label": "Code", "data-described-by": "code-note" });
+
+    expect(content.getAttribute("aria-label")).toBe("Code");
+    expect(content.getAttribute("aria-describedby")).toBe("code-note");
+  });
+
+  test("and is left out when it carries none", async () => {
+    const content = await contentIn({});
+
+    expect(content.hasAttribute("aria-label")).toBe(false);
+    expect(content.hasAttribute("aria-describedby")).toBe(false);
   });
 });

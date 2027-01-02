@@ -15,6 +15,7 @@ import {
   closeBrackets,
   closeBracketsKeymap,
   autocompletion,
+  closeCompletion,
   completeFromList,
   pickedCompletion,
 } from "@codemirror/autocomplete";
@@ -340,19 +341,32 @@ export function languageOf(name) {
   return build ? [build()] : [];
 }
 
-// THE SERVER'S FINDINGS AS LINT MARKS. A box whose hook was handed `data-marks` (an editor kind's
-// Code view) gets a lint gutter, and each `{line, message}` the last apply was refused with is a
-// mark on that whole line: a red dot in the gutter, the line underlined, the message on hover. A
-// line past the end of the text is drawn on the last line rather than dropped.
+// THE SERVER'S FINDINGS AS LINT MARKS. A box whose hook was handed `data-marks` gets a lint gutter,
+// and each `{line, message, severity, column, end_column}` is a mark: a dot in the gutter, the text
+// underlined, the message (as text, never HTML) on hover. `severity` is "warning" or, for anything
+// else, "error". `column` and `end_column` count from 1 in UTF-16 units of the line, the second being
+// the first one after the mark; without both the whole line is marked. An answer may arrive for a
+// text that has changed since, so a line past the end is the last line, and a range past the end of
+// its line is cut there.
 export function diagnosticsOf(doc, marks) {
   return (marks || [])
     .filter((mark) => mark && mark.message)
     .map((mark) => {
-      const number = Math.min(Math.max(Number(mark.line) || 1, 1), doc.lines);
-      const line = doc.line(number);
+      const number = Math.min(Math.max(Math.trunc(Number(mark.line)) || 1, 1), doc.lines);
+      const severity = mark.severity === "warning" ? "warning" : "error";
 
-      return { from: line.from, to: line.to, severity: "error", message: String(mark.message) };
+      return { ...rangeOf(doc.line(number), mark), severity, message: String(mark.message) };
     });
+}
+
+function rangeOf(line, { column, end_column: endColumn }) {
+  const at = (number) =>
+    Math.min(line.from + Math.max(Math.trunc(Number(number)) - 1, 0), line.to);
+  const from = at(column);
+  const to = at(endColumn);
+
+  // A missing column is NaN, which is never less than anything.
+  return from < to ? { from, to } : { from: line.from, to: line.to };
 }
 
 // A JSON BOX SAYS WHERE IT IS BROKEN, while it is typed. `JSON.parse` (the package's own linter)
@@ -455,6 +469,14 @@ function fieldCompletions(completions, language) {
   return [EditorState.languageData.of(() => [{ autocomplete: source }])];
 }
 
+// What a screen reader says the box is, from the field's own label and note.
+function nameOf({ label, describedBy }) {
+  return {
+    ...(label ? { "aria-label": label } : {}),
+    ...(describedBy ? { "aria-describedby": describedBy } : {}),
+  };
+}
+
 // What makes a box look and act like code, which a text with values is not: line numbers, bracket
 // pairs, and Tab and Enter that indent.
 function codeRules() {
@@ -481,6 +503,9 @@ export function extensionsFor(name, onChange, options = {}) {
     // FIRST, so it beats the default binding for the same chord. `Mod-` is ⌘ on a Mac and Ctrl
     // everywhere else, which CodeMirror resolves for us.
     keymap.of([
+      // Escape that closes the list of completions goes no further: the same press would close the
+      // window around the box.
+      { key: "Escape", run: closeCompletion, stopPropagation: true },
       {
         key: "Mod-Enter",
         run: () => {
@@ -497,6 +522,7 @@ export function extensionsFor(name, onChange, options = {}) {
       ? [syntaxHighlighting(lightHighlight), lightTheme]
       : [syntaxHighlighting(highlight), theme]),
     EditorView.cspNonce.of(cspNonce()),
+    EditorView.contentAttributes.of(nameOf(options)),
     EditorView.lineWrapping,
     EditorState.readOnly.of(!!options.readOnly),
     ...(options.marks && name !== "json" ? [lintGutter()] : []),
@@ -534,10 +560,10 @@ function cspNonce() {
 
 window.PbCodeMirror = {
   create(parent, doc, language, onChange, options = {}) {
-    const view = new EditorView({
-      parent,
-      state: EditorState.create({ doc, extensions: extensionsFor(language, onChange, options) }),
-    });
+    // The hook's element, which holds `parent`, carries `data-label` and `data-described-by`.
+    const { label, describedBy } = parent.parentElement?.dataset ?? {};
+    const extensions = extensionsFor(language, onChange, { ...options, label, describedBy });
+    const view = new EditorView({ parent, state: EditorState.create({ doc, extensions }) });
 
     if (options.marks) setMarks(view, options.marks);
 
