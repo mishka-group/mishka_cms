@@ -3,13 +3,21 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { EditorView, keymap, lineNumbers, highlightActiveLine } from "@codemirror/view";
-import { EditorState } from "@codemirror/state";
-import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
+import { EditorState, Prec, StateEffect, StateField } from "@codemirror/state";
+import {
+  defaultKeymap,
+  history,
+  historyKeymap,
+  indentWithTab,
+  insertNewline,
+} from "@codemirror/commands";
 import {
   closeBrackets,
   closeBracketsKeymap,
   autocompletion,
+  closeCompletion,
   completeFromList,
+  pickedCompletion,
 } from "@codemirror/autocomplete";
 import {
   bracketMatching,
@@ -17,15 +25,16 @@ import {
   HighlightStyle,
   LanguageSupport,
   StreamLanguage,
+  ensureSyntaxTree,
 } from "@codemirror/language";
 import { parseMixed } from "@lezer/common";
-import { tags } from "@lezer/highlight";
+import { Tag, tags } from "@lezer/highlight";
 import { cssLanguage, cssCompletionSource } from "@codemirror/lang-css";
 import { htmlLanguage } from "@codemirror/lang-html";
 import { javascript } from "@codemirror/lang-javascript";
-import { json } from "@codemirror/lang-json";
+import { json, jsonParseLinter } from "@codemirror/lang-json";
 import { lua } from "@codemirror/legacy-modes/mode/lua";
-import { lintGutter, setDiagnostics } from "@codemirror/lint";
+import { linter, lintGutter, setDiagnostics } from "@codemirror/lint";
 import { elixir, elixirLanguage } from "codemirror-lang-elixir";
 
 // LOADED ON DEMAND, NOT WITH THE ADMIN BUNDLE. CodeMirror and its grammars are the largest thing the
@@ -140,6 +149,68 @@ const cssDeclarations = () => {
   return new LanguageSupport(language, language.data.of({ autocomplete: cssCompletionSource }));
 };
 
+// A TEXT WITH VALUES IN IT (`Order {{input.id}} is paid`): an email, a message, a request body.
+// It is prose, so only a whole placeholder is coloured. The grammar of one is the server's: `{{`,
+// spaces, a path of letters, digits, `_`, `.` and `-`, spaces, `}}`.
+const valueTag = Tag.define();
+
+const template = StreamLanguage.define({
+  name: "template",
+  token(stream) {
+    if (stream.match(/^\{\{[ \t]*[\w.-]+[ \t]*\}\}/)) return "value";
+
+    stream.next();
+    stream.eatWhile(/[^{]/);
+    return null;
+  },
+  tokenTable: { value: valueTag },
+});
+
+// The box's words read as words: the page's own font, not a code font.
+const proseTheme = EditorView.theme({
+  ".cm-scroller": { fontFamily: "inherit" },
+  ".cm-content": { fontFamily: "inherit" },
+});
+
+// Writes a picked value at `from` and closes the braces once: `}}` already there is kept, a single
+// `}` gets its second, and none gets both. The rest of a half-typed path is replaced only inside
+// braces that are already closed, so a value put before a word does not eat the word.
+function writeValue(view, completion, from, to) {
+  const { state } = view;
+  const line = state.doc.lineAt(to);
+  const [, tail, space, braces] = line.text
+    .slice(to - line.from)
+    .match(/^([\w.-]*)([ \t]*)(\}{0,2})/);
+  const end = braces ? to + tail.length : to;
+  const padding = state.sliceDoc(from - 1, from) === " " ? " " : "";
+  const label = completion.label;
+  const changes = [{ from, to: end, insert: braces ? label : `${label}${padding}}}` }];
+
+  if (braces === "}") changes.push({ from: end + space.length + 1, insert: "}" });
+
+  view.dispatch({
+    changes,
+    selection: { anchor: from + label.length + (braces ? space : padding).length + 2 },
+    annotations: pickedCompletion.of(completion),
+    userEvent: "input.complete",
+    scrollIntoView: true,
+  });
+}
+
+// The field's values, offered only after an open `{{`.
+function valueCompletions(completions) {
+  const options = completions.map((completion) => ({ ...completion, apply: writeValue }));
+
+  return (context) => {
+    const opened = context.matchBefore(/\{\{[ \t]*[\w.-]*/);
+    if (!opened) return null;
+
+    const from = opened.from + opened.text.match(/^\{\{[ \t]*/)[0].length;
+
+    return { from, options, validFor: /^[\w.-]*$/ };
+  };
+}
+
 const LANGUAGES = {
   css: () => cssDeclarations(),
   html: () => heexLanguage,
@@ -151,6 +222,7 @@ const LANGUAGES = {
   // No lezer grammar exists for Lua, so the box reads it through CodeMirror's stream parser. The
   // Automation script step passes `code: "lua"`.
   lua: () => StreamLanguage.define(lua),
+  template: () => template,
 };
 
 const theme = EditorView.theme(
@@ -222,6 +294,7 @@ const highlight = HighlightStyle.define([
   { tag: [tags.function(tags.variableName), tags.labelName], color: "#8ee0b8" },
   { tag: [tags.variableName, tags.definition(tags.variableName)], color: "#c9c7d1" },
   { tag: tags.operator, color: "#a3a1ad" },
+  { tag: valueTag, color: "#eadcff", backgroundColor: "#3b3157", borderRadius: "3px" },
 ]);
 
 // THE LIGHT PANE. A box on a white card (an editor kind's Code view, `data-theme="light"` on the
@@ -260,6 +333,7 @@ const lightHighlight = HighlightStyle.define([
   { tag: [tags.function(tags.variableName), tags.labelName], color: "#1d6b45" },
   { tag: [tags.variableName, tags.definition(tags.variableName)], color: "#23221e" },
   { tag: tags.operator, color: "#55534d" },
+  { tag: valueTag, color: "#4a2a96", backgroundColor: "#ece6fb", borderRadius: "3px" },
 ]);
 
 export function languageOf(name) {
@@ -267,23 +341,103 @@ export function languageOf(name) {
   return build ? [build()] : [];
 }
 
-// THE SERVER'S FINDINGS AS LINT MARKS. A box whose hook was handed `data-marks` (an editor kind's
-// Code view) gets a lint gutter, and each `{line, message}` the last apply was refused with is a
-// mark on that whole line: a red dot in the gutter, the line underlined, the message on hover. A
-// line past the end of the text is drawn on the last line rather than dropped.
+// THE SERVER'S FINDINGS AS LINT MARKS. A box whose hook was handed `data-marks` gets a lint gutter,
+// and each `{line, message, severity, column, end_column}` is a mark: a dot in the gutter, the text
+// underlined, the message (as text, never HTML) on hover. `severity` is "warning" or, for anything
+// else, "error". `column` and `end_column` count from 1 in UTF-16 units of the line, the second being
+// the first one after the mark; without both the whole line is marked. An answer may arrive for a
+// text that has changed since, so a line past the end is the last line, and a range past the end of
+// its line is cut there.
 export function diagnosticsOf(doc, marks) {
   return (marks || [])
     .filter((mark) => mark && mark.message)
     .map((mark) => {
-      const number = Math.min(Math.max(Number(mark.line) || 1, 1), doc.lines);
-      const line = doc.line(number);
+      const number = Math.min(Math.max(Math.trunc(Number(mark.line)) || 1, 1), doc.lines);
+      const severity = mark.severity === "warning" ? "warning" : "error";
 
-      return { from: line.from, to: line.to, severity: "error", message: String(mark.message) };
+      return { ...rangeOf(doc.line(number), mark), severity, message: String(mark.message) };
     });
 }
 
+function rangeOf(line, { column, end_column: endColumn }) {
+  const at = (number) =>
+    Math.min(line.from + Math.max(Math.trunc(Number(number)) - 1, 0), line.to);
+  const from = at(column);
+  const to = at(endColumn);
+
+  // A missing column is NaN, which is never less than anything.
+  return from < to ? { from, to } : { from: line.from, to: line.to };
+}
+
+// A JSON BOX SAYS WHERE IT IS BROKEN, while it is typed. `JSON.parse` (the package's own linter)
+// says whether it is; the grammar's first error node says on which line, because the browser's
+// message often names no place.
+const BROKEN_JSON =
+  "This is not valid JSON. Look on this line and the one before it for a missing or extra comma, quote or bracket.";
+
+export function jsonMarks(view) {
+  const { state } = view;
+  const text = state.doc.toString();
+  if (!text.trim()) return [];
+
+  const [failed] = jsonParseLinter()(view);
+  if (!failed) return [];
+
+  const at = Math.min(errorNodeAt(state) ?? failed.from, text.trimEnd().length);
+
+  return diagnosticsOf(state.doc, [{ line: state.doc.lineAt(at).number, message: BROKEN_JSON }]);
+}
+
+function errorNodeAt(state) {
+  let at = null;
+
+  ensureSyntaxTree(state, state.doc.length, 1000)?.iterate({
+    enter: (node) => {
+      if (at === null && node.type.isError) at = node.from;
+      return at === null;
+    },
+  });
+
+  return at;
+}
+
+// A linter replaces every diagnostic each time it runs, so a JSON box keeps the server's marks
+// beside it, moved along with the text, and hands both back.
+const serverMarksSet = StateEffect.define();
+
+const serverMarks = StateField.define({
+  create: () => [],
+  update(marks, transaction) {
+    for (const effect of transaction.effects) if (effect.is(serverMarksSet)) return effect.value;
+    if (!transaction.docChanged) return marks;
+
+    return marks.map((mark) => ({
+      ...mark,
+      from: transaction.changes.mapPos(mark.from),
+      to: transaction.changes.mapPos(mark.to),
+    }));
+  },
+});
+
+function jsonChecks() {
+  return [
+    serverMarks,
+    lintGutter(),
+    linter((view) => [...view.state.field(serverMarks), ...jsonMarks(view)]),
+  ];
+}
+
 export function setMarks(view, marks) {
-  view.dispatch(setDiagnostics(view.state, diagnosticsOf(view.state.doc, marks)));
+  const sent = diagnosticsOf(view.state.doc, marks);
+
+  if (view.state.field(serverMarks, false) === undefined) {
+    view.dispatch(setDiagnostics(view.state, sent));
+    return;
+  }
+
+  view.dispatch(setDiagnostics(view.state, [...sent, ...jsonMarks(view)]), {
+    effects: serverMarksSet.of(sent),
+  });
 }
 
 // "Show it" on a finding: the editor inside `host` chooses line `number` (the last line when past
@@ -305,13 +459,62 @@ export function goToLine(host, number) {
 // (`[{label, type, detail, info}]`, the hook's `completions` option): the Automation script step
 // hands what a script may call. They are added as language data, so `autocompletion()` asks them
 // together with whatever source the language brings — CSS properties and Elixir words stay offered
-// — and a box handed none adds nothing.
-function fieldCompletions(completions) {
+// — and a box handed none adds nothing. A `template` box offers them only inside `{{ }}`.
+function fieldCompletions(completions, language) {
   if (!Array.isArray(completions) || completions.length === 0) return [];
 
-  const source = completeFromList(completions);
+  const source =
+    language === "template" ? valueCompletions(completions) : completeFromList(completions);
 
   return [EditorState.languageData.of(() => [{ autocomplete: source }])];
+}
+
+// A box shown as a popover (full screen) is closed by the browser itself on Escape, but the key
+// would go on to the window around the box and close something there too. So it stops here and is
+// not prevented. A browser without popovers cannot read the selector, and has none to close.
+const popoverEscape = Prec.high(
+  EditorView.domEventHandlers({
+    keydown(event, view) {
+      if (
+        event.key === "Escape" &&
+        "popover" in HTMLElement.prototype &&
+        view.dom.closest(":popover-open")
+      ) {
+        event.stopPropagation();
+      }
+
+      return false;
+    },
+  }),
+);
+
+// What a screen reader says the box is, from the field's own label and note.
+function nameOf({ label, describedBy }) {
+  return {
+    ...(label ? { "aria-label": label } : {}),
+    ...(describedBy ? { "aria-describedby": describedBy } : {}),
+  };
+}
+
+// What makes a box look and act like code, which a text with values is not: line numbers, bracket
+// pairs, and Tab and Enter that indent.
+function codeRules() {
+  return [
+    lineNumbers(),
+    bracketMatching(),
+    closeBrackets(),
+    highlightActiveLine(),
+    keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap, indentWithTab]),
+  ];
+}
+
+// A text: Enter is a new line, Tab leaves the box, and the browser checks the spelling.
+function proseRules() {
+  return [
+    Prec.high(proseTheme),
+    EditorView.contentAttributes.of({ spellcheck: "true" }),
+    keymap.of([{ key: "Enter", run: insertNewline }, ...defaultKeymap, ...historyKeymap]),
+  ];
 }
 
 export function extensionsFor(name, onChange, options = {}) {
@@ -319,6 +522,9 @@ export function extensionsFor(name, onChange, options = {}) {
     // FIRST, so it beats the default binding for the same chord. `Mod-` is ⌘ on a Mac and Ctrl
     // everywhere else, which CodeMirror resolves for us.
     keymap.of([
+      // Escape that closes the list of completions goes no further: the same press would close the
+      // window around the box.
+      { key: "Escape", run: closeCompletion, stopPropagation: true },
       {
         key: "Mod-Enter",
         run: () => {
@@ -328,22 +534,21 @@ export function extensionsFor(name, onChange, options = {}) {
         },
       },
     ]),
-    lineNumbers(),
+    popoverEscape,
     history(),
-    bracketMatching(),
-    closeBrackets(),
-    highlightActiveLine(),
     autocompletion(),
-    keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap, indentWithTab]),
+    ...(name === "template" ? proseRules() : codeRules()),
     ...(options.theme === "light"
       ? [syntaxHighlighting(lightHighlight), lightTheme]
       : [syntaxHighlighting(highlight), theme]),
     EditorView.cspNonce.of(cspNonce()),
+    EditorView.contentAttributes.of(nameOf(options)),
     EditorView.lineWrapping,
     EditorState.readOnly.of(!!options.readOnly),
-    ...(options.marks ? [lintGutter()] : []),
+    ...(options.marks && name !== "json" ? [lintGutter()] : []),
+    ...(name === "json" ? jsonChecks() : []),
     ...languageOf(name),
-    ...fieldCompletions(options.completions),
+    ...fieldCompletions(options.completions, name),
     EditorView.updateListener.of((update) => {
       if (update.docChanged) onChange(update.state.doc.toString());
     }),
@@ -375,10 +580,10 @@ function cspNonce() {
 
 window.PbCodeMirror = {
   create(parent, doc, language, onChange, options = {}) {
-    const view = new EditorView({
-      parent,
-      state: EditorState.create({ doc, extensions: extensionsFor(language, onChange, options) }),
-    });
+    // The hook's element, which holds `parent`, carries `data-label` and `data-described-by`.
+    const { label, describedBy } = parent.parentElement?.dataset ?? {};
+    const extensions = extensionsFor(language, onChange, { ...options, label, describedBy });
+    const view = new EditorView({ parent, state: EditorState.create({ doc, extensions }) });
 
     if (options.marks) setMarks(view, options.marks);
 
