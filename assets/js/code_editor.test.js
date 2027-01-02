@@ -346,7 +346,7 @@ async function box(written, language, options = {}) {
   document.body.appendChild(parent);
 
   const at = written.indexOf("|");
-  const doc = written.replace("|", "");
+  const doc = at < 0 ? written : written.slice(0, at) + written.slice(at + 1);
   const view = window.PbCodeMirror.create(parent, doc, language, () => {}, options);
   if (at >= 0) view.dispatch({ selection: { anchor: at } });
   view.focus();
